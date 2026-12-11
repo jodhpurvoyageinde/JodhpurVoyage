@@ -14,6 +14,13 @@ import { uploadImage } from '../services/api';
  * - Visual (WYSIWYG) and Raw HTML Code mode toggle
  * - Safe selection & cursor preservation
  */
+const TEXT_COLOR_PALETTE = [
+  '#000000', '#1E293B', '#475569', '#64748B', '#94A3B8', '#CBD5E1', '#E2E8F0', '#FFFFFF',
+  '#7F1D1D', '#DC2626', '#EF4444', '#EA580C', '#F97316', '#C59B27', '#EAB308', '#FACC15',
+  '#14532D', '#15803D', '#16A34A', '#10B981', '#0D9488', '#06B6D4', '#0284C7', '#2563EB',
+  '#1E3A8A', '#4338CA', '#6D28D9', '#7C3AED', '#9333EA', '#C026D3', '#DB2777', '#E11D48'
+];
+
 const RichTextEditor = ({
   value = '',
   onChange,
@@ -24,6 +31,10 @@ const RichTextEditor = ({
   const editorRef = useRef(null);
   const fileInputRef = useRef(null);
   const savedSelectionRef = useRef(null);
+  const colorPickerRef = useRef(null);
+
+  const [showColorPicker, setShowColorPicker] = useState(false);
+  const [selectedColor, setSelectedColor] = useState('#C59B27');
 
   const [isCodeView, setIsCodeView] = useState(false);
   const [htmlContent, setHtmlContent] = useState(value || '');
@@ -95,12 +106,41 @@ const RichTextEditor = ({
     }
   };
 
+  // Close color picker on outside click
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (colorPickerRef.current && !colorPickerRef.current.contains(e.target)) {
+        setShowColorPicker(false);
+      }
+    };
+    if (showColorPicker) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showColorPicker]);
+
   // Execute standard formatting commands
   const execCmd = (command, val = null) => {
     if (isCodeView) return;
     if (editorRef.current) editorRef.current.focus();
     document.execCommand(command, false, val);
     handleContentChange();
+  };
+
+  // Apply text color while preserving selection
+  const applyTextColor = (color, closeAfter = false) => {
+    setSelectedColor(color);
+    if (isCodeView) return;
+    if (editorRef.current) {
+      editorRef.current.focus();
+      restoreSelection();
+      document.execCommand('foreColor', false, color);
+      saveSelection();
+      handleContentChange();
+    }
+    if (closeAfter) {
+      setShowColorPicker(false);
+    }
   };
 
   // Format block (p, h2, h3, h4, blockquote)
@@ -397,17 +437,116 @@ const RichTextEditor = ({
             <i className="fas fa-strikethrough"></i>
           </button>
 
-          {/* Text Color Quick Options */}
-          <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
+          {/* Text Color Picker */}
+          <div ref={colorPickerRef} style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
             <button
               type="button"
               className="rich-btn"
-              onClick={() => execCmd('foreColor', '#C59B27')}
-              title="Texte Doré Jodhpur Voyage (#C59B27)"
-              style={{ color: '#C59B27' }}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                saveSelection();
+              }}
+              onClick={() => setShowColorPicker((prev) => !prev)}
+              title="Couleur du texte (toutes les couleurs)"
+              style={{ color: selectedColor, position: 'relative', display: 'inline-flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px' }}
             >
               <i className="fas fa-palette"></i>
+              <span style={{ width: '14px', height: '3px', borderRadius: '2px', background: selectedColor, border: '1px solid rgba(0,0,0,0.15)' }} />
             </button>
+
+            {showColorPicker && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 6px)',
+                  left: 0,
+                  zIndex: 1000,
+                  background: '#FFFFFF',
+                  border: '1px solid #CBD5E1',
+                  borderRadius: '10px',
+                  padding: '10px',
+                  boxShadow: '0 10px 25px rgba(15, 23, 42, 0.16)',
+                  width: '232px'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: '700', color: '#334155' }}>Couleur du texte</span>
+                  <button
+                    type="button"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => applyTextColor('#1E293B', true)}
+                    style={{
+                      fontSize: '0.7rem',
+                      color: '#64748B',
+                      background: '#F1F5F9',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '4px',
+                      padding: '2px 6px',
+                      cursor: 'pointer'
+                    }}
+                    title="Réinitialiser la couleur par défaut"
+                  >
+                    Par défaut
+                  </button>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: '5px', marginBottom: '10px' }}>
+                  {TEXT_COLOR_PALETTE.map((hex) => (
+                    <button
+                      key={hex}
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => applyTextColor(hex, true)}
+                      title={hex}
+                      style={{
+                        width: '22px',
+                        height: '22px',
+                        borderRadius: '5px',
+                        background: hex,
+                        border: selectedColor.toUpperCase() === hex.toUpperCase()
+                          ? '2px solid #0F172A'
+                          : hex === '#FFFFFF'
+                            ? '1px solid #CBD5E1'
+                            : '1px solid rgba(0,0,0,0.12)',
+                        cursor: 'pointer',
+                        padding: 0,
+                        boxShadow: selectedColor.toUpperCase() === hex.toUpperCase() ? '0 0 0 1px #FFFFFF inset' : 'none'
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <label
+                  onMouseDown={() => saveSelection()}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '8px',
+                    padding: '6px 8px',
+                    background: '#F8FAFC',
+                    borderRadius: '6px',
+                    border: '1px solid #E2E8F0',
+                    cursor: 'pointer',
+                    fontSize: '0.76rem',
+                    fontWeight: '600',
+                    color: '#334155'
+                  }}
+                >
+                  <span>Toutes les couleurs</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <code style={{ fontSize: '0.72rem', color: '#64748B' }}>{selectedColor.toUpperCase()}</code>
+                    <input
+                      type="color"
+                      value={selectedColor}
+                      onMouseDown={() => saveSelection()}
+                      onChange={(e) => applyTextColor(e.target.value, false)}
+                      style={{ width: '24px', height: '24px', border: 'none', background: 'none', padding: 0, cursor: 'pointer' }}
+                    />
+                  </span>
+                </label>
+              </div>
+            )}
           </div>
 
           <span style={{ width: '1px', height: '22px', background: '#E2E8F0', margin: '0 4px' }} />
