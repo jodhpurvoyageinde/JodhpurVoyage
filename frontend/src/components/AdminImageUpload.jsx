@@ -219,8 +219,7 @@ const AdminImageUpload = ({
                   alignItems: 'center',
                   gap: '6px',
                   whiteSpace: 'nowrap',
-                  fontWeight: '600',
-                  background: '#FFFFFF'
+                  fontWeight: '600'
                 }}
               >
                 <i className="fas fa-th"></i> View All Uploaded Photos

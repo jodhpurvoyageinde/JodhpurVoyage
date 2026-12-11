@@ -1427,7 +1427,6 @@ const AdminTours = () => {
                     <button
                       type="button"
                       className="btn btn-sm btn-outline"
-                      style={{ background: '#FFFFFF', borderColor: '#0D9488', color: '#0D9488' }}
                       disabled={uploadingGallery}
                       onClick={() => galleryFileInputRef.current?.click()}
                     >
@@ -1441,7 +1440,6 @@ const AdminTours = () => {
                     <button
                       type="button"
                       className="btn btn-sm btn-outline"
-                      style={{ background: '#FFFFFF' }}
                       onClick={() => setShowSliderUploadedModal(true)}
                     >
                       <i className="fas fa-th"></i> View All Uploaded Photos
