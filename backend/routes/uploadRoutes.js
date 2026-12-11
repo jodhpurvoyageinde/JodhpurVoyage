@@ -185,6 +185,98 @@ router.post('/multiple', multerWrapper(upload.array('images', 30)), async (req, 
   }
 });
 
+// GET /api/upload/list - List all uploaded images (local /uploads + Cloudinary if configured)
+router.get('/list', async (req, res) => {
+  try {
+    const images = [];
+    const host = req.get('host');
+    const protocol = req.protocol;
+    const allowedExt = /\.(jpeg|jpg|png|webp|gif|svg|bmp|tiff|avif)$/i;
+
+    if (fs.existsSync(uploadDir)) {
+      const files = fs.readdirSync(uploadDir);
+      for (const file of files) {
+        if (!allowedExt.test(file)) continue;
+        const filePath = path.join(uploadDir, file);
+        try {
+          const stat = fs.statSync(filePath);
+          if (stat.isFile()) {
+            images.push({
+              url: `${protocol}://${host}/uploads/${encodeURIComponent(file)}`,
+              filename: file,
+              provider: 'local',
+              size: stat.size,
+              createdAt: stat.mtimeMs
+            });
+          }
+        } catch (e) {}
+      }
+    }
+
+    if (configureCloudinary()) {
+      try {
+        const cloudRes = await cloudinary.api.resources({
+          type: 'upload',
+          prefix: 'jodhpurvoyage/',
+          max_results: 100
+        });
+        if (Array.isArray(cloudRes?.resources)) {
+          for (const item of cloudRes.resources) {
+            images.push({
+              url: item.secure_url,
+              public_id: item.public_id,
+              filename: item.public_id.split('/').pop(),
+              provider: 'cloudinary',
+              size: item.bytes,
+              createdAt: new Date(item.created_at).getTime()
+            });
+          }
+        }
+      } catch (cloudErr) {
+        console.warn('Cloudinary list warning:', cloudErr.message);
+      }
+    }
+
+    images.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    return res.json({ success: true, images });
+  } catch (err) {
+    console.error('Error listing uploaded images:', err);
+    return res.status(500).json({ success: false, message: 'Failed to list uploaded images.' });
+  }
+});
+
+// DELETE /api/upload - Delete an uploaded image from local folder or Cloudinary
+router.delete('/', async (req, res) => {
+  try {
+    const { filename, public_id, provider } = { ...req.query, ...req.body };
+
+    if (!filename && !public_id) {
+      return res.status(400).json({ success: false, message: 'Missing filename or public_id.' });
+    }
+
+    if ((provider === 'cloudinary' || (!filename && public_id)) && configureCloudinary()) {
+      const result = await cloudinary.uploader.destroy(public_id);
+      return res.json({ success: true, provider: 'cloudinary', result });
+    }
+
+    if (filename) {
+      const safeName = path.basename(filename);
+      const filePath = path.join(uploadDir, safeName);
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+        fs.unlinkSync(filePath);
+        return res.json({ success: true, provider: 'local', filename: safeName });
+      }
+      return res.status(404).json({ success: false, message: 'File not found in uploads folder.' });
+    }
+
+    return res.status(400).json({ success: false, message: 'Unable to delete image.' });
+  } catch (err) {
+    console.error('Error deleting uploaded image:', err);
+    return res.status(500).json({ success: false, message: err.message || 'Failed to delete image.' });
+  }
+});
+
 // GET /api/upload/status - Check Cloudinary configuration status
 router.get('/status', (req, res) => {
   const isConfigured = !!(

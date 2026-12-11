@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { uploadImage } from '../services/api';
+import UploadedPhotosModal from './UploadedPhotosModal';
 
 const AdminImageUpload = ({
   value = '',
@@ -12,6 +13,7 @@ const AdminImageUpload = ({
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
   const [dragOver, setDragOver] = useState(false);
+  const [showGalleryModal, setShowGalleryModal] = useState(false);
   const fileInputRef = useRef(null);
 
   const handleFile = async (file) => {
@@ -183,7 +185,7 @@ const AdminImageUpload = ({
 
           {/* Controls & Upload Button */}
           <div style={{ flex: 1, minWidth: '220px' }}>
-            <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+            <div style={{ display: 'flex', gap: '8px', marginBottom: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
               <button
                 type="button"
                 className="btn btn-sm btn-primary"
@@ -206,6 +208,22 @@ const AdminImageUpload = ({
                     <i className="fas fa-cloud-upload-alt"></i> Upload from Device
                   </>
                 )}
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-sm btn-outline"
+                onClick={() => setShowGalleryModal(true)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  whiteSpace: 'nowrap',
+                  fontWeight: '600',
+                  background: '#FFFFFF'
+                }}
+              >
+                <i className="fas fa-th"></i> View All Uploaded Photos
               </button>
 
               <span
@@ -262,6 +280,16 @@ const AdminImageUpload = ({
           </div>
         )}
       </div>
+
+      <UploadedPhotosModal
+        isOpen={showGalleryModal}
+        onClose={() => setShowGalleryModal(false)}
+        selectedUrls={value ? [value] : []}
+        onSelect={(url) => onChange(url)}
+        onDeleted={(deletedUrl) => {
+          if (value === deletedUrl) onChange('');
+        }}
+      />
     </div>
   );
 };

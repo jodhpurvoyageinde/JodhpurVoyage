@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
 import AdminImageUpload from '../../components/AdminImageUpload';
 import RichTextEditor from '../../components/RichTextEditor';
+import UploadedPhotosModal from '../../components/UploadedPhotosModal';
 import { 
   fetchAdminTours, 
   fetchAdminDestinations, 
@@ -99,6 +100,7 @@ const AdminTours = () => {
   const [formData, setFormData] = useState(initialForm);
   const [galleryUrlInput, setGalleryUrlInput] = useState('');
   const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [showSliderUploadedModal, setShowSliderUploadedModal] = useState(false);
   const galleryFileInputRef = useRef(null);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -1436,6 +1438,15 @@ const AdminTours = () => {
                       )}
                     </button>
 
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline"
+                      style={{ background: '#FFFFFF' }}
+                      onClick={() => setShowSliderUploadedModal(true)}
+                    >
+                      <i className="fas fa-th"></i> View All Uploaded Photos
+                    </button>
+
                     <div style={{ display: 'flex', gap: '4px', flex: 1, minWidth: '220px' }}>
                       <input
                         type="url"
@@ -1491,6 +1502,30 @@ const AdminTours = () => {
                       </button>
                     )}
                   </div>
+
+                  <UploadedPhotosModal
+                    isOpen={showSliderUploadedModal}
+                    onClose={() => setShowSliderUploadedModal(false)}
+                    multiple={true}
+                    selectedUrls={formData.gallery || []}
+                    onSelect={(url) => {
+                      setFormData((prev) => {
+                        const current = prev.gallery || [];
+                        const exists = current.includes(url);
+                        return {
+                          ...prev,
+                          gallery: exists ? current.filter((u) => u !== url) : [...current, url]
+                        };
+                      });
+                    }}
+                    onDeleted={(deletedUrl) => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        image: prev.image === deletedUrl ? '' : prev.image,
+                        gallery: (prev.gallery || []).filter((u) => u !== deletedUrl)
+                      }));
+                    }}
+                  />
 
                   {/* Slider Thumbnails Strip */}
                   {formData.gallery && formData.gallery.length > 0 ? (

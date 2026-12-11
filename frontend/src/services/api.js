@@ -95,6 +95,11 @@ export const uploadImage = (file) => {
   return API.post('/upload', formData);
 };
 
+export const fetchUploadedImages = () => API.get('/upload/list');
+
+export const deleteUploadedImage = ({ filename, public_id, provider }) =>
+  API.delete('/upload', { data: { filename, public_id, provider } });
+
 export const uploadMultipleImages = async (files) => {
   const fileArray = Array.from(files);
   if (!fileArray.length) return { data: { success: true, files: [], urls: [] } };
