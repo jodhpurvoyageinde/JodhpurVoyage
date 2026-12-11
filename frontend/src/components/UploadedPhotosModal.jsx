@@ -1,7 +1,14 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { fetchUploadedImages, deleteUploadedImage } from '../services/api';
 
 const PAGE_SIZE = 16; // 4x4 grid
+
+const formatBytes = (bytes) => {
+  if (!bytes || typeof bytes !== 'number') return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+};
 
 const UploadedPhotosModal = ({
   isOpen,
@@ -16,6 +23,7 @@ const UploadedPhotosModal = ({
   const [error, setError] = useState('');
   const [deletingKey, setDeletingKey] = useState(null);
   const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const loadImages = useCallback(async () => {
     setLoading(true);
@@ -35,19 +43,35 @@ const UploadedPhotosModal = ({
 
   useEffect(() => {
     if (isOpen) {
+      setSearchQuery('');
       loadImages();
     }
   }, [isOpen, loadImages]);
 
+  const filteredImages = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return images;
+    return images.filter(
+      (img) =>
+        (img.filename || '').toLowerCase().includes(q) ||
+        (img.url || '').toLowerCase().includes(q)
+    );
+  }, [images, searchQuery]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [searchQuery]);
+
   if (!isOpen) return null;
 
-  const totalPages = Math.max(1, Math.ceil(images.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filteredImages.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
-  const visibleImages = images.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const startIdx = (safePage - 1) * PAGE_SIZE;
+  const visibleImages = filteredImages.slice(startIdx, startIdx + PAGE_SIZE);
 
   const handleDelete = async (e, img) => {
     e.stopPropagation();
-    if (!window.confirm('Remove this image from the uploads folder?')) return;
+    if (!window.confirm('Remove this image permanently from the uploads folder?')) return;
 
     const key = img.public_id || img.filename || img.url;
     setDeletingKey(key);
@@ -73,7 +97,9 @@ const UploadedPhotosModal = ({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.65)',
+        background: 'rgba(15, 23, 42, 0.72)',
+        backdropFilter: 'blur(6px)',
+        WebkitBackdropFilter: 'blur(6px)',
         zIndex: 100000,
         display: 'flex',
         alignItems: 'center',
@@ -81,54 +107,123 @@ const UploadedPhotosModal = ({
         padding: '20px'
       }}
     >
+      <style>{`
+        .jv-photo-card {
+          transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .jv-photo-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16) !important;
+        }
+        .jv-photo-card img {
+          transition: transform 0.35s ease;
+        }
+        .jv-photo-card:hover img {
+          transform: scale(1.06);
+        }
+        .jv-photo-card .jv-photo-overlay {
+          opacity: 0;
+          transition: opacity 0.2s ease;
+        }
+        .jv-photo-card:hover .jv-photo-overlay {
+          opacity: 1;
+        }
+        .jv-photo-delete-btn {
+          transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        .jv-photo-delete-btn:hover {
+          transform: scale(1.12);
+          background: #DC2626 !important;
+        }
+      `}</style>
+
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
           background: '#FFFFFF',
-          borderRadius: '14px',
+          borderRadius: '18px',
           width: '100%',
-          maxWidth: '820px',
+          maxWidth: '900px',
           maxHeight: '90vh',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          boxShadow: '0 24px 48px rgba(15, 23, 42, 0.28)'
+          border: '1px solid rgba(255, 255, 255, 0.18)',
+          boxShadow: '0 28px 60px rgba(15, 23, 42, 0.38)'
         }}
       >
         {/* Header */}
         <div
           style={{
-            padding: '14px 20px',
-            background: '#1E293B',
+            padding: '16px 22px',
+            background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
             color: '#FFFFFF',
             display: 'flex',
             justifyContent: 'space-between',
-            alignItems: 'center'
+            alignItems: 'center',
+            gap: '12px'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <i className="fas fa-th" style={{ color: '#C59B27', fontSize: '1.05rem' }}></i>
-            <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#FFFFFF' }}>
-              All Uploaded Photos ({images.length})
-            </h4>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '10px',
+                background: 'rgba(197, 155, 39, 0.16)',
+                border: '1px solid rgba(197, 155, 39, 0.4)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#FBBF24',
+                fontSize: '1rem'
+              }}
+            >
+              <i className="fas fa-images"></i>
+            </div>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '0.01em' }}>
+                  Uploaded Media Library
+                </h4>
+                <span
+                  style={{
+                    background: 'rgba(13, 148, 136, 0.25)',
+                    border: '1px solid rgba(45, 212, 191, 0.35)',
+                    color: '#5EEAD4',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    padding: '2px 9px',
+                    borderRadius: '999px'
+                  }}
+                >
+                  {filteredImages.length} {filteredImages.length === 1 ? 'photo' : 'photos'}
+                </span>
+              </div>
+              <p style={{ margin: '2px 0 0', fontSize: '0.76rem', color: '#94A3B8' }}>
+                Select a photo to insert, or click <strong style={{ color: '#FCA5A5' }}>×</strong> to remove it from the folder
+              </p>
+            </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <button
               type="button"
               onClick={loadImages}
               disabled={loading}
-              title="Refresh"
+              title="Refresh media list"
               style={{
-                background: 'rgba(255,255,255,0.12)',
-                border: 'none',
-                color: '#FFFFFF',
-                borderRadius: '6px',
-                padding: '5px 10px',
+                background: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                color: '#F8FAFC',
+                borderRadius: '8px',
+                padding: '7px 12px',
                 fontSize: '0.78rem',
+                fontWeight: 600,
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '5px'
+                gap: '6px'
               }}
             >
               <i className={`fas fa-sync-alt ${loading ? 'fa-spin' : ''}`}></i>
@@ -138,13 +233,18 @@ const UploadedPhotosModal = ({
               type="button"
               onClick={onClose}
               style={{
-                background: 'none',
-                border: 'none',
-                color: '#94A3B8',
-                fontSize: '1.4rem',
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                color: '#CBD5E1',
+                fontSize: '1.25rem',
                 lineHeight: 1,
                 cursor: 'pointer',
-                padding: '0 4px'
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
               }}
               title="Close"
             >
@@ -153,28 +253,116 @@ const UploadedPhotosModal = ({
           </div>
         </div>
 
+        {/* Search & Info Bar */}
+        <div
+          style={{
+            padding: '10px 22px',
+            background: '#F8FAFC',
+            borderBottom: '1px solid #E2E8F0',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+            flexWrap: 'wrap'
+          }}
+        >
+          <div style={{ position: 'relative', flex: '1', minWidth: '220px', maxWidth: '340px' }}>
+            <i
+              className="fas fa-search"
+              style={{
+                position: 'absolute',
+                left: '11px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: '#94A3B8',
+                fontSize: '0.8rem',
+                pointerEvents: 'none'
+              }}
+            ></i>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by filename..."
+              style={{
+                width: '100%',
+                padding: '7px 30px 7px 32px',
+                borderRadius: '8px',
+                border: '1px solid #CBD5E1',
+                background: '#FFFFFF',
+                fontSize: '0.82rem',
+                color: '#0F172A',
+                outline: 'none',
+                boxSizing: 'border-box'
+              }}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                style={{
+                  position: 'absolute',
+                  right: '8px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  color: '#94A3B8',
+                  cursor: 'pointer',
+                  fontSize: '0.9rem',
+                  padding: '0 2px'
+                }}
+              >
+                &times;
+              </button>
+            )}
+          </div>
+
+          {multiple && selectedUrls.length > 0 && (
+            <span
+              style={{
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                color: '#0F766E',
+                background: '#CCFBF1',
+                padding: '4px 10px',
+                borderRadius: '999px'
+              }}
+            >
+              <i className="fas fa-check-circle" style={{ marginRight: '5px' }}></i>
+              {selectedUrls.length} selected in slider
+            </span>
+          )}
+        </div>
+
         {/* Body: 4x4 Grid */}
-        <div style={{ padding: '18px 20px', overflowY: 'auto', flex: 1 }}>
+        <div style={{ padding: '18px 22px', overflowY: 'auto', flex: 1, background: '#F1F5F9' }}>
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '50px 20px', color: '#64748B' }}>
-              <i className="fas fa-spinner fa-spin" style={{ fontSize: '2rem', color: '#0D9488', marginBottom: '10px', display: 'block' }}></i>
-              Loading uploaded photos...
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748B' }}>
+              <i className="fas fa-circle-notch fa-spin" style={{ fontSize: '2.2rem', color: '#0D9488', marginBottom: '12px', display: 'block' }}></i>
+              <span style={{ fontWeight: 600, fontSize: '0.92rem' }}>Loading uploaded photos...</span>
             </div>
           ) : error ? (
-            <div style={{ padding: '16px', background: '#FEE2E2', color: '#B91C1C', borderRadius: '8px', fontSize: '0.88rem' }}>
+            <div style={{ padding: '16px', background: '#FEE2E2', color: '#B91C1C', borderRadius: '10px', fontSize: '0.88rem', border: '1px solid #FECACA' }}>
+              <i className="fas fa-exclamation-circle" style={{ marginRight: '8px' }}></i>
               {error}
             </div>
-          ) : images.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '50px 20px', color: '#64748B', border: '1px dashed #CBD5E1', borderRadius: '10px' }}>
-              <i className="far fa-images" style={{ fontSize: '2.4rem', color: '#94A3B8', marginBottom: '10px', display: 'block' }}></i>
-              No uploaded photos found in the folder.
+          ) : filteredImages.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748B', background: '#FFFFFF', border: '1px dashed #CBD5E1', borderRadius: '12px' }}>
+              <i className="far fa-images" style={{ fontSize: '2.6rem', color: '#94A3B8', marginBottom: '10px', display: 'block' }}></i>
+              <div style={{ fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
+                {searchQuery ? 'No matching photos found' : 'No uploaded photos found'}
+              </div>
+              <div style={{ fontSize: '0.8rem' }}>
+                {searchQuery ? 'Try a different filename or clear the search.' : 'Upload an image to see it here.'}
+              </div>
             </div>
           ) : (
             <div
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4, 1fr)',
-                gap: '12px'
+                gap: '14px'
               }}
             >
               {visibleImages.map((img) => {
@@ -185,6 +373,7 @@ const UploadedPhotosModal = ({
                 return (
                   <div
                     key={key}
+                    className="jv-photo-card"
                     onClick={() => {
                       if (isDeleting) return;
                       if (onSelect) onSelect(img.url);
@@ -194,13 +383,15 @@ const UploadedPhotosModal = ({
                     style={{
                       position: 'relative',
                       aspectRatio: '4 / 3',
-                      borderRadius: '8px',
+                      borderRadius: '12px',
                       overflow: 'hidden',
-                      border: isSelected ? '2px solid #0D9488' : '1px solid #CBD5E1',
+                      border: isSelected ? '2.5px solid #0D9488' : '1px solid #E2E8F0',
                       background: '#0F172A',
                       cursor: isDeleting ? 'wait' : 'pointer',
-                      boxShadow: isSelected ? '0 0 0 2px rgba(13, 148, 136, 0.25)' : '0 1px 3px rgba(0,0,0,0.08)',
-                      opacity: isDeleting ? 0.5 : 1
+                      boxShadow: isSelected
+                        ? '0 0 0 3px rgba(13, 148, 136, 0.25), 0 6px 14px rgba(15, 23, 42, 0.12)'
+                        : '0 2px 8px rgba(15, 23, 42, 0.08)',
+                      opacity: isDeleting ? 0.45 : 1
                     }}
                   >
                     <img
@@ -215,15 +406,16 @@ const UploadedPhotosModal = ({
                     {/* Top-right cross button to remove image from folder */}
                     <button
                       type="button"
+                      className="jv-photo-delete-btn"
                       onClick={(e) => handleDelete(e, img)}
                       disabled={isDeleting}
                       title="Remove image from folder"
                       style={{
                         position: 'absolute',
-                        top: '6px',
-                        right: '6px',
-                        width: '24px',
-                        height: '24px',
+                        top: '7px',
+                        right: '7px',
+                        width: '25px',
+                        height: '25px',
                         borderRadius: '50%',
                         border: '2px solid #FFFFFF',
                         background: '#EF4444',
@@ -231,12 +423,12 @@ const UploadedPhotosModal = ({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        fontSize: '0.85rem',
+                        fontSize: '0.9rem',
                         fontWeight: 'bold',
                         lineHeight: 1,
                         cursor: 'pointer',
-                        boxShadow: '0 2px 6px rgba(0,0,0,0.3)',
-                        zIndex: 2,
+                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.35)',
+                        zIndex: 3,
                         padding: 0
                       }}
                     >
@@ -248,19 +440,71 @@ const UploadedPhotosModal = ({
                       <span
                         style={{
                           position: 'absolute',
-                          bottom: '6px',
-                          left: '6px',
+                          top: '7px',
+                          left: '7px',
                           background: '#0D9488',
                           color: '#FFFFFF',
                           fontSize: '0.68rem',
                           fontWeight: 700,
-                          padding: '2px 6px',
-                          borderRadius: '4px'
+                          padding: '3px 8px',
+                          borderRadius: '999px',
+                          boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          zIndex: 2
                         }}
                       >
-                        Selected
+                        <i className="fas fa-check" style={{ fontSize: '0.62rem' }}></i> Selected
                       </span>
                     )}
+
+                    {/* Hover gradient info bar */}
+                    <div
+                      className="jv-photo-overlay"
+                      style={{
+                        position: 'absolute',
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        padding: '22px 9px 7px',
+                        background: 'linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 60%, transparent 100%)',
+                        color: '#FFFFFF',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '6px',
+                        pointerEvents: 'none',
+                        zIndex: 2
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '0.7rem',
+                          fontWeight: 600,
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          color: '#F8FAFC'
+                        }}
+                      >
+                        {img.filename || 'photo'}
+                      </span>
+                      {img.size ? (
+                        <span
+                          style={{
+                            fontSize: '0.65rem',
+                            color: '#CBD5E1',
+                            flexShrink: 0,
+                            background: 'rgba(255,255,255,0.14)',
+                            padding: '1px 5px',
+                            borderRadius: '4px'
+                          }}
+                        >
+                          {formatBytes(img.size)}
+                        </span>
+                      ) : null}
+                    </div>
                   </div>
                 );
               })}
@@ -271,32 +515,45 @@ const UploadedPhotosModal = ({
         {/* Footer with 4x4 pagination */}
         <div
           style={{
-            padding: '12px 20px',
-            background: '#F8FAFC',
+            padding: '13px 22px',
+            background: '#FFFFFF',
             borderTop: '1px solid #E2E8F0',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '10px',
+            gap: '12px',
             flexWrap: 'wrap'
           }}
         >
-          <span style={{ fontSize: '0.78rem', color: '#64748B' }}>
-            Click a photo to {multiple ? 'add/remove it' : 'select it'}, or click <strong>×</strong> to remove from folder.
+          <span style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 500 }}>
+            {filteredImages.length > 0
+              ? `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filteredImages.length)} of ${filteredImages.length}`
+              : '0 photos'}
           </span>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {totalPages > 1 && (
-              <>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginRight: '6px' }}>
                 <button
                   type="button"
                   className="btn btn-sm btn-outline"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  style={{ opacity: safePage <= 1 ? 0.45 : 1, cursor: safePage <= 1 ? 'not-allowed' : 'pointer' }}
                 >
+                  <i className="fas fa-chevron-left" style={{ fontSize: '0.72rem', marginRight: '4px' }}></i>
                   Prev
                 </button>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#334155' }}>
+                <span
+                  style={{
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    color: '#1E293B',
+                    padding: '4px 10px',
+                    background: '#F1F5F9',
+                    borderRadius: '6px'
+                  }}
+                >
                   {safePage} / {totalPages}
                 </span>
                 <button
@@ -304,10 +561,12 @@ const UploadedPhotosModal = ({
                   className="btn btn-sm btn-outline"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  style={{ opacity: safePage >= totalPages ? 0.45 : 1, cursor: safePage >= totalPages ? 'not-allowed' : 'pointer' }}
                 >
                   Next
+                  <i className="fas fa-chevron-right" style={{ fontSize: '0.72rem', marginLeft: '4px' }}></i>
                 </button>
-              </>
+              </div>
             )}
             <button type="button" className="btn btn-sm btn-primary" onClick={onClose}>
               Done
