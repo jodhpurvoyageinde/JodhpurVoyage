@@ -575,7 +575,14 @@ const DestinationDetail = ({ overrideSlug }) => {
       });
 
     // 2. Fetch tours matching this category / destination strictly
-    fetchTours({ category: currentSlug })
+    const apiCategorySlug =
+      currentSlug === 'dharamsala-himachal'
+        ? 'himachal-pradesh'
+        : currentSlug === 'rishikesh-uttarakhand'
+          ? 'rishikesh'
+          : currentSlug;
+
+    fetchTours({ category: apiCategorySlug })
       .then((res) => {
         const tourList = Array.isArray(res.data) ? res.data : [];
         const filtered = filterToursForDestination(tourList, currentSlug);

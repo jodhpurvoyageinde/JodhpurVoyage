@@ -135,7 +135,10 @@ const CATEGORY_ID_MAP = {
   'bhoutan': ['6ab21ac4bfa94bea89a588f6', '6ab21ac5bfa94bea89a58906', '6ab21ac5bfa94bea89a588fe'],
   'himachal': ['6ac6aa111f9d93a21343886c', '6ac60d86fc92c5d1638294bd'],
   'himachal-pradesh': ['6ac6aa111f9d93a21343886c', '6ac60d86fc92c5d1638294bd'],
+  'dharamsala-himachal': ['6ac6aa111f9d93a21343886c', '6ac60d86fc92c5d1638294bd'],
+  'dharamsala': ['6ac6aa111f9d93a21343886c', '6ac60d86fc92c5d1638294bd'],
   'rishikesh': ['6ab21b914a1fe5af024d961e'],
+  'rishikesh-uttarakhand': ['6ab21b914a1fe5af024d961e'],
   'madhya-pradesh': ['6ac6aa831f9d93a21343886e'],
   'darjeeling-sikkim': ['6ac6ab4f1f9d93a213438874']
 };
@@ -185,9 +188,9 @@ const buildUnifiedCategoryCondition = (category, categoryId, destination) => {
     orConditions.push({ category: /^goa$|\bgoa\b/i });
   } else if (norm === 'orissa') {
     orConditions.push({ category: /^orissa$|\borissa\b/i });
-  } else if (norm === 'himachal' || norm === 'himachal-pradesh' || norm === 'dharamsala') {
+  } else if (norm === 'himachal' || norm === 'himachal-pradesh' || norm === 'dharamsala' || norm === 'dharamsala-himachal' || norm === 'spiti' || norm === 'kinnaur' || norm === 'shimla' || norm === 'manali') {
     orConditions.push({ category: /himachal|dharamsala|spiti|kinnaur/i });
-  } else if (norm === 'rishikesh' || norm === 'uttarakhand') {
+  } else if (norm === 'rishikesh' || norm === 'rishikesh-uttarakhand' || norm === 'uttarakhand') {
     orConditions.push({ category: /rishikesh|uttarakhand/i });
   } else if (norm === 'madhya-pradesh' || norm === 'madhya') {
     orConditions.push({ category: /madhya/i });
@@ -279,8 +282,8 @@ const matchesUnifiedCategory = (t, category, categoryId, destination) => {
   if (norm === 'bombay' || norm === 'mumbai') return cat === 'bombay' || cat === 'mumbai';
   if (norm === 'goa') return cat === 'goa' || catId === 'goa';
   if (norm === 'orissa') return cat === 'orissa';
-  if (norm === 'himachal' || norm === 'himachal-pradesh') return cat.includes('himachal') || cat.includes('dharamsala');
-  if (norm === 'rishikesh') return cat.includes('rishikesh') || cat.includes('uttarakhand');
+  if (norm === 'himachal' || norm === 'himachal-pradesh' || norm === 'dharamsala' || norm === 'dharamsala-himachal') return cat.includes('himachal') || cat.includes('dharamsala') || cat.includes('spiti') || cat.includes('kinnaur');
+  if (norm === 'rishikesh' || norm === 'rishikesh-uttarakhand' || norm === 'uttarakhand') return cat.includes('rishikesh') || cat.includes('uttarakhand');
   if (norm === 'madhya-pradesh') return cat.includes('madhya');
   if (norm === 'darjeeling-sikkim') return cat.includes('darjeeling') || cat.includes('sikkim');
   if (norm === 'bhoutan') return cat.includes('bhoutan');
