@@ -1,0 +1,409 @@
+/* ==========================================================================
+   JODHPUR VOYAGE - CORE DESIGN SYSTEM & STYLES
+   Tagline: Tour Opérateur en Inde et Népal
+   Theme: Luxury French Editorial Travel (Les Maisons du Voyage inspired)
+   ========================================================================== */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* CSS Variables */
+:root {
+  /* Color Palette - Luxury French Travel (Deep Teal & Warm Gold) */
+  --color-primary: #1D747A;       /* Deep Luxury Teal */
+  --color-primary-hover: #155A5F; /* Darker Teal */
+  --color-primary-light: #F0F7F7; /* Soft Mint/Teal Tint */
+  --color-secondary: #C58B39;     /* Warm Gold / Ochre Accent */
+  --color-secondary-hover: #A9732B;
+  --color-dark: #1A2B2C;          /* Deep Charcoal Teal */
+  --color-dark-surface: #121F20;  /* Deeper Charcoal */
+  --color-brown: #4A3525;         /* Warm Earth Brown */
+  --color-cream: #F8FBFB;         /* Soft Cream */
+  --color-beige: #E6EEEE;         /* Light Teal Beige */
+  --color-white: #FFFFFF;         /* Pure White */
+  --color-text: #111111;          /* Main Text Body (Black) */
+  --color-text-muted: #222222;    /* Secondary Text (Dark Black) */
+  --color-text-light: #444444;    /* Muted Labels (Charcoal Black) */
+  --color-border: #D8E5E6;        /* Soft Border */
+  --color-border-light: #EBF2F2;  /* Subtle Border */
+  --color-gold: #B88B4A;          /* Warm Gold Accent */
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(29, 116, 122, 0.06);
+  --shadow-md: 0 6px 20px rgba(29, 116, 122, 0.1);
+  --shadow-lg: 0 12px 32px rgba(29, 116, 122, 0.15);
+  --shadow-mega: 0 20px 40px rgba(26, 43, 44, 0.18);
+
+  /* Fonts */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-nav: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Transitions */
+  --transition-fast: all 0.2s ease-in-out;
+  --transition-normal: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Layout Widths */
+  --max-width-site: 1340px;
+}
+
+/* CSS Reset & Base Defaults */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: #FAFCFC;
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: clip !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root,
+.site-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+/* Universal Text & Word Wrapping (Prevents mobile layout break from long URLs/words) */
+p, span, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, figcaption {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Typography Rules */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-dark);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+
+h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Container Utility */
+.container {
+  width: 100%;
+  max-width: var(--max-width-site);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Section Header Utility */
+.section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 2.2rem auto;
+}
+
+.section-subtitle {
+  display: inline-block;
+  font-family: var(--font-nav);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.section-subtitle::before,
+.section-subtitle::after {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--color-gold);
+  vertical-align: middle;
+  margin: 0 8px;
+}
+
+.section-title {
+  color: var(--color-dark);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.section-description {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.8rem;
+  font-family: var(--font-nav);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-normal);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Primary Teal Button */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(29, 116, 122, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(29, 116, 122, 0.45);
+}
+
+/* Secondary Gold Button */
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  box-shadow: 0 4px 14px rgba(197, 139, 57, 0.35);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-hover);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.btn-dark:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+/* Outline Teal Button (like "En savoir +") */
+.btn-outline {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  padding: 1rem 2.2rem;
+  font-size: 1rem;
+}
+
+.btn-gold {
+  background-color: var(--color-secondary);
+  color: #FFFFFF !important;
+  border: 1px solid var(--color-secondary);
+  box-shadow: 0 4px 14px rgba(197, 139, 57, 0.35);
+}
+
+.btn-gold:hover {
+  background-color: var(--color-secondary-hover);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+}
+
+.btn-outline-white {
+  background-color: transparent;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFFFFF;
+}
+
+.btn-outline-white:hover {
+  background-color: #FFFFFF;
+  color: var(--color-dark) !important;
+  transform: translateY(-2px);
+}
+
+/* Badges & Tags */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-nav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badge-primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border: 1px solid rgba(29, 116, 122, 0.25);
+}
+
+.badge-gold {
+  background-color: #FFF8EE;
+  color: var(--color-gold);
+  border: 1px solid rgba(184, 139, 74, 0.3);
+}
+
+.badge-dark {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* Background Color Modifiers */
+.bg-cream {
+  background-color: var(--color-cream);
+}
+
+.bg-beige {
+  background-color: var(--color-beige);
+}
+
+.bg-dark {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.bg-dark h1, .bg-dark h2, .bg-dark h3, .bg-dark h4 {
+  color: var(--color-white);
+}
+
+.bg-white {
+  background-color: var(--color-white);
+}
+
+/* Section Padding */
+.section-padding {
+  padding: 3.5rem 0;
+}
+
+.section-padding-lg {
+  padding: 4.5rem 0;
+}
+
+/* Notre Equipe 4-column Responsive Grid */
+.team-4col-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .team-4col-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 860px) {
+  .team-4col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .team-4col-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

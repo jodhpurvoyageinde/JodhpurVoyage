@@ -1,0 +1,676 @@
+/* ==========================================================================
+   JODHPUR VOYAGE - GLOBAL BRIDGING & UTILITY STYLES
+   ========================================================================== */
+
+:root {
+  /* Backward-compatibility aliases with the prototype design system */
+  --primary-color: var(--color-primary, #1D747A);
+  --primary-hover: var(--color-primary-hover, #155A5F);
+  --secondary-color: var(--color-dark, #1A2B2C);
+  --gold-color: var(--color-secondary, #C58B39);
+  --gold-hover: var(--color-secondary-hover, #A9732B);
+  --bg-cream: var(--color-cream, #F8FBFB);
+  --font-serif: var(--font-heading, 'Playfair Display', Georgia, serif);
+  --font-sans: var(--font-nav, 'Montserrat', sans-serif);
+}
+
+/* Ensure smooth modal display and helper utilities */
+.text-center {
+  text-align: center;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Fix for any React router Links that use btn or card classes */
+a.destination-card-link,
+a.mega-inspiration-card,
+a.search-tag {
+  cursor: pointer;
+}
+
+.destinations-carousel-container {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  padding: 0.5rem 0 1rem 0;
+}
+
+.destinations-carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.destinations-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  flex-shrink: 0;
+}
+
+.testimonial-slider {
+  position: relative;
+  min-height: 180px;
+}
+
+.testimonial-item {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.testimonial-item.active {
+  display: block;
+  opacity: 1;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+  display: flex;
+  align-items: center;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  position: relative;
+}
+
+.hero-slider-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-slider-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.region-card.hidden {
+  display: none !important;
+}
+
+/* Cleaned HTML Content Styles (WordPress & Rich Text Support) */
+.tour-overview-content img,
+.blog-detail-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.tour-overview-content .social-icon-img,
+.blog-detail-content .social-icon-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: inline-block;
+  margin-right: 12px;
+  vertical-align: middle;
+  transition: transform 0.2s ease;
+}
+
+.tour-overview-content .social-icon-img:hover,
+.blog-detail-content .social-icon-img:hover {
+  transform: scale(1.1);
+}
+
+.tour-overview-content .social-links,
+.blog-detail-content .social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.tour-overview-content p,
+.blog-detail-content p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.tour-overview-content p:empty,
+.tour-overview-content div:empty,
+.tour-overview-content span:empty,
+.blog-detail-content p:empty,
+.blog-detail-content div:empty,
+.blog-detail-content span:empty {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+}
+
+.tour-overview-content h1,
+.tour-overview-content h2,
+.tour-overview-content h3,
+.tour-overview-content h4,
+.blog-detail-content h1,
+.blog-detail-content h2,
+.blog-detail-content h3,
+.blog-detail-content h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.8rem;
+  color: var(--secondary-color);
+}
+
+/* Immediate Close of Mega Menu on Package Click */
+.site-header .mega-menu.force-closed,
+.site-header .nav-item.has-mega:hover .mega-menu.force-closed,
+.site-header .mega-menu.force-closed:hover {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(10px) !important;
+  transition: none !important;
+}
+
+/* Disable full-page image dark overlays for top hero banners */
+.hero-slide-overlay,
+.sur-mesure-hero-overlay,
+.collage-img-overlay,
+.mega-featured-card::before {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Ensure destination cards and editorial cards show titles, subtitle & links with bottom gradient */
+.destination-card-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(to top, rgba(26, 43, 44, 0.92) 0%, rgba(26, 43, 44, 0.25) 55%, rgba(0, 0, 0, 0) 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding: 0.85rem !important;
+  color: #ffffff !important;
+  z-index: 2 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.destination-card-title {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin-bottom: 0.15rem !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+}
+
+.destination-card-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  font-family: var(--font-nav, 'Montserrat', sans-serif) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  color: #59D2D9 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  transition: gap 0.3s ease, color 0.3s ease !important;
+}
+
+.destination-card:hover .destination-card-link,
+.editorial-card:hover .destination-card-link {
+  color: #FFFFFF !important;
+  gap: 0.75rem !important;
+}
+
+.editorial-card.region-card {
+  text-decoration: none !important;
+}
+
+.editorial-card-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(to top, rgba(26, 43, 44, 0.88) 0%, rgba(26, 43, 44, 0.15) 60%, rgba(0, 0, 0, 0) 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding: clamp(0.85rem, 2.5vw, 1.6rem) !important;
+  color: #ffffff !important;
+  z-index: 2 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+.editorial-card-title {
+  color: #ffffff !important;
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem) !important;
+  line-height: 1.25 !important;
+  margin-bottom: 0.35rem !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+.editorial-card-text {
+  color: #E2E8F0 !important;
+  font-size: clamp(0.82rem, 1.8vw, 0.95rem) !important;
+  line-height: 1.4 !important;
+}
+
+/* Ensure background image elements stay 100% bright, vivid, and un-shaded */
+.sur-mesure-hero-bg,
+.hero-slide-bg,
+.reviews-hero-bg,
+.blog-hero-bg,
+.rajasthan-hero-bg,
+.destinations-hero-bg,
+.infos-hero-bg,
+.about-hero-bg,
+.tour-detail-hero-bg,
+.tours-hero-bg,
+.mesure-hero-bg,
+.team-hero-bg,
+.contact-hero-bg {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Completely remove dark overlays over hero banner images FOR ALL PAGES */
+.hero-slide-overlay,
+.sur-mesure-hero-overlay,
+.reviews-hero-section::before,
+.destinations-hero-section::before,
+.tours-hero-section::before,
+.blog-hero-section::before,
+.about-hero-section::before,
+.contact-hero-section::before,
+.team-hero-section::before,
+.infos-hero-section::before,
+.hero-banner-overlay,
+.destinations-hero-overlay,
+.page-hero-overlay,
+.hero-overlay,
+.reviews-hero-section .overlay {
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Clear dark container backgrounds behind transparent hero banners */
+.reviews-hero-section,
+.destinations-hero-section,
+.tours-hero-section,
+.blog-hero-section,
+.contact-hero-section,
+.infos-hero-section,
+.about-hero-section,
+.team-hero-section {
+  background-color: transparent !important;
+}
+
+/* Ensure hero content text stays ultra crisp and readable without dark overlay */
+.reviews-hero-content,
+.destinations-hero-content,
+.hero-slide-content,
+.page-hero-content {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 4px 20px rgba(0, 0, 0, 0.95) !important;
+}
+
+/* Reduce hero title font sizes for all pages ("font size km aani chahiye") */
+.reviews-hero-title,
+.destinations-hero-title,
+.hero-title,
+.sur-mesure-title,
+.page-hero-title,
+.blog-hero-title,
+.contact-hero-title,
+.infos-hero-title,
+.about-hero-title,
+.team-hero-title {
+  font-size: clamp(1.35rem, 2.5vw, 2.05rem) !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   GLOBAL RESPONSIVE SYSTEM (TABLET, MOBILE & DESKTOP HARMONY)
+   ========================================================================== */
+
+/* Universal Fluid Container & Media Rules */
+.container {
+  width: 100% !important;
+  max-width: 1320px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: clamp(1rem, 3vw, 2.5rem) !important;
+  padding-right: clamp(1rem, 3vw, 2.5rem) !important;
+  box-sizing: border-box !important;
+}
+
+img, video, iframe, embed, object, svg {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* TABLET LANDSCAPE & PORTRAIT (max-width: 1024px) */
+@media (max-width: 1024px) {
+  /* iOS Safari Auto-Zoom Prevention */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  input[type="search"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Filter & Search Bar Responsiveness */
+  .tours-filter-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.85rem !important;
+  }
+
+  .tours-chips-wrapper {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 6px !important;
+    scrollbar-width: none !important;
+    gap: 0.5rem !important;
+  }
+
+  .tours-chips-wrapper::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .tours-city-wrapper,
+  .tours-search-wrapper {
+    min-width: 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Two-column layout stacking */
+  .tour-detail-container,
+  .commentaire-layout-grid,
+  .contact-grid,
+  .about-grid,
+  .scorecard-wrapper {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .tour-detail-container aside {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Tablet Grids */
+  .tours-grid,
+  .editorial-grid,
+  .home-blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+  }
+
+  .grid-col-8, .grid-col-4, .grid-col-6 {
+    grid-column: span 1 !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2rem !important;
+  }
+}
+
+/* MOBILE LANDSCAPE & PHONES (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Section Padding */
+  .section-padding {
+    padding: clamp(2.5rem, 6vw, 3.5rem) 0 !important;
+  }
+
+  .section-header {
+    margin-bottom: 1.8rem !important;
+  }
+
+  .section-title {
+    font-size: clamp(1.4rem, 4.5vw, 1.85rem) !important;
+  }
+
+  .section-description {
+    font-size: 0.9rem !important;
+  }
+
+  /* Grids Collapse to 1 Column */
+  .tours-grid,
+  .editorial-grid,
+  .home-blog-grid,
+  .pillars-grid,
+  .why-us-grid,
+  .kpi-grid,
+  .religions-grid,
+  .castes-grid,
+  .process-grid,
+  .region-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .grid-col-8, .grid-col-4, .grid-col-6 {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Filter Tabs Bar (Horizontal Touch Swiping) */
+  .filter-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    justify-content: flex-start !important;
+    padding-bottom: 6px !important;
+    scrollbar-width: none !important;
+    gap: 0.5rem !important;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .filter-btn {
+    white-space: nowrap !important;
+    font-size: 0.82rem !important;
+    padding: 0.45rem 1rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Destination Carousel Cards */
+  .destination-card {
+    flex: 0 0 clamp(145px, 42vw, 170px) !important;
+    width: clamp(145px, 42vw, 170px) !important;
+    min-width: clamp(145px, 42vw, 170px) !important;
+    height: clamp(190px, 50vw, 215px) !important;
+  }
+
+  .destination-card-title {
+    font-size: 0.98rem !important;
+  }
+
+  /* Forms Full Width Columns */
+  .form-row-2col,
+  .contact-form-row,
+  .form-row-compact {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Multi-Step Form Responsive */
+  .choice-card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .form-step-progress {
+    display: flex !important;
+    justify-content: space-around !important;
+    gap: 0.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .step-label {
+    font-size: 0.75rem !important;
+  }
+
+  /* Modals Full Responsiveness */
+  .booking-modal,
+  .modal-dialog {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    max-height: 92vh !important;
+    margin: auto !important;
+    border-radius: 12px !important;
+  }
+
+  .booking-modal-body,
+  .modal-body {
+    padding: 1.2rem 1rem !important;
+    max-height: calc(92vh - 80px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Reviews Filter & Action Bar */
+  .reviews-filter-bar {
+    padding: 1rem !important;
+  }
+
+  .commentaire-action-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+
+  .commentaire-action-bar .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Footer Bottom */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 0.75rem !important;
+  }
+}
+
+/* MOBILE SMALL (max-width: 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+  }
+
+  .hero-slider-section {
+    height: clamp(310px, 48vh, 390px) !important;
+    min-height: unset !important;
+  }
+
+  .hero-slide-content {
+    padding: 0 0.85rem !important;
+  }
+
+  .hero-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.65rem !important;
+  }
+
+  .hero-buttons .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  .hero-controls {
+    bottom: 0.6rem !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
+  }
+
+  .hero-arrow {
+    display: none !important;
+  }
+
+  .welcome-collage {
+    height: 290px !important;
+    max-width: 100% !important;
+  }
+
+  .collage-main-frame {
+    width: 88% !important;
+    height: 210px !important;
+  }
+
+  .collage-secondary-frame {
+    width: 65% !important;
+    height: 160px !important;
+  }
+
+  .collage-badge-experience {
+    left: 8px !important;
+    bottom: -10px !important;
+    padding: 0.35rem 0.75rem !important;
+  }
+
+  .collage-badge-number {
+    font-size: 1.5rem !important;
+  }
+
+  .floating-whatsapp {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.35rem !important;
+    bottom: 1rem !important;
+    right: 1rem !important;
+  }
+
+  .scroll-to-top {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 0.85rem !important;
+    bottom: 4.2rem !important;
+    right: 1rem !important;
+  }
+}
+
+
+
