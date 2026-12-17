@@ -1,90 +1,37 @@
-import mongoose from 'mongoose';
+import { createMySQLModel } from './MySQLModel.js';
 
-const attractionSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  description: { type: String, required: true },
-  image: { type: String }
-});
+const slugify = (str) =>
+  String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
-const destinationSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true
+const Destination = createMySQLModel({
+  table: 'cities',
+  columns: [
+    '_id', 'name', 'slug', 'customUrl', 'region', 'tagline',
+    'shortDescription', 'fullDescription', 'bestTimeToVisit', 'climateInfo',
+    'image', 'gallery', 'highlights', 'keyAttractions', 'featured', 'published',
+    'seoTitle', 'seoDescription', 'seoKeywords',
+    'metaTitle', 'metaDescription', 'metaKeywords',
+    'createdAt', 'updatedAt'
+  ],
+  jsonFields: ['gallery', 'highlights', 'keyAttractions'],
+  booleanFields: ['featured', 'published'],
+  defaults: {
+    featured: false,
+    published: true,
+    gallery: [],
+    highlights: [],
+    keyAttractions: []
   },
-  slug: {
-    type: String,
-    required: true,
-    unique: true,
-    lowercase: true,
-    trim: true
-  },
-  customUrl: {
-    type: String,
-    lowercase: true,
-    trim: true,
-    default: ''
-  },
-  region: {
-    type: String,
-    required: true,
-    enum: ['inde-du-nord', 'inde-du-sud', 'inde-de-louest', 'inde-du-ouest', 'ouest', 'ladakh', 'rajasthan', 'gujarat', 'nepal', 'bhoutan', 'centre-est'],
-    default: 'inde-du-nord'
-  },
-  tagline: {
-    type: String,
-    trim: true
-  },
-  shortDescription: {
-    type: String,
-    required: true
-  },
-  fullDescription: {
-    type: String
-  },
-  bestTimeToVisit: {
-    type: String,
-    default: "D'octobre à avril"
-  },
-  climateInfo: {
-    type: String
-  },
-  image: {
-    type: String,
-    required: true
-  },
-  gallery: [{
-    type: String
-  }],
-  highlights: [{
-    type: String
-  }],
-  keyAttractions: [attractionSchema],
-  featured: {
-    type: Boolean,
-    default: false
-  },
-  published: {
-    type: Boolean,
-    default: true
-  },
-  seoTitle: {
-    type: String,
-    default: ''
-  },
-  seoKeywords: {
-    type: String,
-    default: ''
-  },
-  seoDescription: {
-    type: String,
-    default: ''
+  beforeSave: async (doc) => {
+    if (!doc.slug && doc.name) {
+      doc.slug = slugify(doc.name);
+    }
   }
-}, {
-  timestamps: true,
-  collection: 'cities',
-  strict: false
 });
 
-const Destination = mongoose.model('Destination', destinationSchema);
 export default Destination;

@@ -1,44 +1,28 @@
-import mongoose from 'mongoose';
+import { createMySQLModel } from './MySQLModel.js';
 
-const destinationCategorySchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true
+const slugify = (str) =>
+  String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const DestinationCategory = createMySQLModel({
+  table: 'destinationcategories',
+  columns: [
+    '_id', 'name', 'slug', 'tagline', 'description', 'coverImage',
+    'order', 'status', 'createdAt', 'updatedAt'
+  ],
+  defaults: {
+    order: 0,
+    status: 'active'
   },
-  slug: {
-    type: String,
-    required: true,
-    unique: true,
-    lowercase: true,
-    trim: true
-  },
-  tagline: {
-    type: String,
-    default: ''
-  },
-  description: {
-    type: String,
-    default: ''
-  },
-  coverImage: {
-    type: String,
-    default: ''
-  },
-  order: {
-    type: Number,
-    default: 0
-  },
-  status: {
-    type: String,
-    enum: ['Active', 'Inactive'],
-    default: 'Active'
+  beforeSave: async (doc) => {
+    if (!doc.slug && doc.name) {
+      doc.slug = slugify(doc.name);
+    }
   }
-}, {
-  timestamps: true,
-  collection: 'destinationcategories',
-  strict: false
 });
 
-const DestinationCategory = mongoose.model('DestinationCategory', destinationCategorySchema);
 export default DestinationCategory;

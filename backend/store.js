@@ -1,6 +1,6 @@
-import mongoose from 'mongoose';
+import { isMySQLConnected } from './config/mysql.js';
 
-// In-Memory store fallback
+// In-Memory store fallback (when MySQL is unavailable)
 export const memoryStore = {
   users: [],
   tours: [],
@@ -13,6 +13,5 @@ export const memoryStore = {
   heroSliders: []
 };
 
-export const isMongoConnected = () => {
-  return mongoose.connection.readyState === 1;
-};
+export const isMongoConnected = () => isMySQLConnected();
+export const isDbConnected = () => isMySQLConnected();

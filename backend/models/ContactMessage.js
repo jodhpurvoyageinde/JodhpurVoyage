@@ -1,40 +1,14 @@
-import mongoose from 'mongoose';
+import { createMySQLModel } from './MySQLModel.js';
 
-const contactMessageSchema = new mongoose.Schema({
-  fullName: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  email: {
-    type: String,
-    required: true,
-    lowercase: true,
-    trim: true
-  },
-  phone: {
-    type: String,
-    trim: true
-  },
-  subject: {
-    type: String,
-    default: 'Demande de renseignements généraux'
-  },
-  message: {
-    type: String,
-    required: true
-  },
-  status: {
-    type: String,
-    enum: ['unread', 'read', 'replied'],
-    default: 'unread'
-  },
-  adminNotes: {
-    type: String
+const ContactMessage = createMySQLModel({
+  table: 'contactmessages',
+  columns: [
+    '_id', 'fullName', 'email', 'phone', 'subject', 'message',
+    'status', 'createdAt', 'updatedAt'
+  ],
+  defaults: {
+    status: 'nouveau'
   }
-}, {
-  timestamps: true
 });
 
-const ContactMessage = mongoose.model('ContactMessage', contactMessageSchema);
 export default ContactMessage;

@@ -1,25 +1,12 @@
-import mongoose from 'mongoose';
+import { createMySQLModel } from './MySQLModel.js';
 
-const pageContentSchema = new mongoose.Schema({
-  pageKey: {
-    type: String,
-    required: true,
-    unique: true
-  },
-  title: {
-    type: String,
-    default: ''
-  },
-  content: {
-    type: mongoose.Schema.Types.Mixed,
-    default: {}
+const PageContent = createMySQLModel({
+  table: 'pagecontents',
+  columns: ['_id', 'pageKey', 'title', 'content', 'createdAt', 'updatedAt'],
+  jsonFields: ['content'],
+  defaults: {
+    content: {}
   }
-}, {
-  timestamps: true,
-  collection: 'pagecontents',
-  strict: false
 });
-
-const PageContent = mongoose.model('PageContent', pageContentSchema);
 
 export default PageContent;

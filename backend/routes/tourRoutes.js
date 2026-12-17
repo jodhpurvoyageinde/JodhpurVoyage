@@ -1,5 +1,4 @@
 import express from 'express';
-import mongoose from 'mongoose';
 import Tour from '../models/Tour.js';
 import { isMongoConnected, memoryStore } from '../store.js';
 import { protect, adminOnly } from '../middleware/authMiddleware.js';
@@ -213,10 +212,6 @@ const buildUnifiedCategoryCondition = (category, categoryId, destination) => {
   const idArray = Array.from(ids);
   if (idArray.length > 0) {
     orConditions.push({ categoryId: { $in: idArray } });
-    const objIds = idArray.filter(id => mongoose.Types.ObjectId.isValid(id)).map(id => new mongoose.Types.ObjectId(id));
-    if (objIds.length > 0) {
-      orConditions.push({ categoryId: { $in: objIds } });
-    }
   }
   orConditions.push({ categoryId: norm });
   if (activeCat) {

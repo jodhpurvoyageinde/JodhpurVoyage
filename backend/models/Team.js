@@ -1,10 +1,18 @@
-import mongoose from 'mongoose';
+import { createMySQLModel } from './MySQLModel.js';
 
-const teamSchema = new mongoose.Schema({}, {
-  timestamps: true,
-  collection: 'teams',
-  strict: false
+const Team = createMySQLModel({
+  table: 'teams',
+  columns: [
+    '_id', 'name', 'role', 'bio', 'image', 'order',
+    'experienceYears', 'socials', 'status', 'createdAt', 'updatedAt'
+  ],
+  jsonFields: ['socials'],
+  defaults: {
+    order: 0,
+    experienceYears: 0,
+    socials: {},
+    status: 'active'
+  }
 });
 
-const Team = mongoose.model('Team', teamSchema);
 export default Team;

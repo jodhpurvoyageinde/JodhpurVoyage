@@ -1,10 +1,21 @@
-import mongoose from 'mongoose';
+import { createMySQLModel } from './MySQLModel.js';
 
-const settingSchema = new mongoose.Schema({}, {
-  timestamps: true,
-  collection: 'settings',
-  strict: false
+const Setting = createMySQLModel({
+  table: 'settings',
+  columns: [
+    '_id', 'siteName', 'siteTagline', 'supportEmail', 'supportPhone',
+    'address', 'socialLinks', 'currency', 'currencySymbol',
+    'bookingConfirmationEmail', 'maintenanceMode', 'createdAt', 'updatedAt'
+  ],
+  jsonFields: ['socialLinks'],
+  booleanFields: ['bookingConfirmationEmail', 'maintenanceMode'],
+  defaults: {
+    currency: 'EUR',
+    currencySymbol: '€',
+    bookingConfirmationEmail: true,
+    maintenanceMode: false,
+    socialLinks: {}
+  }
 });
 
-const Setting = mongoose.model('Setting', settingSchema);
 export default Setting;

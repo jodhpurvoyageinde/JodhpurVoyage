@@ -1,10 +1,10 @@
 import express from 'express';
-import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import morgan from 'morgan';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { connectMySQL, isMySQLConnected } from './config/mysql.js';
 
 import authRoutes from './routes/authRoutes.js';
 import tourRoutes from './routes/tourRoutes.js';
@@ -87,8 +87,9 @@ app.get(`${API_PREFIX}/health`, (req, res) => {
   res.json({
     status: 'OK',
     app: 'Jodhpur Voyage API',
+    database: 'mysql',
     apiPrefix: API_PREFIX,
-    mongoStatus: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    dbStatus: isMySQLConnected() ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString()
   });
 });
@@ -98,8 +99,9 @@ if (API_PREFIX !== '/api') {
     res.json({
       status: 'OK',
       app: 'Jodhpur Voyage API',
+      database: 'mysql',
       apiPrefix: API_PREFIX,
-      mongoStatus: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+      dbStatus: isMySQLConnected() ? 'connected' : 'disconnected',
       timestamp: new Date().toISOString()
     });
   });
@@ -130,30 +132,10 @@ app.use((err, req, res, next) => {
   });
 });
 
-// MongoDB Connection
-const connectMongoDB = async () => {
-  let uri = process.env.MONGODB_URI;
-
-  if (uri && uri.includes('<db_password>')) {
-    console.log('⚠️ Note: <db_password> détecté dans MONGODB_URI. Tentative avec base locale ou attente de configuration...');
-    uri = process.env.LOCAL_MONGODB_URI || 'mongodb://127.0.0.1:27017/jodhpurvoyage';
-  }
-
-  try {
-    await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000
-    });
-    console.log('🌟 MongoDB connecté avec succès !');
-  } catch (err) {
-    console.error('⚠️ Attention: Connexion MongoDB en attente de configuration valide.');
-    console.log('👉 Pour activer MongoDB Atlas, renseignez votre vrai mot de passe dans backend/.env');
-  }
-};
-
 app.listen(PORT, () => {
   console.log(`🚀 Serveur Backend Jodhpur Voyage démarré sur http://localhost:${PORT}`);
   console.log(`📡 API Health Check disponible sur http://localhost:${PORT}/api/health`);
-  connectMongoDB();
+  connectMySQL();
 });
 
 export default app;

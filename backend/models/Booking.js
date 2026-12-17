@@ -1,83 +1,26 @@
-import mongoose from 'mongoose';
+import { createMySQLModel } from './MySQLModel.js';
 
-const bookingSchema = new mongoose.Schema({
-  bookingType: {
-    type: String,
-    enum: ['custom_trip', 'tour_quote'],
-    default: 'custom_trip'
-  },
-  tourTitle: {
-    type: String
-  },
-  tourSlug: {
-    type: String
-  },
-  destinations: [{
-    type: String
-  }],
-  departureDate: {
-    type: String
-  },
-  durationDays: {
-    type: String
-  },
-  adultsCount: {
-    type: Number,
-    default: 2
-  },
-  childrenCount: {
-    type: Number,
-    default: 0
-  },
-  accommodationType: {
-    type: String,
-    default: 'Hôtel de Charme / Haveli'
-  },
-  budgetPerPerson: {
-    type: String
-  },
-  interests: [{
-    type: String
-  }],
-  notes: {
-    type: String
-  },
-  fullName: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  email: {
-    type: String,
-    required: true,
-    lowercase: true,
-    trim: true
-  },
-  phone: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  country: {
-    type: String,
-    default: 'France'
-  },
-  preferredContact: {
-    type: String,
-    enum: ['email', 'whatsapp', 'phone'],
-    default: 'email'
-  },
-  status: {
-    type: String,
-    enum: ['nouveau', 'contacte', 'devis_envoye', 'confirme', 'annule'],
-    default: 'nouveau'
-  },
-  adminNotes: {
-    type: String
+const Booking = createMySQLModel({
+  table: 'bookings',
+  columns: [
+    '_id', 'bookingType', 'tourTitle', 'tourSlug', 'destinations',
+    'departureDate', 'durationDays', 'adultsCount', 'childrenCount',
+    'accommodationType', 'budgetPerPerson', 'interests', 'notes',
+    'fullName', 'email', 'phone', 'country', 'preferredContact',
+    'status', 'adminNotes', 'createdAt', 'updatedAt'
+  ],
+  jsonFields: ['destinations', 'interests'],
+  defaults: {
+    bookingType: 'custom_trip',
+    adultsCount: 2,
+    childrenCount: 0,
+    accommodationType: 'Hôtel de Charme / Haveli',
+    country: 'France',
+    preferredContact: 'email',
+    status: 'nouveau',
+    destinations: [],
+    interests: []
   }
-}, {
-  timestamps: true
 });
 
-const Booking = mongoose.model('Booking', bookingSchema);
 export default Booking;

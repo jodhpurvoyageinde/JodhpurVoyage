@@ -1,44 +1,22 @@
-import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
+import { createMySQLModel } from './MySQLModel.js';
 
-const userSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true
+const User = createMySQLModel({
+  table: 'users',
+  columns: ['_id', 'name', 'email', 'password', 'role', 'createdAt', 'updatedAt'],
+  defaults: { role: 'admin' },
+  beforeSave: async (doc) => {
+    if (doc.email) doc.email = doc.email.toLowerCase().trim();
+    if (doc.password && !doc.password.startsWith('$2a$') && !doc.password.startsWith('$2b$')) {
+      const salt = await bcrypt.genSalt(10);
+      doc.password = await bcrypt.hash(doc.password, salt);
+    }
   },
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-    lowercase: true,
-    trim: true
-  },
-  password: {
-    type: String,
-    required: true
-  },
-  role: {
-    type: String,
-    enum: ['admin', 'manager'],
-    default: 'admin'
+  methods: {
+    async matchPassword(enteredPassword) {
+      return await bcrypt.compare(enteredPassword, this.password);
+    }
   }
-}, {
-  timestamps: true,
-  collection: 'users',
-  strict: false
 });
 
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next();
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
-  next();
-});
-
-userSchema.methods.matchPassword = async function (enteredPassword) {
-  return await bcrypt.compare(enteredPassword, this.password);
-};
-
-const User = mongoose.model('User', userSchema);
 export default User;
