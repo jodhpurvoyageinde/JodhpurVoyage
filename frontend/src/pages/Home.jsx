@@ -2,306 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import BookingModal from '../components/BookingModal';
 import SEO from '../components/SEO';
-import { fetchTours, fetchDestinations, fetchHeroSlides, fetchBlogs } from '../services/api';
-
-const heroSlidesData = [
-  {
-    image: '/images/image-9.jpg',
-    badge: 'Tour Opérateur Spécialisé',
-    badgeIcon: 'fa-crown',
-    title: 'Jodhpur Voyage',
-    titleHighlight: 'Inde & Népal',
-    description:
-      'Spécialiste des voyages authentiques et sur mesure au Rajasthan, en Inde du Nord, Inde du Sud et au Népal. Découvrez la beauté séculaire de la cité dorée.'
-  },
-  {
-    image: '/images/jaipur-travel.jpg',
-    badge: 'Cités Fortifiées & Palais',
-    badgeIcon: 'fa-fort-awesome',
-    title: 'Les Splendeurs du',
-    titleHighlight: 'Rajasthan',
-    description:
-      'Explorez la ville rose de Jaipur, les forts majestueux du désert et vivez une expérience royale au cœur de l\'histoire indienne.'
-  },
-  {
-    image: '/images/image-8.jpg',
-    badge: 'Culture & Spiritualité',
-    badgeIcon: 'fa-om',
-    title: 'Le Temple d\'Or &',
-    titleHighlight: 'L\'Inde du Nord',
-    description:
-      'Un voyage spirituel fascinant d\'Amritsar aux contreforts de l\'Himalaya, à la rencontre des traditions d\'exception.'
-  },
-  {
-    image: '/images/image-12.jpg',
-    badge: 'Merveilles d\'Inde',
-    badgeIcon: 'fa-heart',
-    title: 'Voyages Émotion &',
-    titleHighlight: 'Patrimoine',
-    description:
-      'Explorez les palais des Maharajas, le mythique Taj Mahal et les lieux d\'exception avec un chauffeur privé et des guides francophones passionnés.'
-  },
-  {
-    image: '/images/image-6.jpg',
-    badge: 'Aventure & Sommets',
-    badgeIcon: 'fa-mountain',
-    title: 'Des Vallées aux',
-    titleHighlight: 'Sommets du Népal',
-    description:
-      'Des vallées sacrées de Katmandou aux sommets mythiques de l\'Himalaya, vivez une immersion culturelle et humaine inoubliable.'
-  },
-  {
-    image: '/images/image-7.jpg',
-    badge: 'Rituels Sacrés',
-    badgeIcon: 'fa-water',
-    title: 'Les Ghats de',
-    titleHighlight: 'Varanasi',
-    description:
-      'Assistez aux cérémonies de l\'Aarti au bord du Gange sacré et plongez dans l\'atmosphère captivante des plus anciennes cités vivantes.'
-  },
-  {
-    image: '/images/travel-to-india.jpg',
-    badge: 'Voyage Sur Mesure',
-    badgeIcon: 'fa-compass',
-    title: 'Immersion Authentique',
-    titleHighlight: 'en Inde',
-    description:
-      'Créez votre itinéraire personnalisé 100% sur mesure avec l\'aide de nos experts locaux franco-indiens.'
-  },
-  {
-    image: '/images/image-2.jpg',
-    badge: 'Aventure Désertique',
-    badgeIcon: 'fa-sun',
-    title: 'Caravanes & Dunes de',
-    titleHighlight: 'Jaisalmer',
-    description:
-      'Randonnée à dos de chameau dans le désert du Thar et nuit magique sous les étoiles de la cité de grès jaune.'
-  },
-  {
-    image: '/images/image-10.jpg',
-    badge: 'Séjour Inoubliable',
-    badgeIcon: 'fa-star',
-    title: 'Les Cités Colorées du',
-    titleHighlight: 'Désert',
-    description:
-      'Parcourez Jodhpur la ville bleue, Udaipur au bord des lacs et les ruelles intemporelles des havelis du Shekhawati.'
-  },
-  {
-    image: '/images/image-5.jpg',
-    badge: 'Himalaya & Culture',
-    badgeIcon: 'fa-dharmachakra',
-    title: 'Voyage Inde du Nord',
-    titleHighlight: '& Népal',
-    description:
-      'Une combinaison parfaite entre la richesse architecturale de la plaine indo-gangétique et les royaumes bouddhistes du Népal.'
-  },
-  {
-    image: '/images/image-1.jpg',
-    badge: 'Nature & Sérénité',
-    badgeIcon: 'fa-leaf',
-    title: 'Douceur & Backwaters',
-    titleHighlight: 'du Kerala',
-    description:
-      'Naviguez sur les canaux paisibles du Kerala à bord d\'un Kettuvallam traditionnel entre plantations d\'épices et cocoteraies.'
-  },
-  {
-    image: '/images/image-3.jpg',
-    badge: 'Art Mughal',
-    badgeIcon: 'fa-gem',
-    title: 'Le Joyau du',
-    titleHighlight: 'Taj Mahal',
-    description:
-      'Laissez-vous émerveiller par le marbre blanc d\'Agra et l\'architecture majestueuse des empereurs moghols.'
-  },
-  {
-    image: '/images/image-4.jpg',
-    badge: 'Terres Sauvages',
-    badgeIcon: 'fa-feather-alt',
-    title: 'Rann of Kutch &',
-    titleHighlight: 'Gujarat',
-    description:
-      'Rencontrez les communautés artisanales et découvrez les immensités du désert de sel blanc du Gujarat.'
-  },
-  {
-    image: '/images/image-11.jpg',
-    badge: 'Service d\'Exception',
-    badgeIcon: 'fa-user-shield',
-    title: 'Chauffeur Privé &',
-    titleHighlight: 'Guide Francophone',
-    description:
-      'Voyagez en toute sérénité avec un accompagnement d\'excellence et une assistance locale 24h/24.'
-  }
-];
-
-const destinationCarouselData = [
-  { name: 'Rajasthan', image: '/images/dest-rajasthan.jpg', link: '/category/rajasthan' },
-  { name: 'Gujarat', image: '/images/dest-gujarat.jpg', link: '/category/gujarat' },
-  { name: 'Karnataka', image: '/images/dest-karnataka.jpg', link: '/tours?search=Karnataka' },
-  { name: 'Népal', image: '/images/dest-nepal.jpg', link: '/category/nepal' },
-  { name: 'Orissa', image: '/images/dest-orissa.jpg', link: '/tours?search=Orissa' },
-  { name: 'Ladakh', image: '/images/dest-ladakh.jpg', link: '/category/ladakh' },
-  { name: 'Varanasi', image: '/images/dest-varanasi.jpg', link: '/category/varanasi' },
-  { name: 'Kerala', image: '/images/dest-kerala.jpg', link: '/category/kerala' },
-  { name: 'Taj Mahal & Agra', image: '/images/dest-tajmahal.jpg', link: '/tours?search=Agra' },
-  { name: 'Himachal Pradesh', image: '/images/dest-himachal.jpg', link: '/tours?search=Himachal' },
-  { name: 'Goa', image: '/images/dest-goa.jpg', link: '/category/goa' },
-  { name: 'Jodhpur', image: '/images/dest-jodhpur.jpg', link: '/category/rajasthan' },
-  { name: 'Amritsar & Punjab', image: '/images/image-8.jpg', link: '/tours?search=Amritsar' },
-  { name: 'Bhoutan & Punakha', image: '/images/jaipur-travel.jpg', link: '/tours?region=bhoutan' },
-  { name: 'Tamil Nadu', image: '/images/image-12.jpg', link: '/tours?search=Tamil' },
-  { name: 'Rishikesh & Dharamsala', image: '/images/image-9.jpg', link: '/tours?search=Rishikesh' }
-];
-
-const popularToursData = [
-  {
-    title: 'Voyage Inde du Nord – Amritsar, Dharamsala et Cachemire',
-    duration: '18 Jours / 17 Nuits',
-    image: '/images/dest-himachal.jpg',
-    location: 'Amritsar, Dharamsala, Srinagar',
-    badge: 'Incontournable',
-    excerpt: 'Spiritualité sikhe, hauts plateaux de l\'Himalaya et lacs romantiques du Cachemire sur un Houseboat traditionnel.',
-    slug: 'voyage-inde-du-nord-amritsar-dhramsala-et-cachemire'
-  },
-  {
-    title: 'Voyage spirituel en Inde : Delhi, Amritsar, Dharamsala et Rishikesh',
-    duration: '12 Jours / 11 Nuits',
-    image: '/images/image-8.jpg',
-    location: 'Delhi, Amritsar, Dharamsala, Rishikesh',
-    badge: 'Spirituel',
-    excerpt: 'Une immersion spirituelle unique au Temple d\'Or d\'Amritsar, dans la résidence du Dalaï-Lama et la capitale mondiale du yoga.',
-    slug: 'voyage-spirituel-en-inde-delhi-amritsar-dharamsala-et-rishikesh'
-  },
-  {
-    title: 'Séjour en Inde : Les Havélis et Palais du Rajasthan',
-    duration: '13 Jours / 12 Nuits',
-    image: '/images/image-12.jpg',
-    location: 'Shekhawati, Jaisalmer, Udaipur',
-    badge: 'Classique',
-    excerpt: 'Le voyage idéal pour découvrir tous les trésors emblématiques du Rajasthan : havelis peints, citadelles désertiques et palais.',
-    slug: 'sejour-inde-havelis-du-rajasthan'
-  },
-  {
-    title: 'Grand Tour du Gujarat & Désert de Sel',
-    duration: '15 Jours / 14 Nuits',
-    image: '/images/dest-gujarat.jpg',
-    location: 'Gujarat & Rann of Kutch',
-    badge: 'Authentique',
-    excerpt: 'De l\'immensité blanche du Rann de Kutch aux temples sculptés d\'Adalaj, Modhera et communautés tribales.',
-    slug: 'grand-tour-du-gujarat'
-  }
-];
-
-const recentUpdatesData = [
-  {
-    title: 'Grand Tour du Gujarat',
-    image: '/images/dest-gujarat.jpg',
-    location: 'Circuit Vedette',
-    icon: 'fa-star',
-    excerpt: 'De l\'immensité blanche du Rann de Kutch aux temples sculptés d\'Adalaj et Modhera.',
-    slug: 'grand-tour-du-gujarat'
-  },
-  {
-    title: 'Spiti / Kinnaur Valley Circuit',
-    image: '/images/dest-himachal.jpg',
-    location: 'Himalaya Trans-himalayen',
-    icon: 'fa-mountain',
-    excerpt: 'Traversée spectaculaire des vallées reculées aux monastères bouddhistes millénaires.',
-    slug: 'spiti-kinnaur-valley'
-  },
-  {
-    title: 'Motorcycle tour in the Himalayas',
-    image: '/images/dest-ladakh.jpg',
-    location: 'Moto & Liberté',
-    icon: 'fa-motorcycle',
-    excerpt: 'Une aventure à moto légendaire Royal Enfield sur les plus hautes routes du monde.',
-    slug: 'motorcycle-tour-himalayas'
-  }
-];
-
-const regionCardsData = [
-  {
-    category: 'nord',
-    title: 'Inde du Nord',
-    image: '/images/image-9.jpg',
-    link: '/destinations',
-    desc: 'Le côtoiement des cultures par ses temples et ses mosquées. Les différents paysages, les provinces de l\'Himalaya avec ses glaciers scintillants...'
-  },
-  {
-    category: 'sud',
-    title: 'Inde du Sud',
-    image: '/images/dest-kerala.jpg',
-    link: '/category/kerala',
-    desc: 'Traversée du Sud de l\'Inde de Chennai à Cochin. Au programme : les temples pyramidaux et colorés, l\'ancien comptoir français de Pondichéry...'
-  },
-  {
-    category: 'rajasthan',
-    title: 'Rajasthan',
-    image: '/images/dest-rajasthan.jpg',
-    link: '/category/rajasthan',
-    desc: 'Le Rajasthan est le second État le plus touristique de l\'Inde. Découvrez les splendeurs du Rajasthan, ses puissantes forteresses et ses palais.'
-  },
-  {
-    category: 'nord',
-    title: 'Gujarat',
-    image: '/images/dest-gujarat.jpg',
-    link: '/category/gujarat',
-    desc: 'Séjour au Rajasthan et Gujarat, Voyage au Gujarat, Circuit au Gujarat, Vacances Gujarat, Circuit des villages Gujarat.'
-  },
-  {
-    category: 'sud',
-    title: 'Karnataka',
-    image: '/images/dest-karnataka.jpg',
-    link: '/destinations',
-    desc: 'Sa côte de sable blanc étincelant, les ruines saisissantes d\'Hampi et l\'opulence du palais de Mysore comptent parmi ses atouts.'
-  },
-  {
-    category: 'ladakh',
-    title: 'Ladakh',
-    image: '/images/dest-ladakh.jpg',
-    link: '/category/ladakh',
-    desc: 'Ancien royaume bouddhiste situé sur les hauteurs de l\'Himalaya offrant quelques-uns des paysages les plus impressionnants de l\'Inde.'
-  }
-];
-
-const testimonialsData = [
-  {
-    text: '« Notre voyage de 15 jours au Rajasthan avec Jodhpur Voyage a été tout simplement magique. Chauffeur ponctuel, voiture très confortable et des conseils d\'une valeur inestimable ! »',
-    name: 'Jean-Marc & Sophie D.',
-    trip: 'Circuit Rajasthan & Varanasi (Octobre)'
-  },
-  {
-    text: '« Une organisation parfaite de A à Z. L\'équipe a su s\'adapter à toutes nos demandes de dernière minute. Nous repasserons par Jodhpur Voyage sans hésitation ! »',
-    name: 'Claire & Antoine P.',
-    trip: 'Voyage sur mesure au Népal'
-  }
-];
-
-const fallbackBlogData = [
-  {
-    title: 'Jaisalmer, la ville dorée',
-    slug: 'jaisalmer-la-ville-doree-du-rajasthan',
-    excerpt: 'Plongez dans la magie des ruelles en grès jaune et de la citadelle vivante du désert.',
-    coverImage: '/images/Voyage-Jaisalmer.jpg',
-    category: 'Article Vedette',
-    featured: true
-  },
-  {
-    title: "Comprendre la cérémonie de l'Aarti à Varanasi",
-    slug: 'comprendre-la-ceremonie-de-laarti-a-varanasi',
-    excerpt: "Au coucher du soleil sur les ghats de Dashashwamedh, découvrez l'un des rituels les plus sacrés d'Inde.",
-    coverImage: '/images/image-8.jpg',
-    category: 'Spiritualité',
-    featured: false
-  },
-  {
-    title: 'Comment préparer son premier voyage en Inde',
-    slug: 'comment-preparer-son-premier-voyage-en-inde',
-    excerpt: 'Vaccins, visas, saisons idéales, tenue vestimentaire et coutumes locales : nos conseils indispensables.',
-    coverImage: '/images/slide8-300x176.jpg',
-    category: 'Conseils Pratiques',
-    featured: false
-  }
-];
+import { fetchTours, fetchDestinations, fetchHeroSlides, fetchBlogs, fetchReviews } from '../services/api';
 
 const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -348,6 +49,7 @@ const Home = () => {
   });
 
   const [recentBlogs, setRecentBlogs] = useState([]);
+  const [testimonials, setTestimonials] = useState([]);
 
   // Fetch dynamic tour packages, destinations, hero slides and recent blogs from backend
   useEffect(() => {
@@ -405,15 +107,29 @@ const Home = () => {
       })
       .catch((err) => console.error('Erreur chargement articles de blog:', err));
 
+    fetchReviews({ limit: 8 })
+      .then((res) => {
+        if (!isMounted) return;
+        const list = Array.isArray(res.data) ? res.data : (res.data?.reviews || res.data?.data || []);
+        const mapped = list
+          .filter((r) => r.status !== 'rejected')
+          .slice(0, 8)
+          .map((r) => ({
+            text: r.shortDescription || r.comment || r.excerpt || r.longDescription || '',
+            name: r.authorName || r.heading || r.title || 'Voyageur Jodhpur Voyage',
+            trip: r.tourTitle || r.travelDate || r.category || 'Circuit sur Mesure'
+          }))
+          .filter((r) => r.text);
+        setTestimonials(mapped);
+      })
+      .catch((err) => console.error('Erreur chargement avis clients:', err));
+
     return () => {
       isMounted = false;
     };
   }, []);
 
-  // Use dynamic slides if available; do not show old static slides while loading
-  const activeHeroSlides = dynamicHeroSlides.length > 0
-    ? dynamicHeroSlides
-    : (heroLoading ? [] : heroSlidesData);
+  const activeHeroSlides = dynamicHeroSlides;
 
   const featuredDynamicTours = dynamicTours.filter((tour) => tour.featured === true && tour.published !== false);
 
@@ -427,21 +143,17 @@ const Home = () => {
       );
       displayPopularTours = [...featuredDynamicTours, ...otherPublished].slice(0, 6);
     }
-  } else {
-    displayPopularTours = popularToursData;
   }
 
   const displayRecentTours = dynamicTours.length > 6 ? dynamicTours.slice(6, 9) : (dynamicTours.length > 3 ? dynamicTours.slice(3, 6) : []);
 
-  const displayCarouselData = dynamicDestinations.length > 0
-    ? dynamicDestinations.map((d) => ({
-        name: d.name || d.title,
-        image: d.image || '/images/dest-rajasthan.jpg',
-        link: d.customUrl || `/category/${d.slug}`
-      }))
-    : destinationCarouselData;
+  const displayCarouselData = dynamicDestinations.map((d) => ({
+    name: d.name || d.title,
+    image: d.image || '/images/dest-rajasthan.jpg',
+    link: d.customUrl || `/category/${d.slug}`
+  }));
 
-  const displayBlogs = recentBlogs.length > 0 ? recentBlogs : fallbackBlogData;
+  const displayBlogs = recentBlogs;
   const featuredBlog = displayBlogs.find((b) => b.featured) || displayBlogs[0];
   const sideBlogs = displayBlogs
     .filter((b) => (b._id || b.slug) !== (featuredBlog?._id || featuredBlog?.slug))
@@ -523,11 +235,13 @@ const Home = () => {
   }, [isCarouselHovered, handleCarouselScroll]);
 
   const handlePrevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonialsData.length) % testimonialsData.length);
+    if (testimonials.length === 0) return;
+    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
   const handleNextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonialsData.length);
+    if (testimonials.length === 0) return;
+    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
   };
 
   const handleSearchSubmit = (e) => {
@@ -602,7 +316,7 @@ const Home = () => {
           desc: d.shortDescription || d.tagline || d.excerpt || 'Découvrez cette magnifique destination avec Jodhpur Voyage.'
         };
       })
-    : regionCardsData;
+    : [];
 
   const filteredRegions = displayRegionCards.filter((r) => {
     if (activeFilter === 'all') return true;
@@ -1200,7 +914,7 @@ const Home = () => {
           </div>
 
           <div className="testimonial-slider">
-            {testimonialsData.map((testi, idx) => (
+            {testimonials.map((testi, idx) => (
               <div
                 key={idx}
                 className={`testimonial-item ${idx === currentTestimonial ? 'active' : ''}`}
