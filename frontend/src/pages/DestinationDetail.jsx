@@ -471,8 +471,8 @@ const DestinationDetail = ({ overrideSlug }) => {
       const catId = String(t.categoryId || '').toLowerCase().trim();
 
       // 1. Inde du Nord
-      if (clean === 'agra') {
-        return cat === 'agra' || catId === 'agra';
+      if (clean === 'agra' || clean === 'taj-mahal-agra') {
+        return cat === 'agra' || cat === 'taj-mahal-agra' || catId === 'agra' || catId === '6ab21b904a1fe5af024d9608';
       }
       if (clean === 'amritsar-punjab' || clean === 'amritsar' || clean === 'punjab') {
         return cat === 'amritsar' || cat === 'punjab' || cat.includes('amritsar');
@@ -558,41 +558,43 @@ const DestinationDetail = ({ overrideSlug }) => {
     const handleScroll = () => setShowScrollTop(window.scrollY > 400);
     window.addEventListener('scroll', handleScroll);
 
-    // 1. Fetch destination info
+    // 1. Fetch destination info strictly from DB by slug, then fetch matching tours
+    let isMounted = true;
     fetchDestinationBySlug(currentSlug)
       .then((res) => {
-        if (res.data) {
-          setDestInfo(res.data);
-        } else {
-          setDestInfo(getFallbackDestination(currentSlug));
-        }
+        if (!isMounted) return;
+        const dbDest = res.data || getFallbackDestination(currentSlug);
+        setDestInfo(dbDest);
+
+        const queryCategory = dbDest?.slug || currentSlug;
+        return fetchTours({ category: queryCategory }).then((tourRes) => {
+          if (!isMounted) return;
+          const tourList = Array.isArray(tourRes.data) ? tourRes.data : [];
+          const filtered = filterToursForDestination(tourList, queryCategory);
+          setPackages(filtered);
+        });
       })
       .catch(() => {
+        if (!isMounted) return;
         setDestInfo(getFallbackDestination(currentSlug));
+        fetchTours({ category: currentSlug })
+          .then((tourRes) => {
+            if (!isMounted) return;
+            const tourList = Array.isArray(tourRes.data) ? tourRes.data : [];
+            setPackages(filterToursForDestination(tourList, currentSlug));
+          })
+          .catch(() => {
+            if (isMounted) setPackages([]);
+          });
       })
       .finally(() => {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       });
 
-    // 2. Fetch tours matching this category / destination strictly
-    const apiCategorySlug =
-      currentSlug === 'dharamsala-himachal'
-        ? 'himachal-pradesh'
-        : currentSlug === 'rishikesh-uttarakhand'
-          ? 'rishikesh'
-          : currentSlug;
-
-    fetchTours({ category: apiCategorySlug })
-      .then((res) => {
-        const tourList = Array.isArray(res.data) ? res.data : [];
-        const filtered = filterToursForDestination(tourList, currentSlug);
-        setPackages(filtered);
-      })
-      .catch(() => {
-        setPackages([]);
-      });
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      isMounted = false;
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, [currentSlug]);
 
   const getFallbackDestination = (s) => {

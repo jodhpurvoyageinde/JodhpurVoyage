@@ -27,6 +27,7 @@ import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminBookings from './pages/admin/AdminBookings';
 import AdminTours from './pages/admin/AdminTours';
+import AdminTourForm from './pages/admin/AdminTourForm';
 import AdminDestinations from './pages/admin/AdminDestinations';
 import AdminReviews from './pages/admin/AdminReviews';
 import AdminBlogs from './pages/admin/AdminBlogs';
@@ -181,6 +182,8 @@ const AppLayout = () => {
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/bookings" element={<AdminBookings />} />
           <Route path="/admin/tours" element={<AdminTours />} />
+          <Route path="/admin/tours/new" element={<AdminTourForm />} />
+          <Route path="/admin/tours/edit/:id" element={<AdminTourForm />} />
           <Route path="/admin/destinations" element={<AdminDestinations />} />
           <Route path="/admin/reviews" element={<AdminReviews />} />
           <Route path="/admin/blogs" element={<AdminBlogs />} />

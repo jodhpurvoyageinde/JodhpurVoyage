@@ -204,6 +204,22 @@ router.get('/:identifier', async (req, res) => {
         });
       }
       if (!destination) {
+        const cat = await DestinationCategory.findOne({ slug: cleanId });
+        if (cat) {
+          destination = await Destination.findOne({ name: { $regex: `^${cat.name}$`, $options: 'i' } });
+          if (!destination) {
+            return res.json(normalizeDestination({
+              _id: cat._id,
+              name: cat.name,
+              slug: cat.slug,
+              tagline: cat.tagline,
+              shortDescription: cat.description,
+              image: cat.coverImage
+            }));
+          }
+        }
+      }
+      if (!destination) {
         return res.status(404).json({ message: 'Destination non trouvée' });
       }
       return res.json(normalizeDestination(destination));
