@@ -25,7 +25,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.join(__dirname, '.env') });
-if (!process.env.MYSQL_DATABASE) {
+if (!process.env.MYSQL_DATABASE && !process.env.DATABASE_URL) {
   dotenv.config();
 }
 
