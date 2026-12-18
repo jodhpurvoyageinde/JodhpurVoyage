@@ -357,7 +357,7 @@ const Commentaires = () => {
                 <Link to="/voyage-sur-mesure" className="btn btn-primary btn-lg">
                   <i className="fas fa-magic"></i> Devis Gratuit Sur Mesure
                 </Link>
-                <Link to="/contact" className="btn btn-outline-white btn-lg">
+                <Link to="/nous-contacter/" className="btn btn-outline-white btn-lg">
                   <i className="fas fa-envelope"></i> Nous Contacter
                 </Link>
                 <button 

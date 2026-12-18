@@ -51,7 +51,7 @@ const Footer = () => {
             <li><Link to={getCustomPath('/infos-pratiques')}><i className="fas fa-chevron-right"></i> Infos pratiques</Link></li>
             <li><Link to={getCustomPath('/blog')}><i className="fas fa-chevron-right"></i> Blog</Link></li>
             <li><Link to={getCustomPath('/commentaires')}><i className="fas fa-chevron-right"></i> commentaires</Link></li>
-            <li><Link to={getCustomPath('/contact')}><i className="fas fa-chevron-right"></i> Contactez Nous</Link></li>
+            <li><Link to={getCustomPath('/nous-contacter/')}><i className="fas fa-chevron-right"></i> Contactez Nous</Link></li>
           </ul>
         </div>
 

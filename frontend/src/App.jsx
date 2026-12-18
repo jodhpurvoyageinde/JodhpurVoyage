@@ -163,12 +163,14 @@ const AppLayout = () => {
           <Route path="/pages/:slug" element={<DynamicPage />} />
           <Route path="/infos-pratiques" element={<InfosPratiques />} />
           <Route path="/infos-pratiques.html" element={<InfosPratiques />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/contact-us" element={<Contact />} />
-          <Route path="/contactus" element={<Contact />} />
-          <Route path="/contact.html" element={<Contact />} />
-          <Route path="/contact-us.html" element={<Contact />} />
-          <Route path="/contactus.html" element={<Contact />} />
+          <Route path="/nous-contacter" element={<Contact />} />
+          <Route path="/nous-contacter/" element={<Contact />} />
+          <Route path="/contact" element={<Navigate to="/nous-contacter/" replace />} />
+          <Route path="/contact-us" element={<Navigate to="/nous-contacter/" replace />} />
+          <Route path="/contactus" element={<Navigate to="/nous-contacter/" replace />} />
+          <Route path="/contact.html" element={<Navigate to="/nous-contacter/" replace />} />
+          <Route path="/contact-us.html" element={<Navigate to="/nous-contacter/" replace />} />
+          <Route path="/contactus.html" element={<Navigate to="/nous-contacter/" replace />} />
           <Route path="/voyage-sur-mesure.html" element={<VoyageSurMesure />} />
           <Route path="/destinations.html" element={<Destinations />} />
           <Route path="/destination-rajasthan.html" element={<DestinationDetail />} />

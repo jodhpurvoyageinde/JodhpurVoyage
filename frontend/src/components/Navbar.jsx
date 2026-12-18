@@ -153,7 +153,7 @@ const DEFAULT_MEGA_CONFIG = {
       title: 'Des questions ?',
       description: 'Nos conseillers francophones répondent à toutes vos interrogations.',
       buttonText: 'Nous contacter',
-      buttonLink: '/contact'
+      buttonLink: '/nous-contacter/'
     }
   },
   inspirationMenu: {
@@ -781,7 +781,7 @@ const Navbar = () => {
                       <div className="mega-help-card">
                         <h4 className="mega-help-title"><i className="fas fa-headset"></i> {infosMenu.helpCard.title || 'Des questions ?'}</h4>
                         <p className="mega-help-desc">{infosMenu.helpCard.description || 'Nos conseillers francophones répondent à toutes vos interrogations.'}</p>
-                        <Link to={getCustomPath(infosMenu.helpCard.buttonLink || '/contact')} className="btn btn-sm btn-primary btn-full" onClick={(e) => handleMegaItemClick(e, infosMenu.helpCard.buttonLink)}>
+                        <Link to={getCustomPath(infosMenu.helpCard.buttonLink || '/nous-contacter/')} className="btn btn-sm btn-primary btn-full" onClick={(e) => handleMegaItemClick(e, infosMenu.helpCard.buttonLink)}>
                           {infosMenu.helpCard.buttonText || 'Nous contacter'}
                         </Link>
                       </div>
@@ -874,8 +874,8 @@ const Navbar = () => {
                 <Link to={getCustomPath('/commentaires')} className="nav-link" onClick={closeMobileMenu}>commentaires</Link>
               </div>
 
-              <div className={`nav-item ${isActive('/contact') ? 'active' : ''}`} onMouseEnter={handleNonMegaMouseEnter}>
-                <Link to={getCustomPath('/contact')} className="nav-link" onClick={closeMobileMenu}>Contactez Nous</Link>
+              <div className={`nav-item ${isActive('/nous-contacter') ? 'active' : ''}`} onMouseEnter={handleNonMegaMouseEnter}>
+                <Link to={getCustomPath('/nous-contacter/')} className="nav-link" onClick={closeMobileMenu}>Contactez Nous</Link>
               </div>
             </nav>
           </div>

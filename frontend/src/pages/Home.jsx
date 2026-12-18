@@ -1038,7 +1038,7 @@ const Home = () => {
             <Link to="/voyage-sur-mesure" className="btn btn-primary btn-lg">
               Voyage sur mesure
             </Link>
-            <Link to="/contact" className="btn btn-secondary btn-lg">
+            <Link to="/nous-contacter/" className="btn btn-secondary btn-lg">
               Contactez Nous
             </Link>
           </div>

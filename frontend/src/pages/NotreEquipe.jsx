@@ -131,7 +131,7 @@ const DEFAULT_TEAM_DATA = {
     title: 'Une Question ? Un Projet en Tête ?',
     description: 'Nos conseillers francophones sont disponibles 7j/7 pour échanger sur vos envies.',
     buttonText: 'Nous Contacter',
-    buttonLink: '/contact'
+    buttonLink: '/nous-contacter/'
   }
 };
 

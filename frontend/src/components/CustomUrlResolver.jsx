@@ -78,6 +78,8 @@ const CustomUrlResolver = () => {
 
             // Direct internal page rewrites (HTTP 200)
             if (
+              cleanTarget === '/nous-contacter' ||
+              cleanTarget === '/nous-contacter/' ||
               cleanTarget === '/contact' || 
               cleanTarget === '/contact-us' || 
               cleanTarget === '/contactus' || 

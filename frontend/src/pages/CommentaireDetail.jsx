@@ -201,7 +201,7 @@ const CommentaireDetail = () => {
                     <Link to="/voyage-sur-mesure" className="btn btn-primary">
                       <i className="fas fa-route"></i> Concevoir mon voyage sur mesure
                     </Link>
-                    <Link to="/contact" className="btn btn-secondary">
+                    <Link to="/nous-contacter/" className="btn btn-secondary">
                       <i className="fas fa-comments"></i> Contactez nos experts
                     </Link>
                   </div>
