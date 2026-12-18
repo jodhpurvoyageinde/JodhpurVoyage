@@ -4,7 +4,7 @@ const getApiBaseUrl = () => {
   if (import.meta.env.VITE_API_URL) {
     return import.meta.env.VITE_API_URL.replace(/\/+$/, '');
   }
-  return 'http://localhost:5000/api';
+  return 'https://apijodhpurvoyage.syspolyindia.com/api';
 };
 
 const API_BASE_URL = getApiBaseUrl();
