@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const ROOT_DIR = path.resolve(__dirname, '../..');
-export const UPLOADS_ROOT = path.join(ROOT_DIR, 'uploads');
+export const UPLOADS_ROOT = path.resolve(__dirname, '../uploads');
 
 export const ALLOWED_CATEGORIES = [
   'website',
