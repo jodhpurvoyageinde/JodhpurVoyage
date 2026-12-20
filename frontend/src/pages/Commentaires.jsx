@@ -91,8 +91,8 @@ const Commentaires = () => {
       {/* HERO BANNER */}
       <section className="reviews-hero-section">
         <img 
-          src="https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/image-8.jpg" 
-          onError={(e) => { e.currentTarget.src = "/images/image-8.jpg"; }}
+          src="/uploads/gallery/image-8_20261220_e7bb77.jpg" 
+          onError={(e) => { e.currentTarget.src = "/uploads/gallery/image-8_20261220_e7bb77.jpg"; }}
           alt="Reviews Banner" 
           className="reviews-hero-bg" 
         />
@@ -177,7 +177,7 @@ const Commentaires = () => {
                     const revId = rev._id || rev.id;
                     const slugifyText = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
                     const revSlug = rev.slug || slugifyText(rev.heading || rev.title || rev.tourTitle) || revId;
-                    const cardImg = rev.image || rev.img || '/images/image-8.jpg';
+                    const cardImg = rev.image || rev.img || '/uploads/gallery/image-8_20261220_e7bb77.jpg';
                     const headingText = rev.heading || rev.title || rev.tourTitle || 'Commentaire Voyageur';
                     const shortDescText = rev.shortDescription || rev.excerpt || rev.comment || '';
 
@@ -191,7 +191,7 @@ const Commentaires = () => {
                         <div className="review-card-img-wrap">
                           <img 
                             src={cardImg} 
-                            onError={(e) => { e.currentTarget.src = '/images/image-8.jpg'; }}
+                            onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
                             alt={headingText} 
                             className="review-card-img" 
                           />
@@ -289,7 +289,7 @@ const Commentaires = () => {
                   <img 
                     src={selectedReview.image || selectedReview.img} 
                     alt={selectedReview.heading || 'Voyage'} 
-                    onError={(e) => { e.currentTarget.src = '/images/image-8.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>
@@ -342,8 +342,8 @@ const Commentaires = () => {
         <div className="container">
           <div className="reviews-cta-card">
             <img 
-              src="https://www.jodhpurvoyage.com/wp-content/uploads/2024/07/jaipur-travel.jpg" 
-              onError={(e) => { e.currentTarget.src = "/images/jaipur-travel.jpg"; }}
+              src="/uploads/general/jaipur-travel_20261220_3af9b3.jpg" 
+              onError={(e) => { e.currentTarget.src = "/uploads/general/jaipur-travel_20261220_3af9b3.jpg"; }}
               alt="Jodhpur Voyage Banner" 
               className="reviews-cta-bg" 
             />

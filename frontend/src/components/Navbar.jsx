@@ -82,16 +82,16 @@ const DEFAULT_MEGA_CONFIG = {
     headerText: 'CRÉATEUR DES PLUS BEAUX',
     headerHighlight: 'VOYAGES DEPUIS 20+ ANS',
     items: [
-      { title: 'Qui sommes-nous', link: '/qui-sommes-nous', image: '/images/image-12.jpg', order: 1 },
-      { title: 'Notre valeur ajoutée', link: '/qui-sommes-nous#notre-philosophie', image: '/images/image-9.jpg', order: 2 },
-      { title: 'Notre engagement responsable', link: '/qui-sommes-nous#notre-engagement-responsable', image: '/images/image-6.jpg', order: 3 },
-      { title: 'Notre Équipe', link: '/notre-equipe', image: '/images/image-8.jpg', order: 4 }
+      { title: 'Qui sommes-nous', link: '/qui-sommes-nous', image: '/uploads/gallery/image-12_20261220_dc5d10.jpg', order: 1 },
+      { title: 'Notre valeur ajoutée', link: '/qui-sommes-nous#notre-philosophie', image: '/uploads/gallery/image-9_20261220_7ff891.jpg', order: 2 },
+      { title: 'Notre engagement responsable', link: '/qui-sommes-nous#notre-engagement-responsable', image: '/uploads/gallery/image-6_20261220_b10bcb.jpg', order: 3 },
+      { title: 'Notre Équipe', link: '/notre-equipe', image: '/uploads/gallery/image-8_20261220_e7bb77.jpg', order: 4 }
     ]
   },
   destinationsMenu: {
     useDynamicFromDb: true,
     featuredCard: {
-      image: '/images/Voyage-Jaisalmer.jpg',
+      image: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg',
       tag: 'Incontournable',
       title: 'Le Rajasthan Doré',
       buttonText: 'Explorer',
@@ -112,7 +112,7 @@ const DEFAULT_MEGA_CONFIG = {
       { label: 'Voyage culturel', path: '/tours', icon: 'fas fa-landmark' }
     ],
     featuredCard: {
-      image: '/images/jaipur-travel.jpg',
+      image: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg',
       tag: 'Service Exclusif',
       title: 'Itinéraires 100% Personnalisés',
       buttonText: 'Commencer',
@@ -160,11 +160,11 @@ const DEFAULT_MEGA_CONFIG = {
     headerText: 'LE VOYAGE SELON',
     headerHighlight: 'VOS ENVIES',
     items: [
-      { title: 'Voyage sur mesure', link: '/voyage-sur-mesure', image: '/images/image-12.jpg', order: 1 },
-      { title: 'Circuit accompagné', link: '/circuit-accompagne', image: '/images/image-9.jpg', order: 2 },
-      { title: 'Culture & Safari', link: '/culture-et-safari', image: '/images/image-6.jpg', order: 3 },
-      { title: '+ de 10 personnes', link: '/plus-de-10-personnes', image: '/images/slide4-300x176.jpg', order: 4 },
-      { title: 'Toutes les inspirations', link: '/inspirations', image: '/images/slide8-300x176.jpg', order: 5 }
+      { title: 'Voyage sur mesure', link: '/voyage-sur-mesure', image: '/uploads/gallery/image-12_20261220_dc5d10.jpg', order: 1 },
+      { title: 'Circuit accompagné', link: '/circuit-accompagne', image: '/uploads/gallery/image-9_20261220_7ff891.jpg', order: 2 },
+      { title: 'Culture & Safari', link: '/culture-et-safari', image: '/uploads/gallery/image-6_20261220_b10bcb.jpg', order: 3 },
+      { title: '+ de 10 personnes', link: '/plus-de-10-personnes', image: '/uploads/general/slide4-300x176_20261220_467e44.jpg', order: 4 },
+      { title: 'Toutes les inspirations', link: '/inspirations', image: '/uploads/general/slide8-300x176_20261220_84f7f9.jpg', order: 5 }
     ]
   }
 };
@@ -611,12 +611,12 @@ const Navbar = () => {
             <div className="top-bar-social">
               {topBar.tripAdvisorUrl && (
                 <a href={topBar.tripAdvisorUrl} target="_blank" rel="noreferrer" title="TripAdvisor" aria-label="TripAdvisor">
-                  <img src="/images/tripad-icon.png" alt="TripAdvisor" className="top-bar-social-img" />
+                  <img src="/uploads/general/tripad-icon_20261220_6ab783.png" alt="TripAdvisor" className="top-bar-social-img" />
                 </a>
               )}
               {topBar.trustpilotUrl && (
                 <a href={topBar.trustpilotUrl} target="_blank" rel="noreferrer" title="Trustpilot" aria-label="Trustpilot">
-                  <img src="/images/trustpilot-icon.png" alt="Trustpilot" className="top-bar-social-img" />
+                  <img src="/uploads/general/trustpilot-icon_20261220_f73155.png" alt="Trustpilot" className="top-bar-social-img" />
                 </a>
               )}
               {topBar.googleReviewsUrl && (
@@ -651,7 +651,7 @@ const Navbar = () => {
           <div className="container nav-container">
             {/* Logo */}
             <Link to="/" className="brand-logo" onClick={closeMobileMenu} onMouseEnter={handleNonMegaMouseEnter}>
-              <img src="/images/logo-transprent.png" alt="Jodhpur Voyage Logo" className="brand-logo-img" />
+              <img src="/uploads/website/logo-transprent_20261220_ff2497.png" alt="Jodhpur Voyage Logo" className="brand-logo-img" />
             </Link>
 
             {/* Mobile Hamburger Toggle */}
@@ -696,7 +696,7 @@ const Navbar = () => {
                         onClick={(e) => handleMegaItemClick(e, item.link)}
                       >
                         <div className="inspiration-img-wrap">
-                          <img src={item.image || '/images/image-12.jpg'} alt={item.title} onError={(e) => { e.target.src = '/images/slide4-300x176.jpg'; }} />
+                          <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
                         </div>
                         <span className="inspiration-card-title">{item.title}</span>
                       </Link>
@@ -825,7 +825,7 @@ const Navbar = () => {
                             }}
                           >
                             <div className="inspiration-img-wrap">
-                              <img src={item.image || '/images/image-12.jpg'} alt={item.title} onError={(e) => { e.target.src = '/images/slide4-300x176.jpg'; }} />
+                              <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
                             </div>
                             <span className="inspiration-card-title">{item.title}</span>
                           </a>
@@ -843,7 +843,7 @@ const Navbar = () => {
                             onClick={(e) => handleMegaItemClick(e, rawLink)}
                           >
                             <div className="inspiration-img-wrap">
-                              <img src={item.image || '/images/image-12.jpg'} alt={item.title} onError={(e) => { e.target.src = '/images/slide4-300x176.jpg'; }} />
+                              <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
                             </div>
                             <span className="inspiration-card-title">{item.title}</span>
                           </a>
@@ -858,7 +858,7 @@ const Navbar = () => {
                           onClick={(e) => handleMegaItemClick(e, rawLink)}
                         >
                           <div className="inspiration-img-wrap">
-                            <img src={item.image || '/images/image-12.jpg'} alt={item.title} onError={(e) => { e.target.src = '/images/slide4-300x176.jpg'; }} />
+                            <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
                           </div>
                           <span className="inspiration-card-title">{item.title}</span>
                         </Link>

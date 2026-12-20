@@ -73,7 +73,7 @@ const BlogDetail = ({ overrideSlug }) => {
             'name': 'Jodhpur Voyage',
             'logo': {
               '@type': 'ImageObject',
-              'url': 'https://jodhpurvoyage.com/images/logo-transprent.png'
+              'url': '/uploads/website/logo-transprent_20261220_ff2497.png'
             }
           }
         })}
@@ -81,7 +81,7 @@ const BlogDetail = ({ overrideSlug }) => {
       {/* Blog Hero */}
       <section style={{ position: 'relative', background: 'var(--secondary-color)', padding: '80px 0', color: '#fff' }}>
         <img
-          src={blog.coverImage || '/images/dest-rajasthan.jpg'}
+          src={blog.coverImage || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
           alt={blog.title}
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.3 }}
         />

@@ -63,7 +63,7 @@ const Destinations = () => {
           category: mapDestinationCategory(d),
           title: d.name || d.title,
           slug: d.slug,
-          image: d.image || '/images/dest-rajasthan.jpg',
+          image: d.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
           excerpt: d.shortDescription || d.tagline || d.excerpt || '',
           btnText: `Découvrir ${d.name || d.title}`,
           link: d.customUrl || `/category/${d.slug}`
@@ -113,8 +113,8 @@ const Destinations = () => {
       <SEO pageKey="destinations" />
       <section className="destinations-hero-section">
         <img
-          src="/images/Voyage-Jaisalmer.jpg"
-          onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+          src="/uploads/general/voyage-jaisalmer_20261220_791377.jpg"
+          onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
           alt="Destinations Banner"
           className="destinations-hero-bg"
         />
@@ -197,7 +197,7 @@ const Destinations = () => {
                     <img
                       src={dest.image}
                       alt={dest.title}
-                      onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                      onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                     />
                   </Link>
                   <div className="tour-card-body">
@@ -218,8 +218,8 @@ const Destinations = () => {
 
       <section className="cta-banner-section">
         <img
-          src="/images/image-9.jpg"
-          onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+          src="/uploads/gallery/image-9_20261220_7ff891.jpg"
+          onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
           alt="CTA Background"
           className="cta-bg-image"
         />

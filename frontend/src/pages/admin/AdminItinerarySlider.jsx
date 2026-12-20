@@ -330,9 +330,9 @@ const AdminItinerarySlider = () => {
                     }}
                   >
                     <img
-                      src={t.image || '/images/dest-rajasthan.jpg'}
+                      src={t.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
                       alt={t.title}
-                      onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                      onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                       style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -584,7 +584,7 @@ const AdminItinerarySlider = () => {
                         <img
                           src={imgUrl}
                           alt={`Slide ${idx + 1}`}
-                          onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                          onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                         />
 

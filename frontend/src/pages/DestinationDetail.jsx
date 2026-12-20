@@ -11,7 +11,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Ladakh',
     h1Title: 'Trekking au Ladakh : Randonnée, Trek et Monastères de l\'Himalaya',
     tagline: 'Le Petit Tibet – Paysages lunaires, monastères bouddhistes et cols à 5 000 m',
-    image: '/images/dest-ladakh.jpg',
+    image: '/uploads/destinations/dest-ladakh_20261220_76cf26.jpg',
     satisfaction: '98% de satisfaction (112 avis)',
     shortDescription: "L'Inde peut s’enorgueillir d’avoir sur son territoire l’une des régions les plus célèbres au monde par les amateurs de treks en altitude : le Ladakh. Dans l'Himalaya, vivez une immersion bouddhiste au plus près des habitants, entre traversée du Zanskar, reliefs du Karakoram, monastères de Thiksey et Hemis et le sublime lac Pangong Tso aux eaux turquoise.",
     fullDescription: "La lenteur nécessaire à l'acclimatation progressive de ces hautes latitudes fait partie intégrante de l'esprit de votre voyage au Ladakh. Que ce soit en longeant la rivière Indus, en franchissant le col vertigineux de Khardung La à 5 359 m ou en explorant les dunes de sable d'altitude de la vallée de la Nubra, nos guides francophones experts vous accompagnent en toute sécurité.",
@@ -29,7 +29,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Rajasthan',
     h1Title: 'La Terre des Maharajas : Cités Royales & Désert du Thar',
     tagline: 'Palais d’opulence, forteresses imprenables, désert d’or et havelis du Shekhawati',
-    image: '/images/dest-rajasthan.jpg',
+    image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
     satisfaction: '99% de satisfaction (245 avis)',
     shortDescription: "Le Rajasthan est la terre mythique des forteresses grandioses, des palais des Mille et Une Nuits et des cités colorées. De Jaïpur la rose à Jodhpur la bleue, d'Udaipur la romantique à Jaisalmer la dorée au cœur des dunes de sable du désert du Thar, découvrez une féérie architecturale unique au monde.",
     fullDescription: "Séjournez dans des palais de patrimoine restaurés, parcourez les ruelles des cités fortifiées et passez une nuit inoubliable sous les étoiles du désert. Nos chauffeurs privés et nos guides locaux vous feront vivre une expérience féérique et authentique.",
@@ -50,7 +50,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Kerala',
     h1Title: 'Inde du Sud & Backwaters : Lagunes d’Émeraude & Ayurveda',
     tagline: 'Croisières en houseboat traditionnel, collines de thé et sérénité tropicale',
-    image: '/images/dest-kerala.jpg',
+    image: '/uploads/destinations/dest-kerala_20261220_4dddbe.jpg',
     satisfaction: '97% de satisfaction (89 avis)',
     shortDescription: "Surnommé 'God’s Own Country', le Kerala vous transporte dans une Inde apaisante, verdoyante et tropicale. Naviguez en houseboat privé sur les canaux paisibles des backwaters d'Alleppey, parcourez les denses plantations de thé de Munnar et bénéficiez de soins ayurvédiques ancestraux.",
     fullDescription: "Assistez aux spectacles envoûtants de Kathakali à Cochin, observez les éléphants sauvages dans la réserve de Periyar et terminez votre séjour sur les plages dorées et préservées de Marari.",
@@ -68,7 +68,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Népal',
     h1Title: 'Népal : Cités Royales de Katmandou & Sommets de l’Himalaya',
     tagline: 'Vallée sacrée, stupas bouddhistes, lacs de Pokhara et safaris à Chitwan',
-    image: '/images/dest-nepal.jpg',
+    image: '/uploads/destinations/dest-nepal_20261220_becf9c.jpg',
     satisfaction: '98% de satisfaction (74 avis)',
     shortDescription: "Le Népal est le royaume incontournable du toit du monde. Des ruelles médiévales de Bhaktapur et des stupas sacrés de Swayambhunath aux panoramas sur les Annapurnas depuis Pokhara, découvrez la richesse culturelle et naturelle de l'Himalaya.",
     fullDescription: "Combinez visites de temples séculaires et aventures en nature sauvage : safaris à dos d'éléphant pour apercevoir le rhinocéros unicorne à Chitwan et randonnées face aux sommets enneigés.",
@@ -86,7 +86,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Agra & Taj Mahal',
     h1Title: 'Agra : La Cité Impériale Moghole & Le Majestueux Taj Mahal',
     tagline: 'Merveille du Monde, Fort d\'Agra et splendeurs mogholes',
-    image: '/images/dest-tajmahal.jpg',
+    image: '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg',
     satisfaction: '99% de satisfaction (180 avis)',
     shortDescription: "Visitez le majestueux Taj Mahal en marbre blanc au lever du soleil et l'historique Fort d'Agra. Joyau de l'Empire moghol, Agra est une étape incontournable offrant une richesse patrimoniale et architecturale incomparable.",
     fullDescription: "Découvrez l'ancienne capitale des empereurs moghouls. Du marbre blanc immaculé du Taj Mahal aux remparts de grès rouge du Fort d'Agra et aux ruines préservées de Fatehpur Sikri, plongez au cœur de l'histoire et du raffinement moghol.",
@@ -104,7 +104,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Delhi',
     h1Title: 'Delhi : Capitale Millénaire entre Histoire et Modernité',
     tagline: 'Des ruelles vibrantes d\'Old Delhi aux avenues majestueuses de New Delhi',
-    image: '/images/dest-tajmahal.jpg',
+    image: '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg',
     satisfaction: '98% de satisfaction (145 avis)',
     shortDescription: "Capitale vibrante et carrefour millénaire, Delhi dévoile les contrastes saisissants de l'Inde : du labyrinthe historique de Chandni Chowk aux monuments majestueux de la dynastie moghole.",
     fullDescription: "Explorez les trésors de Delhi avec chauffeur privé : la Grande Mosquée Jama Masjid, le Tombeau d'Humayun, le Qutb Minar et les boulevards verdoyants de New Delhi conçus par Lutyens.",
@@ -122,7 +122,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage Delhi & Taj Mahal',
     h1Title: 'Delhi & Agra : Merveille du Monde et Joyaux Moghouls',
     tagline: 'Du Taj Mahal à l\'aube aux marchés vibrants de Chandni Chowk',
-    image: '/images/dest-tajmahal.jpg',
+    image: '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg',
     satisfaction: '99% de satisfaction (180 avis)',
     shortDescription: "Découvrez le cœur battant et historique de l'Inde du Nord. Admirez la beauté féérique du Taj Mahal au lever du soleil, visitez l'imposant Fort Rouge d'Agra et explorez les monuments impériaux de Delhi.",
     highlights: [
@@ -139,7 +139,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Varanasi',
     h1Title: 'Varanasi (Bénarès) : Capitale Spirituelle & Gange Sacré',
     tagline: 'Ghats séculaires, cérémonies Ganga Aarti et balades spirituelles sur le fleuve',
-    image: '/images/dest-varanasi.jpg',
+    image: '/uploads/destinations/dest-varanasi_20261220_961c81.jpg',
     satisfaction: '98% de satisfaction (95 avis)',
     shortDescription: "Varanasi est la plus ancienne cité vivante d'Inde. Plongez dans l'intensité mystique des rituels sacrés, assistez à la grandiose cérémonie nocturne du Ganga Aarti et naviguez à l'aube sur le fleuve vénéré.",
     highlights: [
@@ -156,7 +156,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Gujarat',
     h1Title: 'Gujarat : Désert de Sel Blanc du Rann de Kutch & Lions d\'Asie',
     tagline: 'Artisanat textile tribal, temples jaïns de Palitana et nature préservée',
-    image: '/images/dest-gujarat.jpg',
+    image: '/uploads/destinations/dest-gujarat_20261220_4ccea5.png',
     satisfaction: '96% de satisfaction (52 avis)',
     shortDescription: "Le Gujarat offre une Inde authentique et méconnue. Émerveillez-vous devant l'immensité étincelante du désert de sel du Rann de Kutch, gravitiez les marches sacrées de Palitana et partez en safari à Gir.",
     highlights: [
@@ -173,7 +173,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Amritsar & Punjab',
     h1Title: 'Amritsar & Le Punjab : Temple d\'Or et Hospitalité Sikh',
     tagline: 'Temple d\'Or scintillant, ferveur spirituelle, gastronomie généreuse et cérémonie de Wagah',
-    image: '/images/dest-jodhpur.jpg',
+    image: '/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg',
     satisfaction: '98% de satisfaction (78 avis)',
     shortDescription: "Capitale spirituelle de la communauté sikh, Amritsar abrite le somptueux Harmandir Sahib (Temple d'Or), havre de paix et de dévotion inconditionnelle. Découvrez une culture chaleureuse, des cuisines réputées et la cérémonie spectaculaire de la frontière indo-pakistanaise de Wagah.",
     highlights: [
@@ -190,7 +190,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Dharamsala & Himachal',
     h1Title: 'Dharamsala & Himachal : Résidence du Dalaï-Lama au Cœur de l\'Himalaya',
     tagline: 'McLeod Ganj, monastères tibétains, forêts de cèdres et vallées de Kangra et Manali',
-    image: '/images/dest-himachal.jpg',
+    image: '/uploads/destinations/dest-himachal_20261220_3bfa19.jpg',
     satisfaction: '97% de satisfaction (64 avis)',
     shortDescription: "Niché sur les pentes boisées de la chaîne des Dhauladhar, Dharamsala et son faubourg McLeod Ganj constituent le refuge du Dalaï-Lama et du gouvernement tibétain en exil. Imprégnez-vous de spiritualité bouddhiste au milieu de paysages de pins majestueux.",
     highlights: [
@@ -207,7 +207,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Rishikesh & Haridwar',
     h1Title: 'Rishikesh & Haridwar : Capitale Mondiale du Yoga et Gange Sauvage',
     tagline: 'Ashrams mythiques, ponts suspendus Lakshman Jhula et Aarti vibrant à Har Ki Pauri',
-    image: '/images/image-12.jpg',
+    image: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
     satisfaction: '98% de satisfaction (82 avis)',
     shortDescription: "Aux portes de l'Himalaya, là où les eaux émeraude du Gange descendent des montagnes, Rishikesh et Haridwar forment un sanctuaire de sérénité et de quête spirituelle. Pratiquez le yoga et la méditation dans les ashrams historiques et vibrez aux chants sacrés de l'Aarti.",
     highlights: [
@@ -224,7 +224,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Tamil Nadu',
     h1Title: 'Tamil Nadu : Cités Temples Millénaires & Comptoir de Pondichéry',
     tagline: 'Gopurams multicolores de Madurai, grands temples Chola de Tanjore et charme français de Pondichéry',
-    image: '/images/dest-karnataka.jpg',
+    image: '/uploads/destinations/dest-karnataka_20261220_e67814.jpg',
     satisfaction: '98% de satisfaction (91 avis)',
     shortDescription: "Terre de la culture dravidienne pure, le Tamil Nadu fascine par ses cités-temples gigantesques aux gopurams vertigineux sculptés de milliers de divinités. De la majesté de Madurai au romantisme colonial de Pondichéry et aux sanctuaires côtiers de Mahabalipuram.",
     highlights: [
@@ -241,7 +241,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Chennai',
     h1Title: 'Chennai & Tamil Nadu : Cité Métropolitaine & Portes du Sud',
     tagline: 'Porte d\'entrée du Tamil Nadu, temples dravidiens, plages de Marina et héritage colonial',
-    image: '/images/dest-karnataka.jpg',
+    image: '/uploads/destinations/dest-karnataka_20261220_e67814.jpg',
     satisfaction: '98% de satisfaction (64 avis)',
     shortDescription: "Capitale vibrante du Tamil Nadu, Chennai (anciennement Madras) est la porte d’entrée incontournable de l’Inde du Sud. Découvrez la longue plage de Marina Beach, la basilique Saint-Thomas, le temple de Kapaleeshwarar et un riche patrimoine culturel et gastronomique.",
     fullDescription: "Traversée du Sud de l'Inde de Chennai à la côte est à Cochin à la côte ouest. Au programme : les temples pyramidaux et colorés du Sud, l'ancien comptoir français de Pondichéry, l'ashram Aurobindo, le Parc national de Periyar et les eaux des backwaters d'Alleppey.",
@@ -259,7 +259,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Karnataka',
     h1Title: 'Karnataka : Cité Oubliée de Hampi & Palais des Maharajas de Mysore',
     tagline: 'Ruines grandioses de Vijayanagara, temples ciselés de Belur et faste oriental de Mysore',
-    image: '/images/image-6.jpg',
+    image: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
     satisfaction: '99% de satisfaction (67 avis)',
     shortDescription: "Le Karnataka recèle certains des plus beaux trésors architecturaux d'Inde du Sud. Explorez le site surréaliste de Hampi parsemé d'immenses blocs de granit et de temples en ruines, admirez la dentelle de pierre des temples Hoysala et le somptueux palais illuminé de Mysore.",
     highlights: [
@@ -276,7 +276,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Goa',
     h1Title: 'Goa : Plages Dorées, Églises Portugaises & Douceur Tropicale',
     tagline: 'Plages frangées de cocotiers, architecture coloniale d\'Old Goa et coucher de soleil sur la mer d\'Arabie',
-    image: '/images/dest-goa.jpg',
+    image: '/uploads/destinations/dest-goa_20261220_47eb26.jpg',
     satisfaction: '97% de satisfaction (58 avis)',
     shortDescription: "Véritable parenthèse balnéaire et coloniale, Goa mêle harmonieusement traditions indiennes et héritage portugais. Détendez-vous sur des plages de sable doré, découvrez les basiliques baroques classées à l'UNESCO et dégustez une gastronomie savoureuse de fruits de mer et d'épices.",
     highlights: [
@@ -293,7 +293,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage en Orissa',
     h1Title: 'Orissa : Temple du Soleil de Konark & Tribus Authentiques',
     tagline: 'Char monumental en pierre de Konark, cité sacrée de Puri et marchés artisanaux',
-    image: '/images/dest-orissa.jpg',
+    image: '/uploads/destinations/dest-orissa_20261220_2ec6fc.jpg',
     satisfaction: '96% de satisfaction (43 avis)',
     shortDescription: "Bordée par le golfe du Bengale, l'Orissa (Odisha) est un trésor d'art sacré et de traditions vivantes. Admirez le gigantesque Temple du Soleil de Konark, vibrez à la spiritualité de Puri et partez à la rencontre de minorités ethniques perpétuant des savoir-faire ancestraux.",
     highlights: [
@@ -310,7 +310,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Bhoutan',
     h1Title: 'Bhoutan : Le Royaume du Bonheur National Brut & Monastères de l\'Himalaya',
     tagline: 'Nid du Tigre (Taktshang) suspendu aux falaises, forteresses Dzongs et traditions séculaires',
-    image: '/images/jaipur-travel.jpg',
+    image: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg',
     satisfaction: '99% de satisfaction (56 avis)',
     shortDescription: "Dernier royaume bouddhiste de l'Himalaya, le Bhoutan cultive un art de vivre fondé sur le Bonheur National Brut et la préservation de son environnement. Des forteresses monumentales (Dzongs) de Paro et Punakha jusqu'à l'ascension légendaire du monastère suspendu de Taktshang.",
     highlights: [
@@ -327,7 +327,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Bombay',
     h1Title: 'Bombay (Mumbai) : Métropole Vibrante & Cité du Cinéma Bollywood',
     tagline: 'Gateway of India, Marine Drive, marchés colorés et grottes d\'Elephanta',
-    image: '/images/dest-rajasthan.jpg',
+    image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
     satisfaction: '98% de satisfaction (70 avis)',
     shortDescription: "Capitale économique et financière de l'Inde, Bombay (Mumbai) est une mégapole effervescente face à la mer d'Oman. Découvrez l'architecture victorienne classée UNESCO, le célèbre Gateway of India et l'énergie débordante de cette cité cosmopolite.",
     highlights: [
@@ -344,7 +344,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Madras',
     h1Title: 'Madras : Cité Historique & Patrimoine Dravidien du Sud',
     tagline: 'Temples séculaires, plage de Marina et carrefour culturel du Tamil Nadu',
-    image: '/images/dest-karnataka.jpg',
+    image: '/uploads/destinations/dest-karnataka_20261220_e67814.jpg',
     satisfaction: '98% de satisfaction (64 avis)',
     shortDescription: "Ancienne Madras, Chennai est le cœur culturel et artistique du Tamil Nadu, berceau de la musique carnatique et de la danse Bharatanatyam.",
     highlights: [
@@ -361,7 +361,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage au Madhya Pradesh',
     h1Title: 'Madhya Pradesh : Le Cœur de l\'Inde, Temples de Khajuraho & Tigres',
     tagline: 'Temples érotiques de Khajuraho, forteresses d\'Orchha et parcs nationaux',
-    image: '/images/image-6.jpg',
+    image: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
     satisfaction: '97% de satisfaction (55 avis)',
     shortDescription: "Le Madhya Pradesh est le cœur sauvage et patrimonial de l'Inde : temples sculptés de Khajuraho, palais d'Orchha, forteresse colossale de Gwalior et safaris aux tigres dans les parcs de Kanha et Bandhavgarh.",
     highlights: [
@@ -378,7 +378,7 @@ const defaultDestinationsMap = {
     heroTitle: 'Voyage à Darjeeling & Sikkim',
     h1Title: 'Darjeeling & Sikkim : Plantations de Thé & Vue sur le Kangchenjunga',
     tagline: 'Train à vapeur Toy Train, monastères tibétains et sommets himalayens',
-    image: '/images/dest-himachal.jpg',
+    image: '/uploads/destinations/dest-himachal_20261220_3bfa19.jpg',
     satisfaction: '99% de satisfaction (60 avis)',
     shortDescription: "Face au géant Kangchenjunga (8 586 m), Darjeeling et l'ancien royaume du Sikkim dévoilent un univers de brumes mystiques, de plantations de thé d'altitude et de monastères bouddhistes séculaires.",
     highlights: [
@@ -602,21 +602,21 @@ const DestinationDetail = ({ overrideSlug }) => {
       return defaultDestinationsMap[s];
     }
     const imageMap = {
-      'amritsar-punjab': '/images/dest-jodhpur.jpg',
-      'dharamsala-himachal': '/images/dest-himachal.jpg',
-      'rishikesh-uttarakhand': '/images/image-12.jpg',
-      'tamil-nadu': '/images/dest-karnataka.jpg',
-      'karnataka': '/images/image-6.jpg',
-      'goa': '/images/dest-goa.jpg',
-      'orissa': '/images/dest-orissa.jpg',
-      'bhoutan': '/images/jaipur-travel.jpg',
-      'nepal': '/images/dest-nepal.jpg',
-      'gujarat': '/images/dest-gujarat.jpg',
-      'delhi-agra': '/images/dest-tajmahal.jpg',
-      'varanasi': '/images/dest-varanasi.jpg',
-      'ladakh': '/images/dest-ladakh.jpg',
-      'rajasthan': '/images/dest-rajasthan.jpg',
-      'kerala': '/images/dest-kerala.jpg'
+      'amritsar-punjab': '/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg',
+      'dharamsala-himachal': '/uploads/destinations/dest-himachal_20261220_3bfa19.jpg',
+      'rishikesh-uttarakhand': '/uploads/gallery/image-12_20261220_dc5d10.jpg',
+      'tamil-nadu': '/uploads/destinations/dest-karnataka_20261220_e67814.jpg',
+      'karnataka': '/uploads/gallery/image-6_20261220_b10bcb.jpg',
+      'goa': '/uploads/destinations/dest-goa_20261220_47eb26.jpg',
+      'orissa': '/uploads/destinations/dest-orissa_20261220_2ec6fc.jpg',
+      'bhoutan': '/uploads/general/jaipur-travel_20261220_3af9b3.jpg',
+      'nepal': '/uploads/destinations/dest-nepal_20261220_becf9c.jpg',
+      'gujarat': '/uploads/destinations/dest-gujarat_20261220_4ccea5.png',
+      'delhi-agra': '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg',
+      'varanasi': '/uploads/destinations/dest-varanasi_20261220_961c81.jpg',
+      'ladakh': '/uploads/destinations/dest-ladakh_20261220_76cf26.jpg',
+      'rajasthan': '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
+      'kerala': '/uploads/destinations/dest-kerala_20261220_4dddbe.jpg'
     };
 
     const formattedName = s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
@@ -666,7 +666,7 @@ const DestinationDetail = ({ overrideSlug }) => {
         keywords={activeDest.seoKeywords || activeDest.metaKeywords || `voyage ${activeDest.name?.toLowerCase()}, circuit ${activeDest.name?.toLowerCase()}, sejour sur mesure ${activeDest.name?.toLowerCase()}`}
         ogTitle={activeDest.seoTitle || activeDest.metaTitle || `Voyage au ${activeDest.name} — Circuits & Séjours sur Mesure | Jodhpur Voyage`}
         ogDescription={activeDest.seoDescription || activeDest.metaDescription || activeDest.shortDescription}
-        ogImage={activeDest.image || '/images/dest-rajasthan.jpg'}
+        ogImage={activeDest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
         canonicalUrl={`https://jodhpurvoyage.com/category/${activeDest.slug || currentSlug}`}
       />
 
@@ -686,9 +686,9 @@ const DestinationDetail = ({ overrideSlug }) => {
         }}
       >
         <img
-          src={activeDest.image || '/images/dest-rajasthan.jpg'}
+          src={activeDest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
           alt={`Voyage ${activeDest.name}`}
-          onError={(e) => { e.currentTarget.src = "/images/dest-rajasthan.jpg"; }}
+          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
           style={{ 
             position: 'absolute', 
             top: 0, 
@@ -842,7 +842,7 @@ const DestinationDetail = ({ overrideSlug }) => {
               {packages.map((pkg, idx) => (
                 <div key={pkg._id || pkg.slug || idx} className="tour-card">
                   <Link to={`/${pkg.slug}`} className="tour-card-image-wrap" title="Voir l'itinéraire du voyage">
-                    <img src={pkg.image || activeDest.image || '/images/dest-rajasthan.jpg'} alt={pkg.title} />
+                    <img src={pkg.image || activeDest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} alt={pkg.title} />
                     <span className="tour-card-badge">{(pkg.badge && pkg.badge.trim().toLowerCase() === 'popular') ? 'Populaire' : (pkg.badge || 'Populaire')}</span>
                     <div className="tour-card-duration">
                       <i className="far fa-clock"></i> {pkg.duration}
@@ -899,7 +899,7 @@ const DestinationDetail = ({ overrideSlug }) => {
           CTA BANNER
           ========================================================================= */}
       <section className="cta-banner-section">
-        <img src={activeDest.image || "/images/image-8.jpg"} alt="CTA Background" className="cta-bg-image" />
+        <img src={activeDest.image || "/uploads/gallery/image-8_20261220_e7bb77.jpg"} alt="CTA Background" className="cta-bg-image" />
         <div className="container cta-content">
           <h2 className="cta-title">Votre voyage 100% sur mesure au {activeDest.name}</h2>
           <p style={{ color: 'rgba(255,255,255,0.9)', marginBottom: '24px', fontSize: '1.1rem' }}>

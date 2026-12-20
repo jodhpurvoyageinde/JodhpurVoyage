@@ -29,7 +29,7 @@ const COMMON_ICONS = [
 ];
 
 const DEFAULT_SLIDE_FORM = {
-  image: '/images/dest-rajasthan.jpg',
+  image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
   badge: '',
   badgeIcon: 'fa-crown',
   title: '',
@@ -440,7 +440,7 @@ const AdminHeroSlider = () => {
           >
             {/* Background Image */}
             <img
-              src={previewSlide?.image || '/images/dest-rajasthan.jpg'}
+              src={previewSlide?.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
               alt={previewSlide?.title || 'Preview'}
               style={{
                 position: 'absolute',
@@ -451,7 +451,7 @@ const AdminHeroSlider = () => {
                 objectFit: 'cover',
                 filter: 'brightness(0.7)'
               }}
-              onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+              onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
             />
 
             {/* Dark overlay */}
@@ -857,7 +857,7 @@ const AdminHeroSlider = () => {
                             src={slide.image}
                             alt={slide.title}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                            onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                            onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                           />
                         </div>
                       </td>
@@ -1092,10 +1092,10 @@ const AdminHeroSlider = () => {
                     }}
                   >
                     <img
-                      src={formData.image || '/images/dest-rajasthan.jpg'}
+                      src={formData.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
                       alt="Aperçu"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                      onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                     />
                   </div>
 
@@ -1122,7 +1122,7 @@ const AdminHeroSlider = () => {
 
                     <input
                       type="text"
-                      placeholder="Ou collez l'URL (/images/image-7.jpg ou https://...)"
+                      placeholder="Ou collez l'URL (/uploads/gallery/image-7_20261220_951c06.jpg ou https://...)"
                       value={formData.image}
                       onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                       style={{

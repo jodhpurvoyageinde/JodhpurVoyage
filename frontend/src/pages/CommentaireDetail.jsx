@@ -81,7 +81,7 @@ const CommentaireDetail = () => {
   }
 
   const headingText = review.heading || review.title || review.tourTitle || 'Commentaire Voyageur';
-  const imgUrl = review.image || review.img || '/images/image-8.jpg';
+  const imgUrl = review.image || review.img || '/uploads/gallery/image-8_20261220_e7bb77.jpg';
   const fullContent = review.longDescription || review.comment || review.shortDescription || '';
   const excerptText = review.shortDescription || review.excerpt || '';
   const author = review.authorName || 'Voyageur Francophone';
@@ -108,7 +108,7 @@ const CommentaireDetail = () => {
           src={imgUrl}
           alt={headingText}
           className="commentaire-detail-hero-bg"
-          onError={(e) => { e.currentTarget.src = '/images/image-8.jpg'; }}
+          onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
         />
         <div className="commentaire-detail-hero-overlay"></div>
         <div className="container commentaire-detail-hero-content">
@@ -218,7 +218,7 @@ const CommentaireDetail = () => {
                     src={imgUrl}
                     alt={headingText}
                     className="sidebar-photo-img"
-                    onError={(e) => { e.currentTarget.src = '/images/image-8.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
                   />
                   <span className="sidebar-photo-badge">
                     <i className="fas fa-camera"></i> Photo du Voyage
@@ -296,7 +296,7 @@ const CommentaireDetail = () => {
             <div className="reviews-grid-related">
               {filteredRelated.map((rel) => {
                 const relSlug = rel.slug || rel._id || rel.id;
-                const relImg = rel.image || rel.img || '/images/image-8.jpg';
+                const relImg = rel.image || rel.img || '/uploads/gallery/image-8_20261220_e7bb77.jpg';
                 const relHeading = rel.heading || rel.title || rel.tourTitle || 'Commentaire';
                 const relExcerpt = rel.shortDescription || rel.excerpt || '';
 
@@ -312,7 +312,7 @@ const CommentaireDetail = () => {
                         src={relImg}
                         alt={relHeading}
                         className="review-card-img"
-                        onError={(e) => { e.currentTarget.src = '/images/image-8.jpg'; }}
+                        onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
                       />
                     </div>
                     <div className="review-card-body">

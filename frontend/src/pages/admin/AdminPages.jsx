@@ -8,15 +8,15 @@ const PAGE_GROUPS = [
     groupTitle: 'Menu "About Us"',
     icon: 'fas fa-users',
     pages: [
-      { key: 'qui-sommes-nous', title: 'About Us', url: '/qui-sommes-nous', image: '/images/image-12.jpg' },
-      { key: 'notre-equipe', title: 'Our Team', url: '/notre-equipe', image: '/images/image-8.jpg' }
+      { key: 'qui-sommes-nous', title: 'About Us', url: '/qui-sommes-nous', image: '/uploads/gallery/image-12_20261220_dc5d10.jpg' },
+      { key: 'notre-equipe', title: 'Our Team', url: '/notre-equipe', image: '/uploads/gallery/image-8_20261220_e7bb77.jpg' }
     ]
   },
   {
     groupTitle: 'Menu "Inspiration"',
     icon: 'fas fa-lightbulb',
     pages: [
-      { key: 'culture-et-safari', title: 'Culture & Safari', url: '/culture-et-safari', image: '/images/image-6.jpg' }
+      { key: 'culture-et-safari', title: 'Culture & Safari', url: '/culture-et-safari', image: '/uploads/gallery/image-6_20261220_b10bcb.jpg' }
     ]
   }
 ];
@@ -206,7 +206,7 @@ const AdminPages = () => {
           specialty: 'Rajasthan & Inde du Nord',
           desc: 'Biographie et compétences du membre...',
           quote: "« Partager notre amour profond pour l'Inde avec professionnalisme et authenticité. »",
-          image: '/images/image-12.jpg',
+          image: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
           objectPosition: 'center 25%'
         }
       ]
@@ -335,7 +335,7 @@ const AdminPages = () => {
                     }}
                   >
                     <div style={{ height: '80px', overflow: 'hidden', background: '#CBD5E1', position: 'relative' }}>
-                      <img src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={(e) => { e.target.src = '/images/slide4-300x176.jpg'; }} />
+                      <img src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
                       {isSelected && (
                         <div style={{ position: 'absolute', top: '6px', right: '6px', background: '#0D9488', color: '#fff', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem' }}>
                           <i className="fas fa-check"></i>
@@ -414,7 +414,7 @@ const AdminPages = () => {
                 <label className="form-label" style={{ fontWeight: '600', fontSize: '0.85rem' }}>Hero Banner Background Image</label>
                 <div style={{ width: '100%', height: '180px', borderRadius: '10px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
                   <img
-                    src={pageData.hero?.bgImage || '/images/image-12.jpg'}
+                    src={pageData.hero?.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg'}
                     alt="Hero Banner Preview"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
@@ -584,7 +584,7 @@ const AdminPages = () => {
                   <label className="form-label" style={{ fontWeight: '600', fontSize: '0.85rem' }}>Illustrative Image (Right)</label>
                   <div style={{ width: '100%', height: '260px', borderRadius: '12px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
                     <img
-                      src={pageData.identity?.image || '/images/image-9.jpg'}
+                      src={pageData.identity?.image || '/uploads/gallery/image-9_20261220_7ff891.jpg'}
                       alt="Illustration"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -741,7 +741,7 @@ const AdminPages = () => {
                 <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0', textAlign: 'center' }}>
                   <div style={{ width: '120px', height: '120px', borderRadius: '50%', overflow: 'hidden', margin: '0 auto 12px', border: '3px solid #0D9488', position: 'relative' }}>
                     <img
-                      src={pageData.founder?.photo || '/images/mr-singh.jpg'}
+                      src={pageData.founder?.photo || '/uploads/general/mr-singh_20261220_62c196.jpg'}
                       alt="Photo"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -852,7 +852,7 @@ const AdminPages = () => {
                     </button>
 
                     <div style={{ width: '100%', height: '140px', borderRadius: '8px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
-                      <img src={member.image || '/images/image-12.jpg'} alt={member.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img src={member.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={member.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
 
                     <div style={{ display: 'flex', gap: '6px', marginBottom: '10px' }}>
@@ -964,7 +964,7 @@ const AdminPages = () => {
                 <label className="form-label" style={{ fontWeight: '600', fontSize: '0.85rem' }}>Background Image</label>
                 <div style={{ width: '100%', height: '160px', borderRadius: '10px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
                   <img
-                    src={pageData.cta?.bgImage || '/images/image-8.jpg'}
+                    src={pageData.cta?.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg'}
                     alt="CTA Background"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />

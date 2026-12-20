@@ -5,7 +5,7 @@ import { fetchPageContent } from '../services/api';
 
 const DEFAULT_QUI_SOMMES_NOUS = {
   hero: {
-    bgImage: '/images/image-12.jpg',
+    bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
     badge: 'Notre Histoire & Nos Engagements',
     badgeIcon: 'fas fa-compass',
     title: 'Qui Sommes Nous ?',
@@ -17,10 +17,10 @@ const DEFAULT_QUI_SOMMES_NOUS = {
     paragraph1: "Jodhpur Voyage est une agence de voyage locale basée au Rajasthan en Inde. Experte dans le tourisme avec une parfaite connaissance du pays, nous souhaitons vous faire découvrir l’Inde et le Népal. Enregistrée au ministère du tourisme du Rajasthan, nous sommes en mesure de vous assurer toutes les prestations nécessaires dont vous aurez besoin durant votre séjour.",
     paragraph2: "Nous vous proposons des forfaits de voyages, mais nous sommes aussi à votre disposition pour élaborer des circuits personnalisés. Notre agence est spécialisée dans le voyage sur mesure et organise des voyages depuis plus de 20 ans. Nous sommes une agence locale donc disponible, réactive et à l’écoute de toutes les demandes des voyageurs.",
     paragraph3: "Une fois sur place, nous restons à votre disposition et nous nous assurons du bon déroulement de votre voyage. Nous avons à cœur de vous transmettre notre passion et de vous faire découvrir notre pays autrement.",
-    image: '/images/image-9.jpg'
+    image: '/uploads/gallery/image-9_20261220_7ff891.jpg'
   },
   founder: {
-    photo: '/images/mr-singh.jpg',
+    photo: '/uploads/general/mr-singh_20261220_62c196.jpg',
     name: 'Mr Singh',
     role: 'Fondateur & Interlocuteur Principal',
     subtitle: 'Le Mot du Fondateur',
@@ -67,7 +67,7 @@ const DEFAULT_QUI_SOMMES_NOUS = {
     ]
   },
   cta: {
-    bgImage: '/images/image-8.jpg',
+    bgImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
     title: 'Envie de réaliser le voyage de vos rêves en Inde ?',
     buttonText: 'Demander un Devis Sur Mesure',
     buttonLink: '/voyage-sur-mesure'
@@ -142,7 +142,7 @@ const QuiNousSommes = () => {
           HERO BANNER
           ========================================================================= */}
       <section className="about-hero-section" id="hero">
-        <img src={hero.bgImage || '/images/image-12.jpg'} alt="Qui Sommes Nous Banner" className="about-hero-bg" onError={(e) => { e.target.src = '/images/image-12.jpg'; }} />
+        <img src={hero.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt="Qui Sommes Nous Banner" className="about-hero-bg" onError={(e) => { e.target.src = '/uploads/gallery/image-12_20261220_dc5d10.jpg'; }} />
         <div className="container about-hero-content">
           <span className="hero-badge">
             <i className={hero.badgeIcon || 'fas fa-compass'}></i> {hero.badge || 'Notre Histoire & Nos Engagements'}
@@ -171,7 +171,7 @@ const QuiNousSommes = () => {
             </div>
 
             <div className="about-image-wrapper">
-              <img src={identity.image || '/images/image-9.jpg'} alt="Jodhpur Voyage Architecture" className="about-image" onError={(e) => { e.target.src = '/images/image-9.jpg'; }} />
+              <img src={identity.image || '/uploads/gallery/image-9_20261220_7ff891.jpg'} alt="Jodhpur Voyage Architecture" className="about-image" onError={(e) => { e.target.src = '/uploads/gallery/image-9_20261220_7ff891.jpg'; }} />
             </div>
           </div>
 
@@ -181,7 +181,7 @@ const QuiNousSommes = () => {
           <div className="founder-card" id="notre-philosophie">
             <div className="founder-grid">
               <div className="founder-img-col">
-                <img src={founder.photo || '/images/mr-singh.jpg'} alt={founder.name || 'Mr Singh'} className="founder-img" onError={(e) => { e.target.src = '/images/mr-singh.jpg'; }} />
+                <img src={founder.photo || '/uploads/general/mr-singh_20261220_62c196.jpg'} alt={founder.name || 'Mr Singh'} className="founder-img" onError={(e) => { e.target.src = '/uploads/general/mr-singh_20261220_62c196.jpg'; }} />
                 <h3 className="founder-name">{founder.name || 'Mr Singh'}</h3>
                 <span className="founder-role">{founder.role || 'Fondateur & Interlocuteur Principal'}</span>
               </div>
@@ -246,7 +246,7 @@ const QuiNousSommes = () => {
           CTA BANNER
           ========================================================================= */}
       <section className="cta-banner-section">
-        <img src={cta.bgImage || '/images/image-8.jpg'} alt="CTA Background" className="cta-bg-image" onError={(e) => { e.target.src = '/images/image-8.jpg'; }} />
+        <img src={cta.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg'} alt="CTA Background" className="cta-bg-image" onError={(e) => { e.target.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }} />
         <div className="container cta-content">
           <h2 className="cta-title">{cta.title || 'Envie de réaliser le voyage de vos rêves en Inde ?'}</h2>
           <Link to={cta.buttonLink || '/voyage-sur-mesure'} className="btn btn-primary btn-lg">

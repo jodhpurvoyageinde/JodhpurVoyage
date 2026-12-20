@@ -1,14 +1,16 @@
 import React, { useState, useRef } from 'react';
 import { uploadImage } from '../services/api';
 import UploadedPhotosModal from './UploadedPhotosModal';
+import { getImageUrl } from '../utils/imageHelper';
 
 const AdminImageUpload = ({
   value = '',
   onChange,
   label = 'Image / Photo',
   required = false,
-  helpText = 'Upload an image from your device (Cloudinary) or enter an image URL directly.',
-  placeholder = 'https://... or upload a local file'
+  category = 'general',
+  helpText = 'Upload an image from your device or choose from the centralized Image Manager.',
+  placeholder = '/uploads/... or image URL'
 }) => {
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
@@ -24,9 +26,9 @@ const AdminImageUpload = ({
       return;
     }
 
-    // 12 MB max limit
-    if (file.size > 12 * 1024 * 1024) {
-      setUploadError('Image size exceeds 12 MB. Please select a smaller file.');
+    // 10 MB max limit
+    if (file.size > 10 * 1024 * 1024) {
+      setUploadError('Image size exceeds 10 MB. Please select a smaller file.');
       return;
     }
 
@@ -34,7 +36,7 @@ const AdminImageUpload = ({
     setUploadError('');
 
     try {
-      const res = await uploadImage(file);
+      const res = await uploadImage(file, category);
       if (res.data && res.data.url) {
         onChange(res.data.url);
       } else {
@@ -141,7 +143,7 @@ const AdminImageUpload = ({
                 src={value}
                 alt="Preview"
                 onError={(e) => {
-                  e.currentTarget.src = '/images/dest-rajasthan.jpg';
+                  e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg';
                 }}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
@@ -283,6 +285,7 @@ const AdminImageUpload = ({
       <UploadedPhotosModal
         isOpen={showGalleryModal}
         onClose={() => setShowGalleryModal(false)}
+        defaultCategory={category}
         selectedUrls={value ? [value] : []}
         onSelect={(url) => onChange(url)}
         onDeleted={(deletedUrl) => {

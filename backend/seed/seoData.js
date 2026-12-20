@@ -8,14 +8,14 @@ export const defaultSeoData = [
     keywords: 'voyage inde, agence voyage rajasthan, tour operateur inde, circuit rajasthan sur mesure, jodhpur voyage, voyage nepal francophone, chauffeur prive inde',
     ogTitle: 'Jodhpur Voyage - Agence de Voyage d’Exception en Inde et Népal',
     ogDescription: 'Partez à la découverte des palais de maharajas, taj mahal, backwaters du Kerala et montagnes du Népal avec notre agence locale francophone.',
-    ogImage: '/images/dest-rajasthan.jpg',
+    ogImage: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/',
     structuredData: JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'TravelAgency',
       'name': 'Jodhpur Voyage',
       'url': 'https://jodhpurvoyage.com',
-      'logo': 'https://jodhpurvoyage.com/images/logo-transprent.png',
+      'logo': '/uploads/website/logo-transprent_20261220_ff2497.png',
       'description': 'Agence de voyage spécialiste des circuits sur mesure en Inde et Népal',
       'telephone': '+91-9650698869',
       'email': 'Info@jodhpurvoyage.com',
@@ -37,7 +37,7 @@ export const defaultSeoData = [
     keywords: 'circuits inde, circuits rajasthan, voyage accompagne inde, itineraire rajput, voyage sur mesure inde',
     ogTitle: 'Circuits & Voyages Accompagnés en Inde | Jodhpur Voyage',
     ogDescription: 'Consultez nos itinéraires de circuits privés en Inde du Nord, Rajasthan, Inde du Sud et Népal.',
-    ogImage: '/images/jaipur-travel.jpg',
+    ogImage: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/tours',
     structuredData: ''
   },
@@ -50,7 +50,7 @@ export const defaultSeoData = [
     keywords: 'destinations inde, rajasthan voyage, kerala tourisme, ladakh trek, nepal voyage',
     ogTitle: 'Toutes Nos Destinations de Rêve en Inde et Népal',
     ogDescription: 'Explorez la beauté du Rajasthan, du Kerala, de l’Himalaya et des temples sacrés.',
-    ogImage: '/images/dest-kerala.jpg',
+    ogImage: '/uploads/destinations/dest-kerala_20261220_4dddbe.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/destinations',
     structuredData: ''
   },
@@ -63,7 +63,7 @@ export const defaultSeoData = [
     keywords: 'voyage sur mesure inde, circuit personnalise rajasthan, devis voyage inde gratuit, agence sur mesure inde',
     ogTitle: 'Créez Votre Itinéraire Unique sur Mesure en Inde',
     ogDescription: 'Faites votre demande de devis sur mesure gratuit en 2 minutes.',
-    ogImage: '/images/slide8-300x176.jpg',
+    ogImage: '/uploads/general/slide8-300x176_20261220_84f7f9.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/voyage-sur-mesure',
     structuredData: ''
   },
@@ -76,7 +76,7 @@ export const defaultSeoData = [
     keywords: 'avis jodhpur voyage, temoignages voyage inde, avis agence voyage rajasthan, avis tripadvisor jodhpur voyage',
     ogTitle: 'Avis & Témoignages de nos Voyageurs en Inde',
     ogDescription: 'Plus de 20 ans de sourires et de retours enthousiastes sur TripAdvisor, Trustpilot et Google.',
-    ogImage: '/images/tripadvisor-badge.jpg',
+    ogImage: '/uploads/website/tripadvisor-badge_20261220_b0c680.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/commentaires',
     structuredData: ''
   },
@@ -102,7 +102,7 @@ export const defaultSeoData = [
     keywords: 'qui sommes nous jodhpur voyage, agence locale francophone inde, equipe jodhpur voyage',
     ogTitle: 'À Propos de Jodhpur Voyage - Votre Agence Locale Francophone',
     ogDescription: 'Notre passion du voyage sur mesure authentique en Inde.',
-    ogImage: '/images/image-12.jpg',
+    ogImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/qui-sommes-nous',
     structuredData: ''
   },
@@ -115,7 +115,7 @@ export const defaultSeoData = [
     keywords: 'equipe jodhpur voyage, chauffeurs indiens francophones, guides voyage rajasthan',
     ogTitle: 'Rencontrez l’Équipe de Jodhpur Voyage',
     ogDescription: 'Nos spécialistes à votre service pour un séjour parfait.',
-    ogImage: '/images/image-8.jpg',
+    ogImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/notre-equipe',
     structuredData: ''
   },
@@ -154,7 +154,7 @@ export const defaultSeoData = [
     keywords: 'circuit accompagne inde, voyage groupe inde, devis sur mesure rajasthan, agence voyage francophone',
     ogTitle: 'Circuits Accompagnés & Devis Sur Mesure en Inde',
     ogDescription: 'Demandez votre devis gratuit pour un circuit sur mesure ou en groupe restreint.',
-    ogImage: '/images/image-12.jpg',
+    ogImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
     canonicalUrl: 'https://jodhpurvoyage.com/circuit-accompagne',
     structuredData: ''
   }

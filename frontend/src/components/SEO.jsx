@@ -185,7 +185,7 @@ const SEO = ({
     const finalOgTitle = seoData?.ogTitle || propOgTitle || finalTitle;
     const finalOgDescription = seoData?.ogDescription || propOgDescription || finalDescription;
     const finalOgImage =
-      seoData?.ogImage || propOgImage || `${window.location.origin}/images/dest-rajasthan.jpg`;
+      seoData?.ogImage || propOgImage || `${window.location.origin}/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg`;
 
     updateMetaTag('meta[property="og:title"]', 'property', 'og:title', finalOgTitle);
     updateMetaTag('meta[property="og:description"]', 'property', 'og:description', finalOgDescription);
@@ -223,9 +223,9 @@ const SEO = ({
             'url': 'https://jodhpurvoyage.com/',
             'logo': {
               '@type': 'ImageObject',
-              'url': `${window.location.origin}/images/logo-transprent.png`
+              'url': `${window.location.origin}/uploads/website/logo-transprent_20261220_ff2497.png`
             },
-            'image': `${window.location.origin}/images/dest-rajasthan.jpg`,
+            'image': `${window.location.origin}/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg`,
             'description': 'Agence de voyage réceptive locale francophone spécialiste des circuits sur mesure au Rajasthan, en Inde et au Népal.',
             'telephone': '+91-9650698869',
             'email': 'Info@jodhpurvoyage.com',

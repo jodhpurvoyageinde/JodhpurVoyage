@@ -51,8 +51,12 @@ if (process.env.NODE_ENV !== 'production') {
 const rootImagesPath = path.join(__dirname, '../images');
 app.use('/images', express.static(rootImagesPath));
 
-const uploadsPath = path.join(__dirname, 'uploads');
-app.use('/uploads', express.static(uploadsPath));
+const uploadsPath = path.join(__dirname, '../uploads');
+app.use('/uploads', express.static(uploadsPath, {
+  maxAge: '30d',
+  etag: true,
+  lastModified: true
+}));
 
 // API Routes setup with configurable API_PREFIX
 const registerRoutes = (prefix) => {

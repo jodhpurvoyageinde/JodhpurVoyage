@@ -1,7 +1,14 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { fetchUploadedImages, deleteUploadedImage } from '../services/api';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import {
+  fetchUploadedImages,
+  deleteUploadedImage,
+  uploadImage,
+  replaceUploadedImage,
+  fetchImageUsages
+} from '../services/api';
+import { IMAGE_CATEGORIES, getImageUrl } from '../utils/imageHelper';
 
-const PAGE_SIZE = 16; // 4x4 grid
+const PAGE_SIZE = 16;
 
 const formatBytes = (bytes) => {
   if (!bytes || typeof bytes !== 'number') return '';
@@ -16,7 +23,8 @@ const UploadedPhotosModal = ({
   onSelect,
   onDeleted,
   selectedUrls = [],
-  multiple = false
+  multiple = false,
+  defaultCategory = 'all'
 }) => {
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -24,12 +32,19 @@ const UploadedPhotosModal = ({
   const [deletingKey, setDeletingKey] = useState(null);
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState(defaultCategory || 'all');
+  const [previewImage, setPreviewImage] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [replacingTarget, setReplacingTarget] = useState(null);
 
-  const loadImages = useCallback(async () => {
+  const uploadInputRef = useRef(null);
+  const replaceInputRef = useRef(null);
+
+  const loadImages = useCallback(async (cat = activeCategory) => {
     setLoading(true);
     setError('');
     try {
-      const res = await fetchUploadedImages();
+      const res = await fetchUploadedImages({ category: cat });
       const list = res.data?.images || [];
       setImages(list);
       setPage(1);
@@ -39,14 +54,15 @@ const UploadedPhotosModal = ({
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [activeCategory]);
 
   useEffect(() => {
     if (isOpen) {
       setSearchQuery('');
-      loadImages();
+      setPreviewImage(null);
+      loadImages(activeCategory);
     }
-  }, [isOpen, loadImages]);
+  }, [isOpen, activeCategory, loadImages]);
 
   const filteredImages = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -54,6 +70,7 @@ const UploadedPhotosModal = ({
     return images.filter(
       (img) =>
         (img.filename || '').toLowerCase().includes(q) ||
+        (img.category || '').toLowerCase().includes(q) ||
         (img.url || '').toLowerCase().includes(q)
     );
   }, [images, searchQuery]);
@@ -69,19 +86,74 @@ const UploadedPhotosModal = ({
   const startIdx = (safePage - 1) * PAGE_SIZE;
   const visibleImages = filteredImages.slice(startIdx, startIdx + PAGE_SIZE);
 
+  const handleDirectUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const targetCat = activeCategory === 'all' ? 'general' : activeCategory;
+    setUploading(true);
+    setError('');
+    try {
+      await uploadImage(file, targetCat);
+      await loadImages(activeCategory);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Upload failed.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleReplaceClick = (e, img) => {
+    e.stopPropagation();
+    setReplacingTarget(img);
+    replaceInputRef.current?.click();
+  };
+
+  const handleReplaceFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !replacingTarget) return;
+    try {
+      await replaceUploadedImage(replacingTarget.relativePath || replacingTarget.url, file);
+      await loadImages(activeCategory);
+      if (previewImage?.url === replacingTarget.url) {
+        setPreviewImage(null);
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || 'Failed to replace image.');
+    } finally {
+      setReplacingTarget(null);
+    }
+  };
+
   const handleDelete = async (e, img) => {
     e.stopPropagation();
-    if (!window.confirm('Remove this image permanently from the uploads folder?')) return;
-
-    const key = img.public_id || img.filename || img.url;
+    const key = img.relativePath || img.url;
     setDeletingKey(key);
     try {
-      await deleteUploadedImage({
-        filename: img.filename,
-        public_id: img.public_id,
-        provider: img.provider
-      });
-      setImages((prev) => prev.filter((item) => (item.public_id || item.filename || item.url) !== key));
+      // Check image usages first
+      const usageRes = await fetchImageUsages(img.relativePath || img.url);
+      const { inUse, usages } = usageRes.data || {};
+      if (inUse) {
+        const summary = usages.map((u) => `${u.source} (${u.count})`).join(', ');
+        const proceed = window.confirm(
+          `Warning: This image is currently in use (${summary}).\n\nDeleting it may break pages. Delete anyway?`
+        );
+        if (!proceed) {
+          setDeletingKey(null);
+          return;
+        }
+        await deleteUploadedImage({ relativePath: img.relativePath || img.url, force: true });
+      } else {
+        if (!window.confirm('Remove this unused image permanently from the uploads folder?')) {
+          setDeletingKey(null);
+          return;
+        }
+        await deleteUploadedImage({ relativePath: img.relativePath || img.url, force: false });
+      }
+
+      setImages((prev) => prev.filter((item) => (item.relativePath || item.url) !== key));
+      if (previewImage?.url === img.url) setPreviewImage(null);
       if (onDeleted) onDeleted(img.url);
     } catch (err) {
       console.error('Error deleting image:', err);
@@ -107,469 +179,355 @@ const UploadedPhotosModal = ({
         padding: '20px'
       }}
     >
-      <style>{`
-        .jv-photo-card {
-          transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-        }
-        .jv-photo-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16) !important;
-        }
-        .jv-photo-card img {
-          transition: transform 0.35s ease;
-        }
-        .jv-photo-card:hover img {
-          transform: scale(1.06);
-        }
-        .jv-photo-card .jv-photo-overlay {
-          opacity: 0;
-          transition: opacity 0.2s ease;
-        }
-        .jv-photo-card:hover .jv-photo-overlay {
-          opacity: 1;
-        }
-        .jv-photo-delete-btn {
-          transition: transform 0.18s ease, background-color 0.18s ease;
-        }
-        .jv-photo-delete-btn:hover {
-          transform: scale(1.12);
-          background: #DC2626 !important;
-        }
-      `}</style>
+      <input type="file" ref={uploadInputRef} accept="image/*" onChange={handleDirectUpload} style={{ display: 'none' }} />
+      <input type="file" ref={replaceInputRef} accept="image/*" onChange={handleReplaceFile} style={{ display: 'none' }} />
 
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
           background: '#FFFFFF',
-          borderRadius: '18px',
+          borderRadius: '16px',
           width: '100%',
-          maxWidth: '900px',
+          maxWidth: '1080px',
           maxHeight: '90vh',
           display: 'flex',
           flexDirection: 'column',
-          overflow: 'hidden',
-          border: '1px solid rgba(255, 255, 255, 0.18)',
-          boxShadow: '0 28px 60px rgba(15, 23, 42, 0.38)'
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+          overflow: 'hidden'
         }}
       >
         {/* Header */}
         <div
           style={{
-            padding: '16px 22px',
-            background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-            color: '#FFFFFF',
+            padding: '16px 24px',
+            borderBottom: '1px solid #E2E8F0',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '12px'
+            gap: '12px',
+            flexWrap: 'wrap'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(197, 155, 39, 0.16)',
-                border: '1px solid rgba(197, 155, 39, 0.4)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#FBBF24',
-                fontSize: '1rem'
-              }}
-            >
-              <i className="fas fa-images"></i>
-            </div>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '0.01em' }}>
-                  Uploaded Media Library
-                </h4>
-                <span
-                  style={{
-                    background: 'rgba(13, 148, 136, 0.25)',
-                    border: '1px solid rgba(45, 212, 191, 0.35)',
-                    color: '#5EEAD4',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    padding: '2px 9px',
-                    borderRadius: '999px'
-                  }}
-                >
-                  {filteredImages.length} {filteredImages.length === 1 ? 'photo' : 'photos'}
-                </span>
-              </div>
-              <p style={{ margin: '2px 0 0', fontSize: '0.76rem', color: '#94A3B8' }}>
-                Select a photo to insert, or click <strong style={{ color: '#FCA5A5' }}>×</strong> to remove it from the folder
-              </p>
-            </div>
+          <div>
+            <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: '700', color: '#0F172A' }}>
+              Centralized Image Manager ({filteredImages.length})
+            </h3>
+            <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: '#64748B' }}>
+              Browse, upload, preview, replace, or select images from /uploads/
+            </p>
           </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <button
               type="button"
-              onClick={loadImages}
-              disabled={loading}
-              title="Refresh media list"
+              onClick={() => uploadInputRef.current?.click()}
+              disabled={uploading}
               style={{
-                background: 'rgba(255, 255, 255, 0.1)',
-                border: '1px solid rgba(255, 255, 255, 0.16)',
-                color: '#F8FAFC',
+                padding: '8px 14px',
                 borderRadius: '8px',
-                padding: '7px 12px',
-                fontSize: '0.78rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
+                border: 'none',
+                background: 'var(--admin-primary, #E94E1B)',
+                color: '#fff',
+                fontWeight: '600',
+                fontSize: '0.85rem',
+                cursor: 'pointer'
               }}
             >
-              <i className={`fas fa-sync-alt ${loading ? 'fa-spin' : ''}`}></i>
-              Refresh
+              {uploading ? 'Uploading...' : '+ Upload Image'}
             </button>
             <button
               type="button"
               onClick={onClose}
               style={{
-                width: '32px',
-                height: '32px',
+                background: '#F1F5F9',
+                border: 'none',
                 borderRadius: '8px',
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                color: '#CBD5E1',
-                fontSize: '1.25rem',
-                lineHeight: 1,
+                width: '34px',
+                height: '34px',
                 cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
+                fontSize: '1.1rem',
+                color: '#475569'
               }}
-              title="Close"
             >
-              &times;
+              ×
             </button>
           </div>
         </div>
 
-        {/* Search & Info Bar */}
-        <div
-          style={{
-            padding: '10px 22px',
-            background: '#F8FAFC',
-            borderBottom: '1px solid #E2E8F0',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '12px',
-            flexWrap: 'wrap'
-          }}
-        >
-          <div style={{ position: 'relative', flex: '1', minWidth: '220px', maxWidth: '340px' }}>
-            <i
-              className="fas fa-search"
-              style={{
-                position: 'absolute',
-                left: '11px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                color: '#94A3B8',
-                fontSize: '0.8rem',
-                pointerEvents: 'none'
-              }}
-            ></i>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by filename..."
-              style={{
-                width: '100%',
-                padding: '7px 30px 7px 32px',
-                borderRadius: '8px',
-                border: '1px solid #CBD5E1',
-                background: '#FFFFFF',
-                fontSize: '0.82rem',
-                color: '#0F172A',
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
-            />
-            {searchQuery && (
+        {/* Category Filter Tabs + Search */}
+        <div style={{ padding: '12px 24px', borderBottom: '1px solid #E2E8F0', background: '#F8FAFC' }}>
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }}>
+            {['all', ...IMAGE_CATEGORIES].map((cat) => (
               <button
+                key={cat}
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => setActiveCategory(cat)}
                 style={{
-                  position: 'absolute',
-                  right: '8px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  background: 'none',
-                  border: 'none',
-                  color: '#94A3B8',
+                  padding: '5px 11px',
+                  borderRadius: '999px',
+                  border: activeCategory === cat ? '1px solid var(--admin-primary, #E94E1B)' : '1px solid #CBD5E1',
+                  background: activeCategory === cat ? 'var(--admin-primary, #E94E1B)' : '#FFFFFF',
+                  color: activeCategory === cat ? '#FFFFFF' : '#334155',
+                  fontSize: '0.78rem',
+                  fontWeight: '600',
                   cursor: 'pointer',
-                  fontSize: '0.9rem',
-                  padding: '0 2px'
+                  textTransform: 'capitalize'
                 }}
               >
-                &times;
+                {cat}
               </button>
+            ))}
+          </div>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by filename, category, or path..."
+            style={{
+              width: '100%',
+              padding: '9px 14px',
+              borderRadius: '8px',
+              border: '1px solid #CBD5E1',
+              fontSize: '0.88rem',
+              outline: 'none'
+            }}
+          />
+        </div>
+
+        {/* Body: Grid + Optional Preview Sidebar */}
+        <div style={{ flex: 1, overflow: 'hidden', display: 'flex' }}>
+          <div style={{ flex: 1, overflowY: 'auto', padding: '18px 24px' }}>
+            {error && (
+              <div style={{ padding: '10px 14px', background: '#FEE2E2', color: '#B91C1C', borderRadius: '8px', marginBottom: '12px', fontSize: '0.85rem' }}>
+                {error}
+              </div>
+            )}
+
+            {loading ? (
+              <div style={{ textAlign: 'center', padding: '48px', color: '#64748B' }}>Loading images...</div>
+            ) : visibleImages.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '48px', color: '#64748B' }}>No images found in this category.</div>
+            ) : (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))',
+                  gap: '14px'
+                }}
+              >
+                {visibleImages.map((img) => {
+                  const key = img.relativePath || img.url;
+                  const isSelected = selectedUrls.includes(img.url) || selectedUrls.includes(img.relativePath);
+                  return (
+                    <div
+                      key={key}
+                      onClick={() => setPreviewImage(img)}
+                      onDoubleClick={() => {
+                        onSelect(img.url);
+                        if (!multiple) onClose();
+                      }}
+                      style={{
+                        border: isSelected ? '2px solid var(--admin-primary, #E94E1B)' : '1px solid #E2E8F0',
+                        borderRadius: '10px',
+                        overflow: 'hidden',
+                        background: '#FFFFFF',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        boxShadow: previewImage?.url === img.url ? '0 0 0 2px #3B82F6' : 'none'
+                      }}
+                    >
+                      <div style={{ position: 'relative', height: '125px', background: '#F1F5F9', overflow: 'hidden' }}>
+                        <img
+                          src={getImageUrl(img.url)}
+                          alt={img.filename}
+                          loading="lazy"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
+                        <span
+                          style={{
+                            position: 'absolute',
+                            top: '6px',
+                            left: '6px',
+                            background: 'rgba(15, 23, 42, 0.72)',
+                            color: '#fff',
+                            fontSize: '0.68rem',
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                            textTransform: 'uppercase'
+                          }}
+                        >
+                          {img.category}
+                        </span>
+                      </div>
+
+                      <div style={{ padding: '8px 10px', flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                        <div
+                          title={img.filename}
+                          style={{
+                            fontSize: '0.78rem',
+                            fontWeight: '600',
+                            color: '#1E293B',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis'
+                          }}
+                        >
+                          {img.filename}
+                        </div>
+                        <div style={{ fontSize: '0.7rem', color: '#64748B' }}>
+                          {img.width && img.height ? `${img.width}×${img.height} • ` : ''}
+                          {img.ext ? `${img.ext.toUpperCase()} • ` : ''}
+                          {formatBytes(img.size)}
+                        </div>
+                        <div style={{ display: 'flex', gap: '4px', marginTop: 'auto', paddingTop: '4px' }}>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onSelect(img.url);
+                              if (!multiple) onClose();
+                            }}
+                            style={{
+                              flex: 1,
+                              padding: '4px 6px',
+                              borderRadius: '5px',
+                              border: 'none',
+                              background: '#0F172A',
+                              color: '#fff',
+                              fontSize: '0.72rem',
+                              fontWeight: '600',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            Select
+                          </button>
+                          <button
+                            type="button"
+                            title="Replace image"
+                            onClick={(e) => handleReplaceClick(e, img)}
+                            style={{
+                              padding: '4px 7px',
+                              borderRadius: '5px',
+                              border: '1px solid #CBD5E1',
+                              background: '#fff',
+                              color: '#334155',
+                              fontSize: '0.72rem',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            ↻
+                          </button>
+                          <button
+                            type="button"
+                            title="Delete image"
+                            disabled={deletingKey === key}
+                            onClick={(e) => handleDelete(e, img)}
+                            style={{
+                              padding: '4px 7px',
+                              borderRadius: '5px',
+                              border: '1px solid #FECACA',
+                              background: '#FEF2F2',
+                              color: '#DC2626',
+                              fontSize: '0.72rem',
+                              cursor: 'pointer'
+                            }}
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             )}
           </div>
 
-          {multiple && selectedUrls.length > 0 && (
-            <span
-              style={{
-                fontSize: '0.78rem',
-                fontWeight: 600,
-                color: '#0F766E',
-                background: '#CCFBF1',
-                padding: '4px 10px',
-                borderRadius: '999px'
-              }}
-            >
-              <i className="fas fa-check-circle" style={{ marginRight: '5px' }}></i>
-              {selectedUrls.length} selected in slider
-            </span>
-          )}
-        </div>
-
-        {/* Body: 4x4 Grid */}
-        <div style={{ padding: '18px 22px', overflowY: 'auto', flex: 1, background: '#F1F5F9' }}>
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748B' }}>
-              <i className="fas fa-circle-notch fa-spin" style={{ fontSize: '2.2rem', color: '#0D9488', marginBottom: '12px', display: 'block' }}></i>
-              <span style={{ fontWeight: 600, fontSize: '0.92rem' }}>Loading uploaded photos...</span>
-            </div>
-          ) : error ? (
-            <div style={{ padding: '16px', background: '#FEE2E2', color: '#B91C1C', borderRadius: '10px', fontSize: '0.88rem', border: '1px solid #FECACA' }}>
-              <i className="fas fa-exclamation-circle" style={{ marginRight: '8px' }}></i>
-              {error}
-            </div>
-          ) : filteredImages.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748B', background: '#FFFFFF', border: '1px dashed #CBD5E1', borderRadius: '12px' }}>
-              <i className="far fa-images" style={{ fontSize: '2.6rem', color: '#94A3B8', marginBottom: '10px', display: 'block' }}></i>
-              <div style={{ fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
-                {searchQuery ? 'No matching photos found' : 'No uploaded photos found'}
-              </div>
-              <div style={{ fontSize: '0.8rem' }}>
-                {searchQuery ? 'Try a different filename or clear the search.' : 'Upload an image to see it here.'}
-              </div>
-            </div>
-          ) : (
+          {/* Preview Panel */}
+          {previewImage && (
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(4, 1fr)',
-                gap: '14px'
+                width: '280px',
+                borderLeft: '1px solid #E2E8F0',
+                padding: '18px',
+                background: '#F8FAFC',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+                overflowY: 'auto'
               }}
             >
-              {visibleImages.map((img) => {
-                const key = img.public_id || img.filename || img.url;
-                const isSelected = selectedUrls.includes(img.url);
-                const isDeleting = deletingKey === key;
-
-                return (
-                  <div
-                    key={key}
-                    className="jv-photo-card"
-                    onClick={() => {
-                      if (isDeleting) return;
-                      if (onSelect) onSelect(img.url);
-                      if (!multiple) onClose();
-                    }}
-                    title={img.filename || img.url}
-                    style={{
-                      position: 'relative',
-                      aspectRatio: '4 / 3',
-                      borderRadius: '12px',
-                      overflow: 'hidden',
-                      border: isSelected ? '2.5px solid #0D9488' : '1px solid #E2E8F0',
-                      background: '#0F172A',
-                      cursor: isDeleting ? 'wait' : 'pointer',
-                      boxShadow: isSelected
-                        ? '0 0 0 3px rgba(13, 148, 136, 0.25), 0 6px 14px rgba(15, 23, 42, 0.12)'
-                        : '0 2px 8px rgba(15, 23, 42, 0.08)',
-                      opacity: isDeleting ? 0.45 : 1
-                    }}
-                  >
-                    <img
-                      src={img.url}
-                      alt={img.filename || 'Uploaded'}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                      onError={(e) => {
-                        e.currentTarget.src = '/images/dest-rajasthan.jpg';
-                      }}
-                    />
-
-                    {/* Top-right cross button to remove image from folder */}
-                    <button
-                      type="button"
-                      className="jv-photo-delete-btn"
-                      onClick={(e) => handleDelete(e, img)}
-                      disabled={isDeleting}
-                      title="Remove image from folder"
-                      style={{
-                        position: 'absolute',
-                        top: '7px',
-                        right: '7px',
-                        width: '25px',
-                        height: '25px',
-                        borderRadius: '50%',
-                        border: '2px solid #FFFFFF',
-                        background: '#EF4444',
-                        color: '#FFFFFF',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '0.9rem',
-                        fontWeight: 'bold',
-                        lineHeight: 1,
-                        cursor: 'pointer',
-                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.35)',
-                        zIndex: 3,
-                        padding: 0
-                      }}
-                    >
-                      {isDeleting ? <i className="fas fa-spinner fa-spin" style={{ fontSize: '0.65rem' }}></i> : '×'}
-                    </button>
-
-                    {/* Selected badge */}
-                    {isSelected && (
-                      <span
-                        style={{
-                          position: 'absolute',
-                          top: '7px',
-                          left: '7px',
-                          background: '#0D9488',
-                          color: '#FFFFFF',
-                          fontSize: '0.68rem',
-                          fontWeight: 700,
-                          padding: '3px 8px',
-                          borderRadius: '999px',
-                          boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          zIndex: 2
-                        }}
-                      >
-                        <i className="fas fa-check" style={{ fontSize: '0.62rem' }}></i> Selected
-                      </span>
-                    )}
-
-                    {/* Hover gradient info bar */}
-                    <div
-                      className="jv-photo-overlay"
-                      style={{
-                        position: 'absolute',
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        padding: '22px 9px 7px',
-                        background: 'linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 60%, transparent 100%)',
-                        color: '#FFFFFF',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: '6px',
-                        pointerEvents: 'none',
-                        zIndex: 2
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: '0.7rem',
-                          fontWeight: 600,
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          color: '#F8FAFC'
-                        }}
-                      >
-                        {img.filename || 'photo'}
-                      </span>
-                      {img.size ? (
-                        <span
-                          style={{
-                            fontSize: '0.65rem',
-                            color: '#CBD5E1',
-                            flexShrink: 0,
-                            background: 'rgba(255,255,255,0.14)',
-                            padding: '1px 5px',
-                            borderRadius: '4px'
-                          }}
-                        >
-                          {formatBytes(img.size)}
-                        </span>
-                      ) : null}
-                    </div>
-                  </div>
-                );
-              })}
+              <div style={{ fontWeight: '700', fontSize: '0.9rem', color: '#0F172A' }}>Image Preview</div>
+              <img
+                src={getImageUrl(previewImage.url)}
+                alt={previewImage.filename}
+                style={{ width: '100%', maxHeight: '180px', objectFit: 'contain', borderRadius: '8px', background: '#E2E8F0' }}
+              />
+              <div style={{ fontSize: '0.78rem', color: '#334155', wordBreak: 'break-all' }}>
+                <strong>Path:</strong> {previewImage.url}
+              </div>
+              <div style={{ fontSize: '0.78rem', color: '#334155' }}>
+                <strong>Category:</strong> {previewImage.category}
+              </div>
+              <div style={{ fontSize: '0.78rem', color: '#334155' }}>
+                <strong>Dimensions:</strong> {previewImage.width && previewImage.height ? `${previewImage.width} × ${previewImage.height} px` : 'N/A'}
+              </div>
+              <div style={{ fontSize: '0.78rem', color: '#334155' }}>
+                <strong>Size:</strong> {formatBytes(previewImage.size)} ({previewImage.ext?.toUpperCase()})
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  onSelect(previewImage.url);
+                  if (!multiple) onClose();
+                }}
+                style={{
+                  marginTop: 'auto',
+                  padding: '9px 12px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: 'var(--admin-primary, #E94E1B)',
+                  color: '#fff',
+                  fontWeight: '700',
+                  cursor: 'pointer'
+                }}
+              >
+                Use This Image
+              </button>
             </div>
           )}
         </div>
 
-        {/* Footer with 4x4 pagination */}
+        {/* Pagination Footer */}
         <div
           style={{
-            padding: '13px 22px',
-            background: '#FFFFFF',
+            padding: '12px 24px',
             borderTop: '1px solid #E2E8F0',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '12px',
-            flexWrap: 'wrap'
+            background: '#FFFFFF'
           }}
         >
-          <span style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 500 }}>
-            {filteredImages.length > 0
-              ? `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filteredImages.length)} of ${filteredImages.length}`
-              : '0 photos'}
+          <span style={{ fontSize: '0.8rem', color: '#64748B' }}>
+            Page {safePage} of {totalPages}
           </span>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {totalPages > 1 && (
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginRight: '6px' }}>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline"
-                  disabled={safePage <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  style={{ opacity: safePage <= 1 ? 0.45 : 1, cursor: safePage <= 1 ? 'not-allowed' : 'pointer' }}
-                >
-                  <i className="fas fa-chevron-left" style={{ fontSize: '0.72rem', marginRight: '4px' }}></i>
-                  Prev
-                </button>
-                <span
-                  style={{
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    color: '#1E293B',
-                    padding: '4px 10px',
-                    background: '#F1F5F9',
-                    borderRadius: '6px'
-                  }}
-                >
-                  {safePage} / {totalPages}
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline"
-                  disabled={safePage >= totalPages}
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  style={{ opacity: safePage >= totalPages ? 0.45 : 1, cursor: safePage >= totalPages ? 'not-allowed' : 'pointer' }}
-                >
-                  Next
-                  <i className="fas fa-chevron-right" style={{ fontSize: '0.72rem', marginLeft: '4px' }}></i>
-                </button>
-              </div>
-            )}
-            <button type="button" className="btn btn-sm btn-primary" onClick={onClose}>
-              Done
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #CBD5E1', background: '#fff', cursor: 'pointer' }}
+            >
+              Prev
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              style={{ padding: '6px 12px', borderRadius: '6px', border: '1px solid #CBD5E1', background: '#fff', cursor: 'pointer' }}
+            >
+              Next
             </button>
           </div>
         </div>

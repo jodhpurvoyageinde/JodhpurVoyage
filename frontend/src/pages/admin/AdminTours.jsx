@@ -818,9 +818,9 @@ const AdminTours = () => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                           <div style={{ position: 'relative', flexShrink: 0 }}>
                             <img
-                              src={t.image || '/images/dest-rajasthan.jpg'}
+                              src={t.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
                               alt={t.title}
-                              onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                              onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                               style={{
                                 width: '68px',
                                 height: '48px',

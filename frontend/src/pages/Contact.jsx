@@ -87,8 +87,8 @@ const Contact = () => {
       {/* HERO BANNER */}
       <section className="contact-hero-section">
         <img 
-          src="https://www.jodhpurvoyage.com/wp-content/uploads/2026/07/Voyage-Jaisalmer.jpg" 
-          onError={(e) => { e.currentTarget.src = "/images/Voyage-Jaisalmer.jpg"; }}
+          src="/uploads/general/voyage-jaisalmer_20261220_791377.jpg" 
+          onError={(e) => { e.currentTarget.src = "/uploads/general/voyage-jaisalmer_20261220_791377.jpg"; }}
           alt="Contact Banner" 
           className="contact-hero-bg" 
         />

@@ -5,47 +5,47 @@ import { fetchAdminDestinations, createDestination, updateDestination, deleteDes
 
 const PRESET_DESTINATIONS = [
   // 1. Inde du Nord
-  { name: 'Rajasthan', region: 'inde-du-nord', image: '/images/dest-rajasthan.jpg', tagline: 'Terre des Maharajas et désert du Thar' },
-  { name: 'Jodhpur', region: 'inde-du-nord', image: '/images/dest-jodhpur.jpg', tagline: 'La Cité Bleue et la forteresse de Mehrangarh' },
-  { name: 'Jaipur', region: 'inde-du-nord', image: '/images/jaipur-travel.jpg', tagline: 'La Cité Rose et les palais d\'Ambre' },
-  { name: 'Udaipur', region: 'inde-du-nord', image: '/images/dest-rajasthan.jpg', tagline: 'La Cité des Lacs et la Venise de l\'Orient' },
-  { name: 'Jaisalmer', region: 'inde-du-nord', image: '/images/Voyage-Jaisalmer.jpg', tagline: 'La Cité Dorée aux portes du désert' },
-  { name: 'Pushkar', region: 'inde-du-nord', image: '/images/dest-rajasthan.jpg', tagline: 'Le lac sacré et la foire aux chameaux' },
-  { name: 'Bikaner', region: 'inde-du-nord', image: '/images/dest-rajasthan.jpg', tagline: 'Forteresse de Junagarh et havelis sculptées' },
-  { name: 'Delhi', region: 'inde-du-nord', image: '/images/dest-tajmahal.jpg', tagline: 'Capitale historique et cœur culturel' },
-  { name: 'Agra', region: 'inde-du-nord', image: '/images/dest-tajmahal.jpg', tagline: 'Le Taj Mahal et le Fort Rouge impérial' },
-  { name: 'Varanasi', region: 'inde-du-nord', image: '/images/dest-varanasi.jpg', tagline: 'Ville sainte sur les rives du Gange' },
-  { name: 'Amritsar', region: 'inde-du-nord', image: '/images/dest-jodhpur.jpg', tagline: 'Le Temple d\'Or et la spiritualité Sikh' },
-  { name: 'Himachal Pradesh', region: 'inde-du-nord', image: '/images/dest-himachal.jpg', tagline: 'Montagnes sacrées, vallées verdoyantes et sérénité' },
-  { name: 'Dharamsala', region: 'inde-du-nord', image: '/images/dest-himachal.jpg', tagline: 'Résidence du Dalaï-Lama au pied de l\'Himalaya' },
-  { name: 'Rishikesh', region: 'inde-du-nord', image: '/images/image-12.jpg', tagline: 'Capitale mondiale du Yoga et du Gange' },
-  { name: 'Ladakh', region: 'inde-du-nord', image: '/images/dest-ladakh.jpg', tagline: 'Monastères perchés et cols d\'altitude' },
+  { name: 'Rajasthan', region: 'inde-du-nord', image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg', tagline: 'Terre des Maharajas et désert du Thar' },
+  { name: 'Jodhpur', region: 'inde-du-nord', image: '/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg', tagline: 'La Cité Bleue et la forteresse de Mehrangarh' },
+  { name: 'Jaipur', region: 'inde-du-nord', image: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg', tagline: 'La Cité Rose et les palais d\'Ambre' },
+  { name: 'Udaipur', region: 'inde-du-nord', image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg', tagline: 'La Cité des Lacs et la Venise de l\'Orient' },
+  { name: 'Jaisalmer', region: 'inde-du-nord', image: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg', tagline: 'La Cité Dorée aux portes du désert' },
+  { name: 'Pushkar', region: 'inde-du-nord', image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg', tagline: 'Le lac sacré et la foire aux chameaux' },
+  { name: 'Bikaner', region: 'inde-du-nord', image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg', tagline: 'Forteresse de Junagarh et havelis sculptées' },
+  { name: 'Delhi', region: 'inde-du-nord', image: '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg', tagline: 'Capitale historique et cœur culturel' },
+  { name: 'Agra', region: 'inde-du-nord', image: '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg', tagline: 'Le Taj Mahal et le Fort Rouge impérial' },
+  { name: 'Varanasi', region: 'inde-du-nord', image: '/uploads/destinations/dest-varanasi_20261220_961c81.jpg', tagline: 'Ville sainte sur les rives du Gange' },
+  { name: 'Amritsar', region: 'inde-du-nord', image: '/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg', tagline: 'Le Temple d\'Or et la spiritualité Sikh' },
+  { name: 'Himachal Pradesh', region: 'inde-du-nord', image: '/uploads/destinations/dest-himachal_20261220_3bfa19.jpg', tagline: 'Montagnes sacrées, vallées verdoyantes et sérénité' },
+  { name: 'Dharamsala', region: 'inde-du-nord', image: '/uploads/destinations/dest-himachal_20261220_3bfa19.jpg', tagline: 'Résidence du Dalaï-Lama au pied de l\'Himalaya' },
+  { name: 'Rishikesh', region: 'inde-du-nord', image: '/uploads/gallery/image-12_20261220_dc5d10.jpg', tagline: 'Capitale mondiale du Yoga et du Gange' },
+  { name: 'Ladakh', region: 'inde-du-nord', image: '/uploads/destinations/dest-ladakh_20261220_76cf26.jpg', tagline: 'Monastères perchés et cols d\'altitude' },
 
   // 2. Inde du Sud
-  { name: 'Kerala', region: 'inde-du-sud', image: '/images/dest-kerala.jpg', tagline: 'Lagunes des Backwaters et collines de thé' },
-  { name: 'Chennai', region: 'inde-du-sud', image: '/images/dest-karnataka.jpg', tagline: 'Porte d\'entrée du Tamil Nadu et héritage dravidien' },
-  { name: 'Tamil Nadu', region: 'inde-du-sud', image: '/images/dest-karnataka.jpg', tagline: 'Temples dravidiens et Pondichéry' },
-  { name: 'Karnataka', region: 'inde-du-sud', image: '/images/image-6.jpg', tagline: 'Ruines de Hampi et Palais de Mysore' },
-  { name: 'Goa', region: 'inde-du-sud', image: '/images/dest-goa.jpg', tagline: 'Plages sous les cocotiers et églises portugaises' },
-  { name: 'Bombay', region: 'inde-du-sud', image: '/images/image-8.jpg', tagline: 'Mégalopole vibrante et joyaux coloniaux' },
-  { name: 'Madras', region: 'inde-du-sud', image: '/images/dest-karnataka.jpg', tagline: 'Plages dorées et culture du Sud' },
-  { name: 'Orissa', region: 'inde-du-sud', image: '/images/dest-orissa.jpg', tagline: 'Temple du Soleil de Konark et sanctuaires' },
+  { name: 'Kerala', region: 'inde-du-sud', image: '/uploads/destinations/dest-kerala_20261220_4dddbe.jpg', tagline: 'Lagunes des Backwaters et collines de thé' },
+  { name: 'Chennai', region: 'inde-du-sud', image: '/uploads/destinations/dest-karnataka_20261220_e67814.jpg', tagline: 'Porte d\'entrée du Tamil Nadu et héritage dravidien' },
+  { name: 'Tamil Nadu', region: 'inde-du-sud', image: '/uploads/destinations/dest-karnataka_20261220_e67814.jpg', tagline: 'Temples dravidiens et Pondichéry' },
+  { name: 'Karnataka', region: 'inde-du-sud', image: '/uploads/gallery/image-6_20261220_b10bcb.jpg', tagline: 'Ruines de Hampi et Palais de Mysore' },
+  { name: 'Goa', region: 'inde-du-sud', image: '/uploads/destinations/dest-goa_20261220_47eb26.jpg', tagline: 'Plages sous les cocotiers et églises portugaises' },
+  { name: 'Bombay', region: 'inde-du-sud', image: '/uploads/gallery/image-8_20261220_e7bb77.jpg', tagline: 'Mégalopole vibrante et joyaux coloniaux' },
+  { name: 'Madras', region: 'inde-du-sud', image: '/uploads/destinations/dest-karnataka_20261220_e67814.jpg', tagline: 'Plages dorées et culture du Sud' },
+  { name: 'Orissa', region: 'inde-du-sud', image: '/uploads/destinations/dest-orissa_20261220_2ec6fc.jpg', tagline: 'Temple du Soleil de Konark et sanctuaires' },
 
   // 3. Inde de l'Est & de l'Ouest
-  { name: 'Gujarat', region: 'inde-de-louest', image: '/images/dest-gujarat.jpg', tagline: 'Désert de sel de Kutch et lions d\'Asie' },
-  { name: 'Madhya Pradesh', region: 'inde-de-louest', image: '/images/dest-varanasi.jpg', tagline: 'Temples érotiques de Khajuraho et parcs à tigres' },
-  { name: 'Darjeeling & Sikkim', region: 'inde-de-louest', image: '/images/slide8-300x176.jpg', tagline: 'Plantations de thé et vue sur le Kanchenjunga' },
+  { name: 'Gujarat', region: 'inde-de-louest', image: '/uploads/destinations/dest-gujarat_20261220_4ccea5.png', tagline: 'Désert de sel de Kutch et lions d\'Asie' },
+  { name: 'Madhya Pradesh', region: 'inde-de-louest', image: '/uploads/destinations/dest-varanasi_20261220_961c81.jpg', tagline: 'Temples érotiques de Khajuraho et parcs à tigres' },
+  { name: 'Darjeeling & Sikkim', region: 'inde-de-louest', image: '/uploads/general/slide8-300x176_20261220_84f7f9.jpg', tagline: 'Plantations de thé et vue sur le Kanchenjunga' },
 
   // 4. Népal
-  { name: 'Népal', region: 'nepal', image: '/images/dest-nepal.jpg', tagline: 'Cités médiévales et sommets de l\'Himalaya' },
-  { name: 'Kathmandu', region: 'nepal', image: '/images/dest-nepal.jpg', tagline: 'Cités médiévales et stupas sacrées' },
-  { name: 'Pokhara', region: 'nepal', image: '/images/dest-nepal.jpg', tagline: 'Lacs tranquilles au pied des Annapurnas' },
-  { name: 'Chitwan', region: 'nepal', image: '/images/slide8-300x176.jpg', tagline: 'Jungle et safaris rhinocéros' },
+  { name: 'Népal', region: 'nepal', image: '/uploads/destinations/dest-nepal_20261220_becf9c.jpg', tagline: 'Cités médiévales et sommets de l\'Himalaya' },
+  { name: 'Kathmandu', region: 'nepal', image: '/uploads/destinations/dest-nepal_20261220_becf9c.jpg', tagline: 'Cités médiévales et stupas sacrées' },
+  { name: 'Pokhara', region: 'nepal', image: '/uploads/destinations/dest-nepal_20261220_becf9c.jpg', tagline: 'Lacs tranquilles au pied des Annapurnas' },
+  { name: 'Chitwan', region: 'nepal', image: '/uploads/general/slide8-300x176_20261220_84f7f9.jpg', tagline: 'Jungle et safaris rhinocéros' },
 
   // 5. Bhoutan
-  { name: 'Punakha', region: 'bhoutan', image: '/images/Voyage-Jaisalmer.jpg', tagline: 'Majestueux Dzong de Punakha' },
-  { name: 'Paro', region: 'bhoutan', image: '/images/image-9.jpg', tagline: 'Le monastère du Nid du Tigre' },
-  { name: 'Thimphu', region: 'bhoutan', image: '/images/jaipur-travel.jpg', tagline: 'Capitale préservée et forteresses Dzong' }
+  { name: 'Punakha', region: 'bhoutan', image: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg', tagline: 'Majestueux Dzong de Punakha' },
+  { name: 'Paro', region: 'bhoutan', image: '/uploads/gallery/image-9_20261220_7ff891.jpg', tagline: 'Le monastère du Nid du Tigre' },
+  { name: 'Thimphu', region: 'bhoutan', image: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg', tagline: 'Capitale préservée et forteresses Dzong' }
 ];
 
 const REGION_TABS = [
@@ -87,7 +87,7 @@ const AdminDestinations = () => {
     shortDescription: '',
     fullDescription: '',
     bestTimeToVisit: "From October to April",
-    image: '/images/dest-rajasthan.jpg',
+    image: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
     highlights: ['Must-see highlight', 'Local culture & heritage', 'Dedicated private guide'],
     seoTitle: '',
     seoKeywords: '',
@@ -331,8 +331,8 @@ const AdminDestinations = () => {
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                         <img 
-                          src={d.image || '/images/dest-rajasthan.jpg'} 
-                          onError={(e) => { e.currentTarget.src = "/images/dest-rajasthan.jpg"; }}
+                          src={d.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
+                          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
                           alt={d.name} 
                           style={{ width: '56px', height: '42px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #E2E8F0' }} 
                         />

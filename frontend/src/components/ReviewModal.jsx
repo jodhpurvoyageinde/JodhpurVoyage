@@ -32,7 +32,7 @@ const ReviewModal = ({ isOpen, onClose, onReviewSubmitted }) => {
         excerpt: formData.shortDescription,
         longDescription: formData.longDescription,
         comment: formData.longDescription,
-        image: formData.image || '/images/image-8.jpg'
+        image: formData.image || '/uploads/gallery/image-8_20261220_e7bb77.jpg'
       };
       const res = await submitPublicReview(payload);
       setSuccessMsg(res.data.message || 'Merci pour votre commentaire ! Il sera visible après validation.');

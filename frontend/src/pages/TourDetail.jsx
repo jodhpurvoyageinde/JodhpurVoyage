@@ -161,7 +161,7 @@ const TourDetail = ({ overrideSlug, initialTour }) => {
         keywords={tour.seoKeywords || tour.metaKeywords || `${tour.title.toLowerCase()}, circuit ${tour.location?.toLowerCase() || 'inde'}, voyage sur mesure, chauffeur prive inde`}
         ogTitle={tour.seoTitle || tour.metaTitle || tour.title}
         ogDescription={tour.seoDescription || tour.metaDescription || tour.subtitle || `Circuit privatif ${tour.title}`}
-        ogImage={tour.image || '/images/dest-rajasthan.jpg'}
+        ogImage={tour.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
         canonicalUrl={`https://jodhpurvoyage.com/${tour.customUrl ? tour.customUrl.replace(/^\//, '') : (tour.slug || slug)}`}
         structuredData={JSON.stringify({
           '@context': 'https://schema.org',
@@ -179,9 +179,9 @@ const TourDetail = ({ overrideSlug, initialTour }) => {
       {/* Tour Hero - Full Width */}
       <section style={{ position: 'relative', background: 'transparent', padding: '75px 0', color: '#fff', overflow: 'hidden', width: '100%' }}>
         <img
-          src={tour.image || '/images/dest-rajasthan.jpg'}
+          src={tour.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
           alt={tour.title}
-          onError={(e) => { e.currentTarget.src = "/images/dest-rajasthan.jpg"; }}
+          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 1 }}
         />
         <div style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: '100%', padding: '0 clamp(1.2rem, 3.5vw, 4rem)', textShadow: '0 2px 10px rgba(0,0,0,0.85), 0 4px 20px rgba(0,0,0,0.95)' }}>

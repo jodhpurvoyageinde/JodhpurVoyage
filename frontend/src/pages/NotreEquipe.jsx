@@ -4,7 +4,7 @@ import SEO from '../components/SEO';
 import { fetchPageContent } from '../services/api';
 
 const getHighResImageUrl = (url) => {
-  if (!url) return '/images/image-12.jpg';
+  if (!url) return '/uploads/gallery/image-12_20261220_dc5d10.jpg';
   return url.replace(/-250x250(?=\.(jpg|jpeg|png|webp))/gi, '');
 };
 
@@ -28,7 +28,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Rajasthan, Inde du Nord & Népal',
     desc: "Passionné par son pays et sa culture, j'ai obtenu mon master de tourisme à l'Université de Jodhpur et j'ai débuté en tant que guide francophone certifié. Fondateur de l'agence Jodhpur Voyage, je supervise la création de vos circuits sur mesure et la qualité de votre séjour.",
     quote: "« Partager notre amour profond pour l'Inde avec professionnalisme et authenticité. »",
-    image: '/images/mr-singh.jpg',
+    image: '/uploads/general/mr-singh_20261220_62c196.jpg',
     objectPosition: 'top center'
   },
   {
@@ -38,7 +38,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Rajasthan, Bénares, Centre de l\'Inde, Ladakh, Himachal & Spiti',
     desc: "Namasté, Je suis Vikey, guide francophone originaire du Rajasthan. J'ai fait mes études d'histoire à Delhi et j'ai obtenu mon diplôme en langue française en 2007 à l'Alliance Française de Pondichéry. Passionnée par l'apprentissage des lieux historiques et le partage de nos traditions.",
     quote: "« J'aime particulièrement Udaipur, la Venise de l'Inde, pour ses palais au bord du lac, sa romance et son sentiment de paix. »",
-    image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/3f297bb8-b810-4825-8074-d197af7e3542.jpg',
+    image: '/uploads/users/3f297bb8-b810-4825-8074-d197af7e3542_20261220_2fb05d.jpg',
     objectPosition: 'center 25%'
   },
   {
@@ -48,7 +48,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Rajasthan, Inde du Nord et Inde du Sud',
     desc: "Je m'appelle Praveen, je suis guide francophone diplômé. Je suis passionné par mon métier : faire découvrir ma terre natale à travers mes yeux, une terre magique et fascinante. Je travaille dans le tourisme depuis 2014 et j'ai appris le français à l'Alliance Française de Pondichéry.",
     quote: "« Les gens, les couleurs, les rites et la nourriture : en vous laissant surprendre, vous découvrirez une population d'une générosité unique. »",
-    image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/a07bc3a2-3ec0-4c82-a583-ba5e61f3a911.jpg',
+    image: '/uploads/users/a07bc3a2-3ec0-4c82-a583-ba5e61f3a911_20261220_036dbd.jpg',
     objectPosition: 'center 25%'
   },
   {
@@ -58,7 +58,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Rajasthan, Amritsar, Centre de l\'Inde, Inde du Sud & Bénares',
     desc: "Je suis Raj, je parle français et travaille comme guide francophone depuis 2015. Mon leitmotiv est de tout mettre en œuvre pour vous faire rêver, vivre des expériences inoubliables et ressentir des émotions intenses lors de vos voyages.",
     quote: "« Tout mettre en œuvre pour transformer votre circuit en un souvenir gravé à jamais dans votre mémoire. »",
-    image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/Raj-Guide-francophone-en-Inde.jpg',
+    image: '/uploads/users/raj-guide-francophone-en-inde_20261220_a8db83.jpg',
     objectPosition: 'bottom center'
   },
   {
@@ -68,7 +68,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Rajasthan, Taj Mahal, Varanasi, Gujarat, Karnataka & Kerala',
     desc: "Bonjour les amis ! Je suis un jeune et dynamique guide touristique français en Inde, originaire du Rajasthan avec 10 ans d'expérience. Spécialiste du patrimoine et des visites culturelles et historiques, j'aime transmettre mes connaissances avec enthousiasme.",
     quote: "« Venez découvrir l'Inde authentique avec les yeux et le cœur des locaux. »",
-    image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/Kapil-guide-francophone-en-Inde.jpg',
+    image: '/uploads/users/kapil-guide-francophone-en-inde_20261220_0a0d62.jpg',
     objectPosition: 'bottom center'
   },
   {
@@ -78,7 +78,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Jodhpur, Transferts, Hôtels & Assistance 24/7',
     desc: "Originaire de Jodhpur, j'ai étudié les arts à l'Université de Jodhpur puis passé deux ans à l'Alliance Française de Delhi. Je suis responsable des réservations d'hôtels, des guides, des véhicules et des transferts sur le terrain.",
     quote: "« Il est temps de vivre la vie que tu t'es imaginée » – Henry James.",
-    image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/09/Vikram-Agence-de-voyage-en-Inde.jpg',
+    image: '/uploads/users/vikram-agence-de-voyage-en-inde_20261220_db7c04.jpg',
     objectPosition: 'center 25%'
   },
   {
@@ -88,7 +88,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Gestion financière, Comptabilité & Facturation',
     desc: "Responsable de la comptabilité et des factures au sein de l'agence. Passionné par les randonnées en montagne et les paysages d'altitude, mes récents voyages m'ont conduit dans l'Himachal Pradesh et à Rishikesh.",
     quote: "« Une gestion rigoureuse et transparente au service d'un séjour parfait. »",
-    image: '/images/image-8.jpg',
+    image: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
     objectPosition: 'center'
   },
   {
@@ -98,7 +98,7 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Rajasthan, Gujarat, Centre de l\'Inde, Agra & Bénares',
     desc: "Je suis Om, je travaille comme chauffeur privé pour Jodhpur Voyage depuis 8 ans. J'ai accompagné de très nombreux voyageurs français à travers le Rajasthan, le Gujarat, Madhya Pradesh et Bénares en toute sécurité.",
     quote: "« Conduite prudente, ponctualité et attention de chaque instant pour nos voyageurs. »",
-    image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/09/Om-Chauffeur-en-Inde.jpg',
+    image: '/uploads/users/om-chauffeur-en-inde_20261220_b894b9.jpg',
     objectPosition: 'bottom center'
   },
   {
@@ -108,14 +108,14 @@ const DEFAULT_TEAM_MEMBERS = [
     specialty: 'Punjab, Himachal, Uttarakhand, Vallée du Spiti & Kinnaur',
     desc: "Je suis Monu, chauffeur pour Jodhpur Voyage depuis 10 ans. Je suis le spécialiste des routes de montagne du Nord : Punjab, Himachal Pradesh, Uttarakhand, vallée du Spiti et Kinnaur.",
     quote: "« Une parfaite maîtrise des routes de montagne pour des circuits hors des sentiers battus. »",
-    image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/09/Monu-voyage-avec-chauffeur-en-Inde.jpg',
+    image: '/uploads/users/monu-voyage-avec-chauffeur-en-inde_20261220_f1daa6.jpg',
     objectPosition: 'center 25%'
   }
 ];
 
 const DEFAULT_TEAM_DATA = {
   hero: {
-    bgImage: '/images/image-9.jpg',
+    bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
     badge: 'Des Professionnels Passionnés',
     badgeIcon: 'fas fa-users',
     title: 'Notre Équipe Locale en Inde',
@@ -198,10 +198,10 @@ const NotreEquipe = () => {
       {/* Hero Banner */}
       <section className="reviews-hero-section">
         <img 
-          src={getHighResImageUrl(hero.bgImage) || '/images/image-9.jpg'} 
+          src={getHighResImageUrl(hero.bgImage) || '/uploads/gallery/image-9_20261220_7ff891.jpg'} 
           alt="Notre Équipe Jodhpur Voyage" 
           className="reviews-hero-bg" 
-          onError={(e) => { e.currentTarget.src = '/images/image-9.jpg'; }} 
+          onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-9_20261220_7ff891.jpg'; }} 
         />
         <div className="container reviews-hero-content">
           <span className="hero-badge">
@@ -262,7 +262,7 @@ const NotreEquipe = () => {
               >
                 <div style={{ position: 'relative', height: '260px', overflow: 'hidden', backgroundColor: '#F1F5F9' }}>
                   <img 
-                    src={getHighResImageUrl(member.image) || '/images/image-12.jpg'} 
+                    src={getHighResImageUrl(member.image) || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} 
                     alt={member.name} 
                     style={{ 
                       width: '100%', 
@@ -271,7 +271,7 @@ const NotreEquipe = () => {
                       objectPosition: getItemObjectPosition(member),
                       imageRendering: '-webkit-optimize-contrast'
                     }} 
-                    onError={(e) => { e.currentTarget.src = '/images/image-12.jpg'; }} 
+                    onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-12_20261220_dc5d10.jpg'; }} 
                   />
                   {getMemberCategory(member) && (
                     <span 

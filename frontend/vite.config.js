@@ -71,7 +71,7 @@ const dynamicSeoPlugin = () => ({
       let title = '';
       let desc = '';
       let keywords = '';
-      let image = entityData.image || '/images/dest-rajasthan.jpg';
+      let image = entityData.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg';
 
       if (entityType === 'tour') {
         title = entityData.seoTitle || entityData.metaTitle || `${entityData.title} — Circuit Privé | Jodhpur Voyage`;
@@ -114,5 +114,17 @@ const dynamicSeoPlugin = () => ({
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), dynamicSeoPlugin()]
+  plugins: [react(), dynamicSeoPlugin()],
+  server: {
+    proxy: {
+      '/uploads': {
+        target: 'http://localhost:5000',
+        changeOrigin: true
+      },
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true
+      }
+    }
+  }
 });

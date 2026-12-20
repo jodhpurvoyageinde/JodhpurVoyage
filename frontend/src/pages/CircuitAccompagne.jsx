@@ -183,10 +183,10 @@ Demande de Devis Sur Mesure & Circuit Accompagné
       {/* HERO BANNER */}
       <section className="about-hero-section" style={{ minHeight: '340px' }}>
         <img
-          src="/images/image-12.jpg"
+          src="/uploads/gallery/image-12_20261220_dc5d10.jpg"
           alt="Devis Sur Mesure Maisons du Voyage Style"
           className="about-hero-bg"
-          onError={(e) => { e.currentTarget.src = '/images/image-12.jpg'; }}
+          onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-12_20261220_dc5d10.jpg'; }}
         />
         <div className="container about-hero-content" style={{ textAlign: 'center', paddingTop: '40px' }}>
           <span className="hero-badge" style={{ background: 'rgba(197, 139, 57, 0.95)', color: '#fff', border: 'none' }}>

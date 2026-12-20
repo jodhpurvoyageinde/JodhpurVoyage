@@ -9,43 +9,43 @@ const CATEGORY_META = {
     title: 'Circuits & Voyages en Inde du Nord',
     desc: 'Découvrez nos itinéraires phares en Inde du Nord : du Rajasthan royal à Varanasi, en passant par le Cachemire, Spiti, Amritsar et les contreforts de l’Himalaya.',
     badge: 'Inde du Nord',
-    bg: '/images/dest-himachal.jpg'
+    bg: '/uploads/destinations/dest-himachal_20261220_3bfa19.jpg'
   },
   'rajasthan': {
     title: 'Circuits au Rajasthan & Cités Royales',
     desc: 'Explorez la terre des Maharajas, les forteresses millénaires de Jodhpur et Jaipur, et le désert magique du Thar.',
     badge: 'Rajasthan',
-    bg: '/images/dest-rajasthan.jpg'
+    bg: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'
   },
   'inde-du-sud': {
     title: 'Circuits en Inde du Sud & Kerala',
     desc: 'Croisières en Houseboat sur les Backwaters, temples millénaires du Tamil Nadu et plantations d’épices.',
     badge: 'Inde du Sud',
-    bg: '/images/dest-kerala.jpg'
+    bg: '/uploads/destinations/dest-kerala_20261220_4dddbe.jpg'
   },
   'ladakh': {
     title: 'Circuits en Himalaya & Ladakh',
     desc: 'Le Petit Tibet, monastères perchés, cols vertigineux et paysages lunaires grandioses.',
     badge: 'Himalaya & Ladakh',
-    bg: '/images/dest-ladakh.jpg'
+    bg: '/uploads/destinations/dest-ladakh_20261220_76cf26.jpg'
   },
   'gujarat': {
     title: 'Circuits au Gujarat & Faune Sauvage',
     desc: 'Le désert blanc du Rann de Kutch, les derniers lions d’Asie sauvages et les temples sacrés de Palitana.',
     badge: 'Gujarat',
-    bg: '/images/dest-gujarat.jpg'
+    bg: '/uploads/destinations/dest-gujarat_20261220_4ccea5.png'
   },
   'nepal': {
     title: 'Voyages au Népal & Cités Royales',
     desc: 'Katmandou, la vallée de Pokhara face aux Annapurnas et les safaris dans la jungle de Chitwan.',
     badge: 'Népal',
-    bg: '/images/dest-nepal.jpg'
+    bg: '/uploads/destinations/dest-nepal_20261220_becf9c.jpg'
   },
   'bhoutan': {
     title: 'Circuits & Voyages au Bhoutan & Punakha',
     desc: 'Le Royaume du Dragon du Tonnerre, la majestueuse forteresse de Punakha Dzong, la capitale Thimphu et le Nid du Tigre à Paro.',
     badge: 'Bhoutan',
-    bg: '/images/jaipur-travel.jpg'
+    bg: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg'
   }
 };
 
@@ -289,7 +289,7 @@ const Tours = () => {
     title: 'Nos Offres de Voyage en Inde & Népal',
     desc: 'Consultez nos itinéraires recommandés avec chauffeur privé ou demandez-nous une personnalisation totale de votre séjour.',
     badge: 'Circuits Thématiques',
-    bg: '/images/dest-rajasthan.jpg'
+    bg: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'
   };
 
   if (activeCity && activeCity !== 'all') {
@@ -547,7 +547,7 @@ const Tours = () => {
                   return (
                     <div key={tour._id || tour.slug} className="tour-card">
                       <Link to={`/${tour.slug}`} className="tour-card-image-wrap">
-                        <img src={tour.image || '/images/dest-rajasthan.jpg'} alt={tour.title} />
+                        <img src={tour.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} alt={tour.title} />
                         <span className="tour-card-badge">{(tour.badge && tour.badge.trim().toLowerCase() === 'popular') ? 'Populaire' : (tour.badge || 'Populaire')}</span>
                         <div className="tour-card-duration"><i className="far fa-clock"></i> {tour.duration}</div>
                       </Link>

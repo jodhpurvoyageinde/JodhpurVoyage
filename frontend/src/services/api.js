@@ -85,29 +85,42 @@ export const fetchSeoConfigByPath = (path) => API.get('/seo/by-path', { params: 
 export const updateSeoPageConfig = (pageKey, data) => API.put(`/seo/${pageKey}`, data);
 export const createSeoConfig = (data) => API.post('/seo', data);
 
-// Upload API (Cloudinary & Local Storage)
-export const uploadImage = (file) => {
+// Upload API (Centralized Local Storage /uploads)
+export const uploadImage = (file, category = 'general') => {
   const formData = new FormData();
+  formData.append('category', category);
   formData.append('image', file);
-  return API.post('/upload', formData);
+  return API.post(`/upload?category=${encodeURIComponent(category)}`, formData);
 };
 
-export const fetchUploadedImages = () => API.get('/upload/list');
+export const fetchUploadedImages = ({ category = 'all', search = '' } = {}) =>
+  API.get('/upload/list', { params: { category, search } });
 
-export const deleteUploadedImage = ({ filename, public_id, provider }) =>
-  API.delete('/upload', { data: { filename, public_id, provider } });
+export const fetchImageUsages = (imagePath) =>
+  API.get('/upload/usages', { params: { path: imagePath } });
 
-export const uploadMultipleImages = async (files) => {
+export const replaceUploadedImage = (targetPath, file) => {
+  const formData = new FormData();
+  formData.append('targetPath', targetPath);
+  formData.append('image', file);
+  return API.put(`/upload/replace?targetPath=${encodeURIComponent(targetPath)}`, formData);
+};
+
+export const deleteUploadedImage = ({ relativePath, url, filename, category, force = false }) =>
+  API.delete('/upload', { data: { relativePath, url, filename, category, force } });
+
+export const uploadMultipleImages = async (files, category = 'general') => {
   const fileArray = Array.from(files);
   if (!fileArray.length) return { data: { success: true, files: [], urls: [] } };
 
   // Try bulk multiple endpoint first
   try {
     const formData = new FormData();
+    formData.append('category', category);
     fileArray.forEach((file) => {
       formData.append('images', file);
     });
-    const res = await API.post('/upload/multiple', formData);
+    const res = await API.post(`/upload/multiple?category=${encodeURIComponent(category)}`, formData);
     if (res.data && res.data.urls && res.data.urls.length > 0) {
       return res;
     }
@@ -120,7 +133,7 @@ export const uploadMultipleImages = async (files) => {
   let lastError = null;
   for (const file of fileArray) {
     try {
-      const singleRes = await uploadImage(file);
+      const singleRes = await uploadImage(file, category);
       if (singleRes.data && singleRes.data.url) {
         uploadedUrls.push(singleRes.data.url);
       }

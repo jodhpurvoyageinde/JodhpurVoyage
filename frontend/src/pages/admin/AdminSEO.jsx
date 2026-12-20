@@ -285,7 +285,7 @@ const AdminSEO = () => {
             </h4>
             <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '8px', border: '1px solid #E2E8F0', fontFamily: 'Arial, sans-serif' }}>
               <div style={{ fontSize: '0.82rem', color: '#202124', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <img src="/images/logo-transprent.png" alt="favicon" style={{ width: '16px', height: '16px' }} />
+                <img src="/uploads/website/logo-transprent_20261220_ff2497.png" alt="favicon" style={{ width: '16px', height: '16px' }} />
                 <span>Jodhpur Voyage › {activeItem.pageKey}</span>
               </div>
               <div style={{ color: '#1a0dab', fontSize: '1.2rem', fontWeight: '400', lineHeight: 1.3, marginBottom: '4px' }}>
@@ -307,7 +307,7 @@ const AdminSEO = () => {
             </h4>
             <div style={{ background: '#FFFFFF', borderRadius: '12px', border: '1px solid #E2E8F0', overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
               <img
-                src={activeItem.ogImage || '/images/dest-rajasthan.jpg'}
+                src={activeItem.ogImage || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
                 alt="OG Preview"
                 style={{ width: '100%', height: '180px', objectFit: 'cover' }}
               />
@@ -479,7 +479,7 @@ const AdminSEO = () => {
                     type="text"
                     className="form-control"
                     name="ogImage"
-                    placeholder="/images/dest-rajasthan.jpg"
+                    placeholder="/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"
                     value={formData.ogImage}
                     onChange={handleChange}
                   />

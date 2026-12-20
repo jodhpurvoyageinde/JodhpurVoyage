@@ -31,7 +31,7 @@ const AdminBlogs = () => {
     category: 'Travel Advice',
     excerpt: '',
     content: '',
-    coverImage: '/images/dest-rajasthan.jpg',
+    coverImage: '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
     readTime: '6 min read',
     tags: ['Rajasthan', 'Advice'],
     published: true,
@@ -237,9 +237,9 @@ const AdminBlogs = () => {
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                         <img 
-                          src={b.coverImage || '/images/dest-rajasthan.jpg'} 
+                          src={b.coverImage || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
                           alt={b.title} 
-                          onError={(e) => { e.currentTarget.src = "/images/dest-rajasthan.jpg"; }}
+                          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
                           style={{ width: '56px', height: '42px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #E2E8F0' }} 
                         />
                         <div>

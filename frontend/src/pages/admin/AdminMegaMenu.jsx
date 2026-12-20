@@ -124,7 +124,7 @@ const AdminMegaMenu = () => {
           {
             title: 'New Navigation Card',
             link: '/qui-sommes-nous',
-            image: '/images/image-12.jpg',
+            image: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
             order: (prev.aboutMenu?.items?.length || 0) + 1
           }
         ]
@@ -166,7 +166,7 @@ const AdminMegaMenu = () => {
           {
             title: 'New Inspiration',
             link: '/voyage-sur-mesure',
-            image: '/images/image-12.jpg',
+            image: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
             order: (prev.inspirationMenu?.items?.length || 0) + 1
           }
         ]
@@ -508,7 +508,7 @@ const AdminMegaMenu = () => {
                       src={item.image || '/images/placeholder.jpg'}
                       alt={item.title}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={(e) => { e.target.src = '/images/slide4-300x176.jpg'; }}
+                      onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }}
                     />
                     {uploadingField === `about_file_${idx}` && (
                       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
@@ -657,7 +657,7 @@ const AdminMegaMenu = () => {
                       src={item.image || '/images/placeholder.jpg'}
                       alt={item.title}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={(e) => { e.target.src = '/images/slide4-300x176.jpg'; }}
+                      onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }}
                     />
                     {uploadingField === `insp_file_${idx}` && (
                       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>

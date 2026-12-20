@@ -1,6 +1,6 @@
 export const defaultHeroSlidesData = [
   {
-    image: '/images/image-9.jpg',
+    image: '/uploads/gallery/image-9_20261220_7ff891.jpg',
     badge: 'Tour Opérateur Spécialisé',
     badgeIcon: 'fa-crown',
     title: 'Jodhpur Voyage',
@@ -11,7 +11,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/jaipur-travel.jpg',
+    image: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg',
     badge: 'Cités Fortifiées & Palais',
     badgeIcon: 'fa-fort-awesome',
     title: 'Les Splendeurs du',
@@ -22,7 +22,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-8.jpg',
+    image: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
     badge: 'Culture & Spiritualité',
     badgeIcon: 'fa-om',
     title: 'Le Temple d\'Or &',
@@ -33,7 +33,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-12.jpg',
+    image: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
     badge: 'Merveilles d\'Inde',
     badgeIcon: 'fa-heart',
     title: 'Voyages Émotion &',
@@ -44,7 +44,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-6.jpg',
+    image: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
     badge: 'Aventure & Sommets',
     badgeIcon: 'fa-mountain',
     title: 'Des Vallées aux',
@@ -55,7 +55,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-7.jpg',
+    image: '/uploads/gallery/image-7_20261220_951c06.jpg',
     badge: 'Rituels Sacrés',
     badgeIcon: 'fa-water',
     title: 'Les Ghats de',
@@ -66,7 +66,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/travel-to-india.jpg',
+    image: '/uploads/general/travel-to-india_20261220_989250.jpg',
     badge: 'Voyage Sur Mesure',
     badgeIcon: 'fa-compass',
     title: 'Immersion Authentique',
@@ -77,7 +77,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-2.jpg',
+    image: '/uploads/gallery/image-2_20261220_886125.jpg',
     badge: 'Aventure Désertique',
     badgeIcon: 'fa-sun',
     title: 'Caravanes & Dunes de',
@@ -88,7 +88,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-10.jpg',
+    image: '/uploads/gallery/image-10_20261220_bbf1bd.jpg',
     badge: 'Séjour Inoubliable',
     badgeIcon: 'fa-star',
     title: 'Les Cités Colorées du',
@@ -99,7 +99,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-5.jpg',
+    image: '/uploads/gallery/image-5_20261220_d42f6e.jpg',
     badge: 'Himalaya & Culture',
     badgeIcon: 'fa-dharmachakra',
     title: 'Voyage Inde du Nord',
@@ -110,7 +110,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-1.jpg',
+    image: '/uploads/gallery/image-1_20261220_682377.jpg',
     badge: 'Nature & Sérénité',
     badgeIcon: 'fa-leaf',
     title: 'Douceur & Backwaters',
@@ -121,7 +121,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-3.jpg',
+    image: '/uploads/gallery/image-3_20261220_89918f.jpg',
     badge: 'Art Mughal',
     badgeIcon: 'fa-gem',
     title: 'Le Joyau du',
@@ -132,7 +132,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-4.jpg',
+    image: '/uploads/gallery/image-4_20261220_6c59cd.jpg',
     badge: 'Terres Sauvages',
     badgeIcon: 'fa-feather-alt',
     title: 'Rann of Kutch &',
@@ -143,7 +143,7 @@ export const defaultHeroSlidesData = [
     isActive: true
   },
   {
-    image: '/images/image-11.jpg',
+    image: '/uploads/gallery/image-11_20261220_94ae02.jpg',
     badge: 'Service d\'Exception',
     badgeIcon: 'fa-user-shield',
     title: 'Chauffeur Privé &',

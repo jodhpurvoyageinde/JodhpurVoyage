@@ -1,72 +1,62 @@
 import express from 'express';
-import { v2 as cloudinary } from 'cloudinary';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import {
+  ALLOWED_CATEGORIES,
+  ALLOWED_EXTENSIONS,
+  ALLOWED_MIMES,
+  MAX_FILE_SIZE_BYTES,
+  UPLOADS_ROOT,
+  ensureUploadDirs,
+  normalizeCategory,
+  generateUniqueFilename,
+  validateImageMagicBytes,
+  getImageDimensions,
+  resolveSafeUploadPath,
+  listCentralizedImages,
+  findImageUsages
+} from '../utils/imageManager.js';
 
 const router = express.Router();
 
-// Configure Cloudinary if credentials exist
-const configureCloudinary = () => {
-  if (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) {
-    cloudinary.config({
-      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-      api_key: process.env.CLOUDINARY_API_KEY,
-      api_secret: process.env.CLOUDINARY_API_SECRET
-    });
-    return true;
-  }
-  if (process.env.CLOUDINARY_URL) {
-    cloudinary.config();
-    return true;
-  }
-  return false;
-};
+ensureUploadDirs();
 
-// Ensure local uploads directory exists
-const uploadDir = path.join(__dirname, '../uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-// Multer disk storage config
+// Multer disk storage targeting centralized uploads/<category>/
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, uploadDir);
+    const cat = normalizeCategory(req.query.category || req.body?.category);
+    const destDir = path.join(UPLOADS_ROOT, cat);
+    if (!fs.existsSync(destDir)) {
+      fs.mkdirSync(destDir, { recursive: true });
+    }
+    cb(null, destDir);
   },
   filename: (req, file, cb) => {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
     const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
-    cb(null, 'img-' + uniqueSuffix + ext);
+    cb(null, generateUniqueFilename(file.originalname, ext));
   }
 });
 
 const upload = multer({
   storage,
-  limits: { fileSize: 12 * 1024 * 1024 }, // 12 MB max
+  limits: { fileSize: MAX_FILE_SIZE_BYTES },
   fileFilter: (req, file, cb) => {
-    const allowed = /jpeg|jpg|png|webp|gif|svg|bmp|tiff|avif/;
-    const extname = allowed.test(path.extname(file.originalname).toLowerCase());
-    const mimetype = allowed.test(file.mimetype) || file.mimetype.startsWith('image/');
-    if (extname || mimetype) {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const mime = (file.mimetype || '').toLowerCase();
+    if (ALLOWED_EXTENSIONS.has(ext) && ALLOWED_MIMES.has(mime)) {
       return cb(null, true);
     }
-    cb(new Error('Format de fichier non supporté. Veuillez utiliser JPG, PNG, WEBP ou SVG.'));
+    cb(new Error('Format de fichier non supporté. Utilisez JPG, JPEG, PNG, WEBP, GIF, SVG ou AVIF.'));
   }
 });
 
-// Middleware to catch Multer errors gracefully
 const multerWrapper = (middleware) => (req, res, next) => {
   middleware(req, res, (err) => {
     if (err) {
-      console.error('Multer upload middleware error:', err);
       if (err instanceof multer.MulterError) {
         if (err.code === 'LIMIT_FILE_SIZE') {
-          return res.status(400).json({ success: false, message: 'Fichier trop volumineux. La taille maximale est de 12 Mo.' });
+          return res.status(400).json({ success: false, message: 'Fichier trop volumineux. Maximum 10 Mo.' });
         }
         return res.status(400).json({ success: false, message: `Erreur upload (${err.code}): ${err.message}` });
       }
@@ -76,218 +66,197 @@ const multerWrapper = (middleware) => (req, res, next) => {
   });
 };
 
-// POST /api/upload - Upload image from local machine (Cloudinary with local fallback)
-router.post('/', multerWrapper(upload.single('image')), async (req, res) => {
+// POST /api/upload - Upload single image to centralized uploads/<category>/
+router.post('/', multerWrapper(upload.single('image')), (req, res) => {
   try {
     if (!req.file) {
-      return res.status(400).json({ message: 'Aucun fichier image sélectionné.' });
+      return res.status(400).json({ success: false, message: 'Aucun fichier image sélectionné.' });
     }
 
-    const hasCloudinary = configureCloudinary();
-
-    if (hasCloudinary) {
-      try {
-        const result = await cloudinary.uploader.upload(req.file.path, {
-          folder: 'jodhpurvoyage',
-          resource_type: 'auto'
-        });
-
-        // Remove temp local copy after successful Cloudinary upload
-        try {
-          if (fs.existsSync(req.file.path)) {
-            fs.unlinkSync(req.file.path);
-          }
-        } catch (e) {}
-
-        return res.json({
-          success: true,
-          url: result.secure_url,
-          public_id: result.public_id,
-          format: result.format,
-          provider: 'cloudinary'
-        });
-      } catch (cloudErr) {
-        console.warn('Cloudinary upload warning, falling back to local file server:', cloudErr.message);
-      }
+    const ext = path.extname(req.file.filename).toLowerCase();
+    if (!validateImageMagicBytes(req.file.path, ext)) {
+      try { fs.unlinkSync(req.file.path); } catch {}
+      return res.status(400).json({ success: false, message: 'Contenu de fichier invalide (magic bytes non conformes).' });
     }
 
-    // Fallback to local uploads
-    const host = req.get('host');
-    const protocol = req.protocol;
-    const localUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
+    const cat = normalizeCategory(req.query.category || req.body?.category);
+    const relativePath = `uploads/${cat}/${req.file.filename}`;
+    const dims = getImageDimensions(req.file.path);
 
     return res.json({
       success: true,
-      url: localUrl,
+      url: `/${relativePath}`,
+      relativePath,
       filename: req.file.filename,
+      category: cat,
+      size: req.file.size,
+      width: dims.width,
+      height: dims.height,
       provider: 'local'
     });
   } catch (err) {
     console.error('Erreur upload:', err);
-    res.status(500).json({ message: err.message || 'Erreur lors du téléchargement de l\'image.' });
+    res.status(500).json({ success: false, message: err.message || 'Erreur lors du téléchargement.' });
   }
 });
 
-// POST /api/upload/multiple - Upload multiple images at once
-router.post('/multiple', multerWrapper(upload.array('images', 30)), async (req, res) => {
+// POST /api/upload/multiple - Upload multiple images to centralized uploads/<category>/
+router.post('/multiple', multerWrapper(upload.array('images', 30)), (req, res) => {
   try {
     if (!req.files || req.files.length === 0) {
-      return res.status(400).json({ message: 'Aucun fichier image sélectionné.' });
+      return res.status(400).json({ success: false, message: 'Aucun fichier image sélectionné.' });
     }
 
-    const hasCloudinary = configureCloudinary();
+    const cat = normalizeCategory(req.query.category || req.body?.category);
     const results = [];
 
     for (const file of req.files) {
-      if (hasCloudinary) {
-        try {
-          const result = await cloudinary.uploader.upload(file.path, {
-            folder: 'jodhpurvoyage',
-            resource_type: 'auto'
-          });
-
-          try {
-            if (fs.existsSync(file.path)) {
-              fs.unlinkSync(file.path);
-            }
-          } catch (e) {}
-
-          results.push({
-            url: result.secure_url,
-            public_id: result.public_id,
-            format: result.format,
-            provider: 'cloudinary'
-          });
-          continue;
-        } catch (cloudErr) {
-          console.warn('Cloudinary upload warning, falling back to local file server:', cloudErr.message);
-        }
+      const ext = path.extname(file.filename).toLowerCase();
+      if (!validateImageMagicBytes(file.path, ext)) {
+        try { fs.unlinkSync(file.path); } catch {}
+        continue;
       }
-
-      const host = req.get('host');
-      const protocol = req.protocol;
-      const localUrl = `${protocol}://${host}/uploads/${file.filename}`;
+      const relativePath = `uploads/${cat}/${file.filename}`;
+      const dims = getImageDimensions(file.path);
       results.push({
-        url: localUrl,
+        url: `/${relativePath}`,
+        relativePath,
         filename: file.filename,
+        category: cat,
+        size: file.size,
+        width: dims.width,
+        height: dims.height,
         provider: 'local'
       });
+    }
+
+    if (results.length === 0) {
+      return res.status(400).json({ success: false, message: 'Aucun fichier image valide.' });
     }
 
     return res.json({
       success: true,
       files: results,
-      urls: results.map(r => r.url)
+      urls: results.map((r) => r.url)
     });
   } catch (err) {
     console.error('Erreur upload multiple:', err);
-    res.status(500).json({ message: err.message || 'Erreur lors du téléchargement des images.' });
+    res.status(500).json({ success: false, message: err.message || 'Erreur lors du téléchargement.' });
   }
 });
 
-// GET /api/upload/list - List all uploaded images (local /uploads + Cloudinary if configured)
-router.get('/list', async (req, res) => {
+// GET /api/upload/list - List centralized images with optional category & search filter
+router.get('/list', (req, res) => {
   try {
-    const images = [];
-    const host = req.get('host');
-    const protocol = req.protocol;
-    const allowedExt = /\.(jpeg|jpg|png|webp|gif|svg|bmp|tiff|avif)$/i;
-
-    if (fs.existsSync(uploadDir)) {
-      const files = fs.readdirSync(uploadDir);
-      for (const file of files) {
-        if (!allowedExt.test(file)) continue;
-        const filePath = path.join(uploadDir, file);
-        try {
-          const stat = fs.statSync(filePath);
-          if (stat.isFile()) {
-            images.push({
-              url: `${protocol}://${host}/uploads/${encodeURIComponent(file)}`,
-              filename: file,
-              provider: 'local',
-              size: stat.size,
-              createdAt: stat.mtimeMs
-            });
-          }
-        } catch (e) {}
-      }
-    }
-
-    if (configureCloudinary()) {
-      try {
-        const cloudRes = await cloudinary.api.resources({
-          type: 'upload',
-          prefix: 'jodhpurvoyage/',
-          max_results: 100
-        });
-        if (Array.isArray(cloudRes?.resources)) {
-          for (const item of cloudRes.resources) {
-            images.push({
-              url: item.secure_url,
-              public_id: item.public_id,
-              filename: item.public_id.split('/').pop(),
-              provider: 'cloudinary',
-              size: item.bytes,
-              createdAt: new Date(item.created_at).getTime()
-            });
-          }
-        }
-      } catch (cloudErr) {
-        console.warn('Cloudinary list warning:', cloudErr.message);
-      }
-    }
-
-    images.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-    return res.json({ success: true, images });
+    const { category = 'all', search = '' } = req.query;
+    const images = listCentralizedImages({ category, search });
+    return res.json({
+      success: true,
+      categories: ALLOWED_CATEGORIES,
+      total: images.length,
+      images
+    });
   } catch (err) {
     console.error('Error listing uploaded images:', err);
     return res.status(500).json({ success: false, message: 'Failed to list uploaded images.' });
   }
 });
 
-// DELETE /api/upload - Delete an uploaded image from local folder or Cloudinary
+// GET /api/upload/usages - Check where an image is referenced before deletion
+router.get('/usages', async (req, res) => {
+  try {
+    const target = resolveSafeUploadPath(req.query.path || req.query.url || '');
+    if (!target) {
+      return res.status(400).json({ success: false, message: 'Invalid image path.' });
+    }
+    const usages = await findImageUsages(target.relative);
+    return res.json({ success: true, relativePath: target.relative, inUse: usages.length > 0, usages });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// PUT /api/upload/replace - Safely replace an existing image file keeping its path intact
+router.put('/replace', multerWrapper(upload.single('image')), (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No replacement image provided.' });
+    }
+    const target = resolveSafeUploadPath(req.body?.targetPath || req.query.targetPath || '');
+    if (!target || !fs.existsSync(target.resolved)) {
+      try { fs.unlinkSync(req.file.path); } catch {}
+      return res.status(404).json({ success: false, message: 'Target image not found.' });
+    }
+
+    const newExt = path.extname(req.file.filename).toLowerCase();
+    if (!validateImageMagicBytes(req.file.path, newExt)) {
+      try { fs.unlinkSync(req.file.path); } catch {}
+      return res.status(400).json({ success: false, message: 'Invalid image file content.' });
+    }
+
+    fs.copyFileSync(req.file.path, target.resolved);
+    try { fs.unlinkSync(req.file.path); } catch {}
+
+    const stat = fs.statSync(target.resolved);
+    const dims = getImageDimensions(target.resolved);
+    return res.json({
+      success: true,
+      url: `/${target.relative}`,
+      relativePath: target.relative,
+      size: stat.size,
+      width: dims.width,
+      height: dims.height
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// DELETE /api/upload - Safely delete an unused image (blocks if in use unless force=true)
 router.delete('/', async (req, res) => {
   try {
-    const { filename, public_id, provider } = { ...req.query, ...req.body };
+    const { relativePath, url, filename, category, force } = { ...req.query, ...req.body };
+    let target = null;
 
-    if (!filename && !public_id) {
-      return res.status(400).json({ success: false, message: 'Missing filename or public_id.' });
+    if (relativePath || url) {
+      target = resolveSafeUploadPath(relativePath || url);
+    } else if (filename) {
+      const cat = normalizeCategory(category || 'general');
+      target = resolveSafeUploadPath(`uploads/${cat}/${path.basename(filename)}`);
     }
 
-    if ((provider === 'cloudinary' || (!filename && public_id)) && configureCloudinary()) {
-      const result = await cloudinary.uploader.destroy(public_id);
-      return res.json({ success: true, provider: 'cloudinary', result });
+    if (!target) {
+      return res.status(400).json({ success: false, message: 'Missing or invalid image path.' });
     }
 
-    if (filename) {
-      const safeName = path.basename(filename);
-      const filePath = path.join(uploadDir, safeName);
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-        fs.unlinkSync(filePath);
-        return res.json({ success: true, provider: 'local', filename: safeName });
-      }
-      return res.status(404).json({ success: false, message: 'File not found in uploads folder.' });
+    if (!fs.existsSync(target.resolved) || !fs.statSync(target.resolved).isFile()) {
+      return res.status(404).json({ success: false, message: 'File not found in centralized uploads folder.' });
     }
 
-    return res.status(400).json({ success: false, message: 'Unable to delete image.' });
+    const usages = await findImageUsages(target.relative);
+    if (usages.length > 0 && String(force) !== 'true') {
+      return res.status(409).json({
+        success: false,
+        inUse: true,
+        usages,
+        message: 'Image is currently referenced in the database. Pass force=true to delete anyway.'
+      });
+    }
+
+    fs.unlinkSync(target.resolved);
+    return res.json({ success: true, provider: 'local', relativePath: target.relative });
   } catch (err) {
     console.error('Error deleting uploaded image:', err);
     return res.status(500).json({ success: false, message: err.message || 'Failed to delete image.' });
   }
 });
 
-// GET /api/upload/status - Check Cloudinary configuration status
+// GET /api/upload/status - Storage status
 router.get('/status', (req, res) => {
-  const isConfigured = !!(
-    (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) ||
-    process.env.CLOUDINARY_URL
-  );
-
   res.json({
-    cloudinaryConfigured: isConfigured,
-    cloudName: process.env.CLOUDINARY_CLOUD_NAME || null,
-    storage: isConfigured ? 'Cloudinary (Cloud)' : 'Local File Server (/uploads)'
+    cloudinaryConfigured: false,
+    storage: 'Centralized Local Storage (/uploads)',
+    categories: ALLOWED_CATEGORIES
   });
 });
 

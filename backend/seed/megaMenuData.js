@@ -19,25 +19,25 @@ export const defaultMegaMenuData = {
       {
         title: 'Qui sommes-nous',
         link: '/qui-sommes-nous',
-        image: '/images/image-12.jpg',
+        image: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
         order: 1
       },
       {
         title: 'Notre valeur ajoutée',
         link: '/qui-sommes-nous#notre-philosophie',
-        image: '/images/image-9.jpg',
+        image: '/uploads/gallery/image-9_20261220_7ff891.jpg',
         order: 2
       },
       {
         title: 'Notre engagement responsable',
         link: '/qui-sommes-nous#notre-engagement-responsable',
-        image: '/images/image-6.jpg',
+        image: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
         order: 3
       },
       {
         title: 'Notre Équipe',
         link: '/notre-equipe',
-        image: '/images/image-8.jpg',
+        image: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
         order: 4
       }
     ]
@@ -45,7 +45,7 @@ export const defaultMegaMenuData = {
   destinationsMenu: {
     useDynamicFromDb: true,
     featuredCard: {
-      image: '/images/Voyage-Jaisalmer.jpg',
+      image: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg',
       tag: 'Incontournable',
       title: 'Le Rajasthan Doré',
       buttonText: 'Explorer',
@@ -66,7 +66,7 @@ export const defaultMegaMenuData = {
       { label: 'Voyage culturel', path: '/tours', icon: 'fas fa-landmark' }
     ],
     featuredCard: {
-      image: '/images/jaipur-travel.jpg',
+      image: '/uploads/general/jaipur-travel_20261220_3af9b3.jpg',
       tag: 'Service Exclusif',
       title: 'Itinéraires 100% Personnalisés',
       buttonText: 'Commencer',
@@ -117,31 +117,31 @@ export const defaultMegaMenuData = {
       {
         title: 'Voyage sur mesure',
         link: '/voyage-sur-mesure',
-        image: '/images/image-12.jpg',
+        image: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
         order: 1
       },
       {
         title: 'Circuit accompagné',
         link: '/circuit-accompagne',
-        image: '/images/image-9.jpg',
+        image: '/uploads/gallery/image-9_20261220_7ff891.jpg',
         order: 2
       },
       {
         title: 'Culture & Safari',
         link: '#',
-        image: '/images/image-6.jpg',
+        image: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
         order: 3
       },
       {
         title: '+ de 10 personnes',
         link: '/plus-de-10-personnes',
-        image: '/images/slide4-300x176.jpg',
+        image: '/uploads/general/slide4-300x176_20261220_467e44.jpg',
         order: 4
       },
       {
         title: 'Toutes les inspirations',
         link: '/inspirations',
-        image: '/images/slide8-300x176.jpg',
+        image: '/uploads/general/slide8-300x176_20261220_84f7f9.jpg',
         order: 5
       }
     ]

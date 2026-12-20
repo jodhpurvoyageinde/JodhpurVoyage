@@ -7,7 +7,7 @@ export const defaultPagesData = {
     title: 'Qui Sommes Nous ?',
     menuGroup: 'about',
     hero: {
-      bgImage: '/images/image-12.jpg',
+      bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
       badge: 'Notre Histoire & Nos Engagements',
       badgeIcon: 'fas fa-compass',
       title: 'Qui Sommes Nous ?',
@@ -19,10 +19,10 @@ export const defaultPagesData = {
       paragraph1: "Jodhpur Voyage est une agence de voyage locale basée au Rajasthan en Inde. Experte dans le tourisme avec une parfaite connaissance du pays, nous souhaitons vous faire découvrir l’Inde et le Népal. Enregistrée au ministère du tourisme du Rajasthan, nous sommes en mesure de vous assurer toutes les prestations nécessaires dont vous aurez besoin durant votre séjour.",
       paragraph2: "Nous vous proposons des forfaits de voyages, mais nous sommes aussi à votre disposition pour élaborer des circuits personnalisés. Notre agence est spécialisée dans le voyage sur mesure et organise des voyages depuis plus de 20 ans. Nous sommes une agence locale donc disponible, réactive et à l’écoute de toutes les demandes des voyageurs.",
       paragraph3: "Une fois sur place, nous restons à votre disposition et nous nous assurons du bon déroulement de votre voyage. Nous avons à cœur de vous transmettre notre passion et de vous faire découvrir notre pays autrement.",
-      image: '/images/image-9.jpg'
+      image: '/uploads/gallery/image-9_20261220_7ff891.jpg'
     },
     founder: {
-      photo: '/images/mr-singh.jpg',
+      photo: '/uploads/general/mr-singh_20261220_62c196.jpg',
       name: 'Mr Singh',
       role: 'Fondateur & Interlocuteur Principal',
       subtitle: 'Le Mot du Fondateur',
@@ -45,7 +45,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-8.jpg',
+      bgImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
       title: 'Envie de réaliser le voyage de vos rêves en Inde ?',
       buttonText: 'Demander un Devis Sur Mesure',
       buttonLink: '/voyage-sur-mesure'
@@ -57,7 +57,7 @@ export const defaultPagesData = {
     title: 'Notre Valeur Ajoutée',
     menuGroup: 'about',
     hero: {
-      bgImage: '/images/image-9.jpg',
+      bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
       badge: 'Pourquoi Partir Avec Nous',
       badgeIcon: 'fas fa-gem',
       title: 'Notre Valeur Ajoutée',
@@ -69,7 +69,7 @@ export const defaultPagesData = {
       paragraph1: "Voyager avec Jodhpur Voyage, c'est choisir un interlocuteur direct en Inde sans passer par des revendeurs ou intermédiaires européens. Nous construisons chaque circuit avec passion et précision.",
       paragraph2: "Grâce à notre ancrage local, nous sélectionnons personnellement chaque hôtel, chaque chauffeur et chaque guide francophone pour vous offrir un séjour sûr, fluide et immersif.",
       paragraph3: "Notre équipe suit votre itinéraire en direct et s'adapte en temps réel à vos souhaits et imprévus.",
-      image: '/images/image-6.jpg'
+      image: '/uploads/gallery/image-6_20261220_b10bcb.jpg'
     },
     pillars: {
       subtitle: 'Nos Atouts',
@@ -83,7 +83,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/slide4-300x176.jpg',
+      bgImage: '/uploads/general/slide4-300x176_20261220_467e44.jpg',
       title: 'Envie d’une expérience sur mesure unique ?',
       buttonText: 'Créer Mon Itinéraire',
       buttonLink: '/voyage-sur-mesure'
@@ -95,7 +95,7 @@ export const defaultPagesData = {
     title: 'Notre Engagement Responsable',
     menuGroup: 'about',
     hero: {
-      bgImage: '/images/image-6.jpg',
+      bgImage: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
       badge: 'Tourisme Éthique & Durable',
       badgeIcon: 'fas fa-leaf',
       title: 'Notre Engagement Responsable',
@@ -107,7 +107,7 @@ export const defaultPagesData = {
       paragraph1: "Chez Jodhpur Voyage, nous croyons qu'un voyage réussi est un voyage qui enrichit mutuellement le visiteur et les communautés d'accueil. Nous rémunérons justement nos chauffeurs, guides et partenaires locaux.",
       paragraph2: "Nous favorisons les hébergements familiaux, les havelis restaurées et les artisans régionaux afin que les retombées économiques profitent directement au tissu local.",
       paragraph3: "Nous sensibilisons nos voyageurs au respect des coutumes, à la gestion de l'eau et à la réduction des déchets plastiques durant les circuits.",
-      image: '/images/image-12.jpg'
+      image: '/uploads/gallery/image-12_20261220_dc5d10.jpg'
     },
     pillars: {
       subtitle: 'Nos Actions Concrètes',
@@ -121,7 +121,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-8.jpg',
+      bgImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
       title: 'Participez à un voyage éthique et inoubliable',
       buttonText: 'Nous Contacter',
       buttonLink: '/contact'
@@ -133,7 +133,7 @@ export const defaultPagesData = {
     title: 'Notre Équipe Locale en Inde',
     menuGroup: 'about',
     hero: {
-      bgImage: '/images/image-9.jpg',
+      bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
       badge: 'Des Professionnels Passionnés',
       badgeIcon: 'fas fa-users',
       title: 'Notre Équipe Locale en Inde',
@@ -152,7 +152,7 @@ export const defaultPagesData = {
         specialty: 'Rajasthan, Inde du Nord & Népal',
         desc: "Passionné par son pays et sa culture, j'ai obtenu mon master de tourisme à l'Université de Jodhpur et j'ai débuté en tant que guide francophone certifié. Fondateur de l'agence Jodhpur Voyage, je supervise la création de vos circuits sur mesure et la qualité de votre séjour.",
         quote: "« Partager notre amour profond pour l'Inde avec professionnalisme et authenticité. »",
-        image: '/images/mr-singh.jpg',
+        image: '/uploads/general/mr-singh_20261220_62c196.jpg',
         objectPosition: 'top center'
       },
       {
@@ -162,7 +162,7 @@ export const defaultPagesData = {
         specialty: "Rajasthan, Bénares, Centre de l'Inde, Ladakh, Himachal & Spiti",
         desc: "Namasté, Je suis Vikey, guide francophone originaire du Rajasthan. J'ai fait mes études d'histoire à Delhi et j'ai obtenu mon diplôme en langue française en 2007 à l'Alliance Française de Pondichéry. Passionnée par l'apprentissage des lieux historiques et le partage de nos traditions.",
         quote: "« J'aime particulièrement Udaipur, la Venise de l'Inde, pour ses palais au bord du lac, sa romance et son sentiment de paix. »",
-        image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/3f297bb8-b810-4825-8074-d197af7e3542.jpg',
+        image: '/uploads/users/3f297bb8-b810-4825-8074-d197af7e3542_20261220_2fb05d.jpg',
         objectPosition: 'center 25%'
       },
       {
@@ -172,7 +172,7 @@ export const defaultPagesData = {
         specialty: 'Rajasthan, Inde du Nord et Inde du Sud',
         desc: "Je m'appelle Praveen, je suis guide francophone diplômé. Je suis passionné par mon métier : faire découvrir ma terre natale à travers mes yeux, une terre magique et fascinante. Je travaille dans le tourisme depuis 2014 et j'ai appris le français à l'Alliance Française de Pondichéry.",
         quote: "« Les gens, les couleurs, les rites et la nourriture : en vous laissant surprendre, vous découvrirez une population d'une générosité unique. »",
-        image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/a07bc3a2-3ec0-4c82-a583-ba5e61f3a911.jpg',
+        image: '/uploads/users/a07bc3a2-3ec0-4c82-a583-ba5e61f3a911_20261220_036dbd.jpg',
         objectPosition: 'center 25%'
       },
       {
@@ -182,7 +182,7 @@ export const defaultPagesData = {
         specialty: "Rajasthan, Amritsar, Centre de l'Inde, Inde du Sud & Bénares",
         desc: "Je suis Raj, je parle français et travaille comme guide francophone depuis 2015. Mon leitmotiv est de tout mettre en œuvre pour vous faire rêver, vivre des expériences inoubliables et ressentir des émotions intenses lors de vos voyages.",
         quote: "« Tout mettre en œuvre pour transformer votre circuit en un souvenir gravé à jamais dans votre mémoire. »",
-        image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/Raj-Guide-francophone-en-Inde.jpg',
+        image: '/uploads/users/raj-guide-francophone-en-inde_20261220_a8db83.jpg',
         objectPosition: 'bottom center'
       },
       {
@@ -192,7 +192,7 @@ export const defaultPagesData = {
         specialty: 'Rajasthan, Taj Mahal, Varanasi, Gujarat, Karnataka & Kerala',
         desc: "Bonjour les amis ! Je suis un jeune et dynamique guide touristique français en Inde, originaire du Rajasthan avec 10 ans d'expérience. Spécialiste du patrimoine et des visites culturelles et historiques, j'aime transmettre mes connaissances avec enthousiasme.",
         quote: "« Venez découvrir l'Inde authentique avec les yeux et le cœur des locaux. »",
-        image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/08/Kapil-guide-francophone-en-Inde.jpg',
+        image: '/uploads/users/kapil-guide-francophone-en-inde_20261220_0a0d62.jpg',
         objectPosition: 'bottom center'
       },
       {
@@ -202,7 +202,7 @@ export const defaultPagesData = {
         specialty: 'Jodhpur, Transferts, Hôtels & Assistance 24/7',
         desc: "Originaire de Jodhpur, j'ai étudié les arts à l'Université de Jodhpur puis passé deux ans à l'Alliance Française de Delhi. Je suis responsable des réservations d'hôtels, des guides, des véhicules et des transferts sur le terrain.",
         quote: "« Il est temps de vivre la vie que tu t'es imaginée » – Henry James.",
-        image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/09/Vikram-Agence-de-voyage-en-Inde.jpg',
+        image: '/uploads/users/vikram-agence-de-voyage-en-inde_20261220_db7c04.jpg',
         objectPosition: 'center 25%'
       },
       {
@@ -212,7 +212,7 @@ export const defaultPagesData = {
         specialty: 'Gestion financière, Comptabilité & Facturation',
         desc: "Responsable de la comptabilité et des factures au sein de l'agence. Passionné par les randonnées en montagne et les paysages d'altitude, mes récents voyages m'ont conduit dans l'Himachal Pradesh et à Rishikesh.",
         quote: "« Une gestion rigoureuse et transparente au service d'un séjour parfait. »",
-        image: '/images/image-8.jpg',
+        image: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
         objectPosition: 'center'
       },
       {
@@ -222,7 +222,7 @@ export const defaultPagesData = {
         specialty: 'Rajasthan, Gujarat, Centre de l\'Inde, Agra & Bénares',
         desc: "Je suis Om, je travaille comme chauffeur privé pour Jodhpur Voyage depuis 8 ans. J'ai accompagné de très nombreux voyageurs français à travers le Rajasthan, le Gujarat, Madhya Pradesh et Bénares en toute sécurité.",
         quote: "« Conduite prudente, ponctualité et attention de chaque instant pour nos voyageurs. »",
-        image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/09/Om-Chauffeur-en-Inde.jpg',
+        image: '/uploads/users/om-chauffeur-en-inde_20261220_b894b9.jpg',
         objectPosition: 'bottom center'
       },
       {
@@ -232,7 +232,7 @@ export const defaultPagesData = {
         specialty: 'Punjab, Himachal, Uttarakhand, Vallée du Spiti & Kinnaur',
         desc: "Je suis Monu, chauffeur pour Jodhpur Voyage depuis 10 ans. Je suis le spécialiste des routes de montagne du Nord : Punjab, Himachal Pradesh, Uttarakhand, vallée du Spiti et Kinnaur.",
         quote: "« Une parfaite maîtrise des routes de montagne pour des circuits hors des sentiers battus. »",
-        image: 'https://www.jodhpurvoyage.com/wp-content/uploads/2025/09/Monu-voyage-avec-chauffeur-en-Inde.jpg',
+        image: '/uploads/users/monu-voyage-avec-chauffeur-en-inde_20261220_f1daa6.jpg',
         objectPosition: 'center 25%'
       }
     ],
@@ -252,7 +252,7 @@ export const defaultPagesData = {
     title: 'Circuits Accompagnés',
     menuGroup: 'inspiration',
     hero: {
-      bgImage: '/images/image-9.jpg',
+      bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
       badge: 'Voyage Guidé en Toute Sérénité',
       badgeIcon: 'fas fa-route',
       title: 'Circuits Accompagnés en Inde & Népal',
@@ -264,7 +264,7 @@ export const defaultPagesData = {
       paragraph1: "Nos circuits accompagnés combinent la découverte des grands monuments incontournables (Taj Mahal, Fort Mehrangarh de Jodhpur, Palais de Jaipur) et l'exploration de villages authentiques.",
       paragraph2: "Votre guide francophone vous plonge dans l'histoire passionnante des Maharajas, vous décrypte les rituels et vous protège des tracas du quotidien.",
       paragraph3: "Profitez d'un véhicule privé climatisé spacieux avec chauffeur dédié tout au long du séjour.",
-      image: '/images/slide4-300x176.jpg'
+      image: '/uploads/general/slide4-300x176_20261220_467e44.jpg'
     },
     pillars: {
       subtitle: 'Formules & Avantages',
@@ -278,7 +278,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/Voyage-Jaisalmer.jpg',
+      bgImage: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg',
       title: 'Découvrez nos circuits vedettes ou demandez un devis',
       buttonText: 'Voir les Circuits Disponibles',
       buttonLink: '/tours'
@@ -290,7 +290,7 @@ export const defaultPagesData = {
     title: 'Culture & Safari',
     menuGroup: 'inspiration',
     hero: {
-      bgImage: '/images/image-6.jpg',
+      bgImage: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
       badge: 'Nature & Grands Espaces',
       badgeIcon: 'fas fa-paw',
       title: 'Voyages Culture & Safari en Inde',
@@ -302,7 +302,7 @@ export const defaultPagesData = {
       paragraph1: "L'Inde abrite les plus belles réserves naturelles au monde : le Parc National de Ranthambore au Rajasthan, le Parc de Chitwan au Népal, et les sanctuaires d’oiseaux de Keoladeo.",
       paragraph2: "Nos itinéraires Culture & Safari vous permettent de visiter les plus beaux forts du Rajasthan le matin et de partir en jeep safari 4x4 au coucher du soleil à la recherche du tigre majestueux.",
       paragraph3: "Une aventure captivante idéale pour les couples, les passionnés de photographie et les familles.",
-      image: '/images/Voyage-Jaisalmer.jpg'
+      image: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg'
     },
     pillars: {
       subtitle: 'Parcs & Réserves',
@@ -316,7 +316,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-12.jpg',
+      bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
       title: 'Prêt à vivre l’émotion d’un safari en Inde ?',
       buttonText: 'Demander un Programme Safari',
       buttonLink: '/voyage-sur-mesure'
@@ -328,7 +328,7 @@ export const defaultPagesData = {
     title: '+ de 10 personnes - Voyages de Groupe',
     menuGroup: 'inspiration',
     hero: {
-      bgImage: '/images/slide4-300x176.jpg',
+      bgImage: '/uploads/general/slide4-300x176_20261220_467e44.jpg',
       badge: 'Groupes, Familles & Comités',
       badgeIcon: 'fas fa-users-cog',
       title: 'Voyages en Groupe & Familles Nombreuses (+10 pers.)',
@@ -340,7 +340,7 @@ export const defaultPagesData = {
       paragraph1: "Faire voyager 10 personnes ou plus requiert une logistique éprouvée : réservation de mini-bus ou autocars de luxe climatisés, chambres communicantes, repas de groupe adaptés et guides dédiés.",
       paragraph2: "Notre équipe locale gère chaque étape avec professionnalisme : accueil personnalisé dès l'aéroport de Delhi ou Mumbai, gestion des bagages et coordination quotidienne.",
       paragraph3: "Bénéficiez de conditions tarifaires avantageuses et de facilités de réservation pour vos membres.",
-      image: '/images/image-9.jpg'
+      image: '/uploads/gallery/image-9_20261220_7ff891.jpg'
     },
     pillars: {
       subtitle: 'Prestations Groupe',
@@ -354,7 +354,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-8.jpg',
+      bgImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
       title: 'Parlez-nous de votre projet de voyage en groupe',
       buttonText: 'Demander un Devis Groupe',
       buttonLink: '/contact'
@@ -366,7 +366,7 @@ export const defaultPagesData = {
     title: 'Toutes les Inspirations de Voyage',
     menuGroup: 'inspiration',
     hero: {
-      bgImage: '/images/slide8-300x176.jpg',
+      bgImage: '/uploads/general/slide8-300x176_20261220_84f7f9.jpg',
       badge: 'Inspirations & Idées de Séjour',
       badgeIcon: 'fas fa-lightbulb',
       title: 'Toutes nos Idées & Inspirations de Voyage',
@@ -378,7 +378,7 @@ export const defaultPagesData = {
       paragraph1: "Que vous rêviez d'un séjour bien-être et ayurvéda au Kerala, d'une immersion spirituelle sur les ghâts de Varanasi, d'une lune de miel romantique dans les palais d'Udaipur ou d'un trek dans l'Himalaya népalais, tout est possible.",
       paragraph2: "Nos conseillers francophones sont à votre écoute pour traduire vos aspirations en un itinéraire parfaitement équilibré.",
       paragraph3: "Découvrez nos thématiques populaires et commencez à rêver dès aujourd'hui.",
-      image: '/images/image-12.jpg'
+      image: '/uploads/gallery/image-12_20261220_dc5d10.jpg'
     },
     pillars: {
       subtitle: 'Thématiques Phares',
@@ -392,7 +392,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-9.jpg',
+      bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
       title: 'Créons ensemble votre voyage personnalisé',
       buttonText: 'Demander un Devis Gratuit',
       buttonLink: '/voyage-sur-mesure'
@@ -407,7 +407,7 @@ export const defaultPagesData = {
     title: "Visa pour l'Inde & Népal",
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-6.jpg',
+      bgImage: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
       badge: 'Formalités & Démarches',
       badgeIcon: 'fas fa-id-card',
       title: "Visa pour l'Inde & Népal : Procédures & E-Visa",
@@ -419,7 +419,7 @@ export const defaultPagesData = {
       paragraph1: "Le visa touristique est obligatoire pour entrer en Inde. Le gouvernement indien a mis en place une procédure 100% en ligne (e-Tourist Visa) très pratique. Le site officiel officiel pour effectuer votre demande est : https://indianvisaonline.gov.in/visa/tvoa.html.",
       paragraph2: "Vous avez le choix entre 3 formules de visa électronique : le e-Visa 1 an (recommandé, multiples entrées jusqu'à 90 jours consécutifs par séjour), le e-Visa 30 jours haute saison (juillet à mars) et le e-Visa 30 jours basse saison (avril à juin).",
       paragraph3: "Pour le Népal, le visa s'obtient directement à l'arrivée à l'aéroport international de Katmandou ou aux postes frontières terrestres sur présentation de votre passeport valide au moins 6 mois.",
-      image: '/images/slide4-300x176.jpg'
+      image: '/uploads/general/slide4-300x176_20261220_467e44.jpg'
     },
     pillars: {
       subtitle: 'Les 4 Étapes Clés',
@@ -433,7 +433,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-12.jpg',
+      bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
       title: 'Besoin d’aide pour vos démarches de visa ?',
       buttonText: 'Contacter Notre Équipe',
       buttonLink: '/contact'
@@ -445,7 +445,7 @@ export const defaultPagesData = {
     title: 'Quand Partir en Inde & Népal',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-12.jpg',
+      bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
       badge: 'Saisons & Meilleure Période',
       badgeIcon: 'fas fa-calendar-alt',
       title: 'Quand Partir en Inde & au Népal ?',
@@ -457,7 +457,7 @@ export const defaultPagesData = {
       paragraph1: "L'Inde bénéficie d'une météo exceptionnellement clémente et ensoleillée durant l'hiver européen. Les mois de novembre, décembre, janvier, février et mars sont parfaits pour visiter le Rajasthan, Delhi, Agra, Bénarès et l'Inde du Sud.",
       paragraph2: "Au printemps (avril et mai), la chaleur augmente progressivement : c'est la période la plus propice pour observer les tigres dans les parcs nationaux (Ranthambore) car les animaux se rassemblent autour des points d'eau.",
       paragraph3: "En été (juin à septembre), alors que la mousson arrose la péninsule, les vallées himalayennes du Ladakh, de Zanskar et du Cachemire s'ouvrent avec des ciels d'azur et des températures très agréables.",
-      image: '/images/Voyage-Jaisalmer.jpg'
+      image: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg'
     },
     pillars: {
       subtitle: 'Les 4 Saisons',
@@ -471,7 +471,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-8.jpg',
+      bgImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
       title: 'Planifiez vos dates avec un conseiller local',
       buttonText: 'Créer Mon Voyage Sur Mesure',
       buttonLink: '/voyage-sur-mesure'
@@ -483,7 +483,7 @@ export const defaultPagesData = {
     title: 'Climat & Météo en Inde',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-9.jpg',
+      bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
       badge: 'Météorologie & Conseils Bagages',
       badgeIcon: 'fas fa-sun',
       title: 'Climat, Météo & Que Mettre dans sa Valise',
@@ -495,7 +495,7 @@ export const defaultPagesData = {
       paragraph1: "Avec plus de 3,2 millions de kilomètres carrés, l'Inde s'étend des neiges éternelles de l'Himalaya aux lagunes tropicales de l'Océan Indien. Les écarts thermiques peuvent être importants, notamment au Rajasthan entre le jour et la nuit.",
       paragraph2: "Privilégiez des vêtements amples, respirants et en coton léger. Pour les soirées d'hiver (décembre-janvier) au Rajasthan et dans le désert, prévoyez une polaire ou une doudoune légère.",
       paragraph3: "Dans les temples et lieux de culte, les épaules et genoux doivent être couverts, et les chaussures retirées à l'entrée.",
-      image: '/images/image-6.jpg'
+      image: '/uploads/gallery/image-6_20261220_b10bcb.jpg'
     },
     pillars: {
       subtitle: 'Trousseau Idéal',
@@ -509,7 +509,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/slide4-300x176.jpg',
+      bgImage: '/uploads/general/slide4-300x176_20261220_467e44.jpg',
       title: 'Des questions sur la météo de votre séjour ?',
       buttonText: 'Demander à Notre Équipe',
       buttonLink: '/contact'
@@ -521,7 +521,7 @@ export const defaultPagesData = {
     title: 'Santé, Vaccins & Hygiène',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-6.jpg',
+      bgImage: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
       badge: 'Santé & Prévention',
       badgeIcon: 'fas fa-heartbeat',
       title: 'Santé, Vaccins & Conseils d’Hygiène en Inde',
@@ -533,7 +533,7 @@ export const defaultPagesData = {
       paragraph1: "Aucun vaccin n'est strictement obligatoire pour entrer en Inde (sauf la fièvre jaune en cas de provenance d'un pays endémique). Les vaccins universels (DTP, Hépatite A et B) sont vivement conseillés.",
       paragraph2: "La règle d'or en Inde concerne l'eau et la nourriture : ne consommez que de l'eau capsulée scellée, évitez les glaçons artisanaux et privilégiez les plats cuits et servis bien chauds.",
       paragraph3: "Nos hôtels et restaurants partenaires sont rigoureusement sélectionnés pour leurs normes d'hygiène irréprochables.",
-      image: '/images/image-12.jpg'
+      image: '/uploads/gallery/image-12_20261220_dc5d10.jpg'
     },
     pillars: {
       subtitle: 'Règles Simples',
@@ -547,7 +547,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-9.jpg',
+      bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
       title: 'Nos conseillers répondent à toutes vos questions médicales',
       buttonText: 'Nous Écrire',
       buttonLink: '/contact'
@@ -559,7 +559,7 @@ export const defaultPagesData = {
     title: 'Monnaie, Change & Budget',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-12.jpg',
+      bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
       badge: 'Devise & Pourboires',
       badgeIcon: 'fas fa-coins',
       title: 'Monnaie, Change, Cartes Bancaires & Pourboires',
@@ -571,7 +571,7 @@ export const defaultPagesData = {
       paragraph1: "La monnaie officielle est la Roupie Indienne (INR). L'importation et l'exportation de roupies sont réglementées : vous changerez vos Euros ou retirerez des roupies une fois sur place.",
       paragraph2: "Les cartes bancaires (Visa, Mastercard) sont acceptées dans tous les grands hôtels, boutiques d'artisanat et restaurants de qualité. Pour les petites dépenses, souvenirs et pourboires, gardez toujours du liquide en petites coupures (100, 200, 500 INR).",
       paragraph3: "Les distributeurs automatiques (ATM / Guichets) sont nombreux dans toutes les villes d'Inde (Delhi, Jaipur, Jodhpur, Udaipur, etc.).",
-      image: '/images/image-9.jpg'
+      image: '/uploads/gallery/image-9_20261220_7ff891.jpg'
     },
     pillars: {
       subtitle: 'Conseils Pratiques',
@@ -585,7 +585,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-8.jpg',
+      bgImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
       title: 'Demandez un devis tout inclus sans mauvaise surprise',
       buttonText: 'Devis Gratuit Personnalisé',
       buttonLink: '/voyage-sur-mesure'
@@ -597,7 +597,7 @@ export const defaultPagesData = {
     title: 'Transports & Chauffeur Privé',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-9.jpg',
+      bgImage: '/uploads/gallery/image-9_20261220_7ff891.jpg',
       badge: 'Mobilité & Sérénité',
       badgeIcon: 'fas fa-car-side',
       title: 'Transports, Voiture avec Chauffeur & Trains en Inde',
@@ -609,7 +609,7 @@ export const defaultPagesData = {
       paragraph1: "La circulation en Inde est légendaire : vaches sacrées, rickshaws, piétons et camions colorés partagent la chaussée. Avoir son propre chauffeur privé expérimenté et prudent est le meilleur moyen de voyager en toute sécurité et sans stress.",
       paragraph2: "Votre chauffeur vient vous chercher à votre hôtel chaque matin, veille sur vos bagages durant les arrêts visites et vous conseille les meilleurs arrêts chai (thé) et restaurants d'étape propres.",
       paragraph3: "Tous nos véhicules sont récents, climatisés, parfaitement entretenus et équipés de ceintures de sécurité à l'avant comme à l'arrière.",
-      image: '/images/slide4-300x176.jpg'
+      image: '/uploads/general/slide4-300x176_20261220_467e44.jpg'
     },
     pillars: {
       subtitle: 'Notre Flotte',
@@ -623,7 +623,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/Voyage-Jaisalmer.jpg',
+      bgImage: '/uploads/general/voyage-jaisalmer_20261220_791377.jpg',
       title: 'Réservez votre chauffeur privé francophone au Rajasthan',
       buttonText: 'Demander un Tarif Chauffeur',
       buttonLink: '/contact'
@@ -635,7 +635,7 @@ export const defaultPagesData = {
     title: 'Conseils Pratiques & Coutumes',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-12.jpg',
+      bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
       badge: 'Coutumes & Savoir-Vivre',
       badgeIcon: 'fas fa-lightbulb',
       title: 'Conseils Pratiques, Usages & Savoir-Vivre en Inde',
@@ -647,7 +647,7 @@ export const defaultPagesData = {
       paragraph1: "L'Inde est un pays d'une immense hospitalité où l'invité est traditionnellement considéré comme un envoyé des dieux (« Atithi Devo Bhava »). Quelques gestes simples vous ouvriront tous les cœurs.",
       paragraph2: "La salutation traditionnelle est le « Namasté », les deux paumes jointes devant la poitrine avec une légère inclinaison de la tête. Utilisez toujours votre main droite pour donner, recevoir de l'argent ou manger.",
       paragraph3: "Demandez toujours poliment l'accord des personnes avant de les prendre en photo, en particulier les femmes, moines et sadhus.",
-      image: '/images/image-6.jpg'
+      image: '/uploads/gallery/image-6_20261220_b10bcb.jpg'
     },
     pillars: {
       subtitle: 'Les Bons Réflexes',
@@ -661,7 +661,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-8.jpg',
+      bgImage: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
       title: 'Préparez votre voyage en toute tranquillité',
       buttonText: 'Nous Poser une Question',
       buttonLink: '/contact'
@@ -673,7 +673,7 @@ export const defaultPagesData = {
     title: 'Questions Fréquentes (FAQ)',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-6.jpg',
+      bgImage: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
       badge: 'Foire Aux Questions',
       badgeIcon: 'fas fa-question-circle',
       title: 'Questions Fréquentes (FAQ) Voyage en Inde',
@@ -685,7 +685,7 @@ export const defaultPagesData = {
       paragraph1: "Partir en Inde suscite souvent de nombreuses questions légitimes : sécurité des femmes seules, qualité de la nourriture, démarches d'assurance, pourboires, ou déroulement des journées.",
       paragraph2: "Notre équipe locale francophone a compilé pour vous les réponses transparentes et détaillées basées sur plus de 20 ans d'accueil de voyageurs français, suisses, belges et canadiens.",
       paragraph3: "Si une question reste sans réponse, n'hésitez pas à nous contacter directement par email ou WhatsApp 7j/7.",
-      image: '/images/image-9.jpg'
+      image: '/uploads/gallery/image-9_20261220_7ff891.jpg'
     },
     pillars: {
       subtitle: 'Top Questions',
@@ -699,7 +699,7 @@ export const defaultPagesData = {
       ]
     },
     cta: {
-      bgImage: '/images/image-12.jpg',
+      bgImage: '/uploads/gallery/image-12_20261220_dc5d10.jpg',
       title: 'Une question spécifique ? Parlons-en directement',
       buttonText: 'Contacter un Conseiller',
       buttonLink: '/contact'
@@ -711,7 +711,7 @@ export const defaultPagesData = {
     title: 'Infos Pratiques & Conseils de Voyage',
     menuGroup: 'infos',
     hero: {
-      bgImage: '/images/image-6.jpg',
+      bgImage: '/uploads/gallery/image-6_20261220_b10bcb.jpg',
       badge: 'Infos Pratiques',
       badgeIcon: 'fas fa-info-circle',
       title: 'Infos Pratiques & Conseils de Voyage',

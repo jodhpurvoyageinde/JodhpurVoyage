@@ -149,7 +149,7 @@ const Home = () => {
 
   const displayCarouselData = dynamicDestinations.map((d) => ({
     name: d.name || d.title,
-    image: d.image || '/images/dest-rajasthan.jpg',
+    image: d.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
     link: d.customUrl || `/category/${d.slug}`
   }));
 
@@ -311,7 +311,7 @@ const Home = () => {
           id: d._id || slug,
           category,
           title: d.name || d.title,
-          image: d.image || '/images/dest-rajasthan.jpg',
+          image: d.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
           link: d.customUrl || `/category/${slug}`,
           desc: d.shortDescription || d.tagline || d.excerpt || 'Découvrez cette magnifique destination avec Jodhpur Voyage.'
         };
@@ -343,7 +343,7 @@ const Home = () => {
                   src={slide.image} 
                   alt={slide.title} 
                   className="hero-slide-bg" 
-                  onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                  onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                 />
                 <div className="hero-slide-overlay"></div>
                 <div className="container hero-slide-content">
@@ -462,9 +462,9 @@ const Home = () => {
               {displayCarouselData.map((dest, idx) => (
                 <Link key={idx} to={dest.link} className="destination-card">
                   <img 
-                    src={dest.image || '/images/dest-rajasthan.jpg'} 
+                    src={dest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
                     alt={dest.name} 
-                    onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                   />
                   <div className="destination-card-overlay">
                     <h3 className="destination-card-title">{dest.name}</h3>
@@ -564,12 +564,12 @@ const Home = () => {
           <div className="welcome-collage-wrap">
             <div className="welcome-collage">
               <div className="collage-main-frame">
-                <img src="/images/jodhpur-fort-blue-city.jpg" alt="Mehrangarh Fort & Blue City Jodhpur" className="collage-img-main" />
+                <img src="/uploads/general/jodhpur-fort-blue-city_20261220_8b0f90.jpg" alt="Mehrangarh Fort & Blue City Jodhpur" className="collage-img-main" />
                 <div className="collage-img-overlay"></div>
               </div>
 
               <div className="collage-secondary-frame">
-                <img src="/images/dest-tajmahal.jpg" alt="Taj Mahal Agra" className="collage-img-secondary" />
+                <img src="/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg" alt="Taj Mahal Agra" className="collage-img-secondary" />
               </div>
 
               <div className="collage-badge-experience">
@@ -609,7 +609,7 @@ const Home = () => {
             <div className="tours-grid">
               {displayPopularTours.map((tour, idx) => {
                 const tourSlug = tour.slug || tour.customUrl || tour._id;
-                const tourImage = tour.image || '/images/image-6.jpg';
+                const tourImage = tour.image || '/uploads/gallery/image-6_20261220_b10bcb.jpg';
                 const rawBadge = tour.badge || 'Populaire';
                 const tourBadge = rawBadge.trim().toLowerCase() === 'popular' ? 'Populaire' : rawBadge;
                 const tourDuration = tour.duration || '14 Jours / 13 Nuits';
@@ -623,7 +623,7 @@ const Home = () => {
                       <img 
                         src={tourImage} 
                         alt={tourTitle} 
-                        onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                        onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                       />
                       <span className="tour-card-badge">{tourBadge}</span>
                       <div className="tour-card-duration">
@@ -673,9 +673,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/images/dest-rajasthan.jpg" 
+                src="/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg" 
                 alt="Rajasthan" 
-                onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -696,9 +696,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/images/dest-gujarat.jpg" 
+                src="/uploads/destinations/dest-gujarat_20261220_4ccea5.png" 
                 alt="Gujarat" 
-                onError={(e) => { e.currentTarget.src = '/images/dest-gujarat.jpg'; }}
+                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-gujarat_20261220_4ccea5.png'; }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -719,9 +719,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/images/dest-karnataka.jpg" 
+                src="/uploads/destinations/dest-karnataka_20261220_e67814.jpg" 
                 alt="Karnataka" 
-                onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -742,9 +742,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/images/dest-ladakh.jpg" 
+                src="/uploads/destinations/dest-ladakh_20261220_76cf26.jpg" 
                 alt="Ladakh" 
-                onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -765,9 +765,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/images/dest-kerala.jpg" 
+                src="/uploads/destinations/dest-kerala_20261220_4dddbe.jpg" 
                 alt="Inde du Sud" 
-                onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -805,7 +805,7 @@ const Home = () => {
             <div className="tours-grid">
               {displayRecentTours.map((item, idx) => {
                 const itemSlug = item.slug || item.customUrl || item._id;
-                const itemImage = item.image || '/images/dest-gujarat.jpg';
+                const itemImage = item.image || '/uploads/destinations/dest-gujarat_20261220_4ccea5.png';
                 const itemLocation = item.location || item.region || 'Circuit Vedette';
                 const itemIcon = item.icon || 'fa-star';
                 const itemTitle = item.title || 'Circuit Spécial';
@@ -817,7 +817,7 @@ const Home = () => {
                       <img 
                         src={itemImage} 
                         alt={itemTitle} 
-                        onError={(e) => { e.currentTarget.src = '/images/dest-gujarat.jpg'; }}
+                        onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-gujarat_20261220_4ccea5.png'; }}
                       />
                     </Link>
                     <div className="tour-card-body">
@@ -860,9 +860,9 @@ const Home = () => {
             {featuredBlog && (
               <div className="editorial-card blog-featured-card">
                 <img 
-                  src={featuredBlog.coverImage || featuredBlog.image || '/images/Voyage-Jaisalmer.jpg'} 
+                  src={featuredBlog.coverImage || featuredBlog.image || '/uploads/general/voyage-jaisalmer_20261220_791377.jpg'} 
                   alt={featuredBlog.title}
-                  onError={(e) => { e.currentTarget.src = '/images/Voyage-Jaisalmer.jpg'; }}
+                  onError={(e) => { e.currentTarget.src = '/uploads/general/voyage-jaisalmer_20261220_791377.jpg'; }}
                 />
                 <div className="editorial-card-overlay">
                   <span className="badge badge-primary blog-featured-badge">
@@ -884,9 +884,9 @@ const Home = () => {
               <div className="tour-card" key={blog._id || blog.slug || idx}>
                 <div className="tour-card-image-wrap tour-card-image-sm">
                   <img 
-                    src={blog.coverImage || blog.image || '/images/image-8.jpg'} 
+                    src={blog.coverImage || blog.image || '/uploads/gallery/image-8_20261220_e7bb77.jpg'} 
                     alt={blog.title}
-                    onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                   />
                 </div>
                 <div className="tour-card-body">
@@ -1007,9 +1007,9 @@ const Home = () => {
                   style={{ textDecoration: 'none' }}
                 >
                   <img 
-                    src={region.image || '/images/dest-rajasthan.jpg'} 
+                    src={region.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
                     alt={region.title} 
-                    onError={(e) => { e.currentTarget.src = '/images/dest-rajasthan.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
                   />
                   <div className="editorial-card-overlay">
                     <h3 className="editorial-card-title region-card-title">{region.title}</h3>
@@ -1028,7 +1028,7 @@ const Home = () => {
           10. CALL TO ACTION BANNER
           ========================================================================= */}
       <section className="cta-banner-section">
-        <img src="/images/image-9.jpg" alt="CTA Background" className="cta-bg-image" />
+        <img src="/uploads/gallery/image-9_20261220_7ff891.jpg" alt="CTA Background" className="cta-bg-image" />
         <div className="container cta-content">
           <h2 className="cta-title">Votre voyage en Inde commence ici</h2>
           <p className="cta-description">

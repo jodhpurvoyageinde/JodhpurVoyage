@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 const getTourImages = (tour) => {
-  if (!tour) return ['/images/dest-rajasthan.jpg'];
+  if (!tour) return ['/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'];
   const list = [];
 
   // 1. Gather images from tour.gallery (admin-managed slider images)
@@ -28,40 +28,40 @@ const getTourImages = (tour) => {
   const curatedLibrary = [];
   if (contextText.includes('ladakh') || contextText.includes('tibet') || contextText.includes('leh') || contextText.includes('himalaya')) {
     curatedLibrary.push(
-      '/images/dest-ladakh.jpg',
-      '/images/dest-himachal.jpg',
-      '/images/image-9.jpg',
-      '/images/dest-nepal.jpg',
-      '/images/travel-to-india.jpg'
+      '/uploads/destinations/dest-ladakh_20261220_76cf26.jpg',
+      '/uploads/destinations/dest-himachal_20261220_3bfa19.jpg',
+      '/uploads/gallery/image-9_20261220_7ff891.jpg',
+      '/uploads/destinations/dest-nepal_20261220_becf9c.jpg',
+      '/uploads/general/travel-to-india_20261220_989250.jpg'
     );
   } else if (contextText.includes('kerala') || contextText.includes('sud') || contextText.includes('alleppey') || contextText.includes('munnar')) {
     curatedLibrary.push(
-      '/images/dest-kerala.jpg',
-      '/images/dest-karnataka.jpg',
-      '/images/image-12.jpg',
-      '/images/dest-goa.jpg'
+      '/uploads/destinations/dest-kerala_20261220_4dddbe.jpg',
+      '/uploads/destinations/dest-karnataka_20261220_e67814.jpg',
+      '/uploads/gallery/image-12_20261220_dc5d10.jpg',
+      '/uploads/destinations/dest-goa_20261220_47eb26.jpg'
     );
   } else if (contextText.includes('varanasi') || contextText.includes('bénarès') || contextText.includes('benares') || contextText.includes('gange')) {
     curatedLibrary.push(
-      '/images/dest-varanasi.jpg',
-      '/images/dest-tajmahal.jpg',
-      '/images/image-6.jpg',
-      '/images/image-8.jpg'
+      '/uploads/destinations/dest-varanasi_20261220_961c81.jpg',
+      '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg',
+      '/uploads/gallery/image-6_20261220_b10bcb.jpg',
+      '/uploads/gallery/image-8_20261220_e7bb77.jpg'
     );
   } else if (contextText.includes('gujarat') || contextText.includes('kutch')) {
     curatedLibrary.push(
-      '/images/dest-gujarat.jpg',
-      '/images/dest-rajasthan.jpg',
-      '/images/Voyage-Jaisalmer.jpg'
+      '/uploads/destinations/dest-gujarat_20261220_4ccea5.png',
+      '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
+      '/uploads/general/voyage-jaisalmer_20261220_791377.jpg'
     );
   } else {
     curatedLibrary.push(
-      '/images/dest-rajasthan.jpg',
-      '/images/dest-tajmahal.jpg',
-      '/images/dest-jodhpur.jpg',
-      '/images/jaipur-travel.jpg',
-      '/images/Voyage-Jaisalmer.jpg',
-      '/images/image-7.jpg'
+      '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg',
+      '/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg',
+      '/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg',
+      '/uploads/general/jaipur-travel_20261220_3af9b3.jpg',
+      '/uploads/general/voyage-jaisalmer_20261220_791377.jpg',
+      '/uploads/gallery/image-7_20261220_951c06.jpg'
     );
   }
 
@@ -71,7 +71,7 @@ const getTourImages = (tour) => {
     }
   });
 
-  return list.length > 0 ? list : ['/images/dest-rajasthan.jpg'];
+  return list.length > 0 ? list : ['/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'];
 };
 
 const TourImageSlider = ({ tour }) => {
@@ -197,7 +197,7 @@ const TourImageSlider = ({ tour }) => {
           src={activeImage}
           alt={tour?.title || 'Circuit'}
           onError={(e) => {
-            e.currentTarget.src = '/images/dest-rajasthan.jpg';
+            e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg';
           }}
           style={{
             width: '100%',
@@ -363,7 +363,7 @@ const TourImageSlider = ({ tour }) => {
                   src={img}
                   alt={`Vignette ${idx + 1}`}
                   onError={(e) => {
-                    e.currentTarget.src = '/images/dest-rajasthan.jpg';
+                    e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg';
                   }}
                   style={{
                     width: '100%',

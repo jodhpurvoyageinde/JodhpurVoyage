@@ -6,7 +6,7 @@ import { fetchAdminReviews, updateReview, deleteReview, createAdminReview } from
 
 const DEFAULT_REVIEW_FORM = {
   heading: '',
-  image: '/images/image-8.jpg',
+  image: '/uploads/gallery/image-8_20261220_e7bb77.jpg',
   shortDescription: '',
   longDescription: '',
   status: 'approved'
@@ -93,7 +93,7 @@ const AdminReviews = () => {
     setCurrentId(review._id || review.id);
     setFormData({
       heading: review.heading || review.title || review.tourTitle || '',
-      image: review.image || review.img || '/images/image-8.jpg',
+      image: review.image || review.img || '/uploads/gallery/image-8_20261220_e7bb77.jpg',
       shortDescription: review.shortDescription || review.excerpt || '',
       longDescription: review.longDescription || review.comment || review.excerpt || '',
       status: review.status || 'approved'
@@ -133,8 +133,8 @@ const AdminReviews = () => {
       const payload = {
         heading: formData.heading,
         title: formData.heading,
-        image: formData.image || '/images/image-8.jpg',
-        img: formData.image || '/images/image-8.jpg',
+        image: formData.image || '/uploads/gallery/image-8_20261220_e7bb77.jpg',
+        img: formData.image || '/uploads/gallery/image-8_20261220_e7bb77.jpg',
         shortDescription: formData.shortDescription,
         excerpt: formData.shortDescription,
         longDescription: formData.longDescription,
@@ -243,7 +243,7 @@ const AdminReviews = () => {
               <tbody>
                 {reviews.map((r) => {
                   const rId = r._id || r.id;
-                  const imgSrc = r.image || r.img || '/images/image-8.jpg';
+                  const imgSrc = r.image || r.img || '/uploads/gallery/image-8_20261220_e7bb77.jpg';
                   const headingText = r.heading || r.title || r.tourTitle || 'Commentaire';
                   const shortDescText = r.shortDescription || r.excerpt || '';
                   const longDescText = r.longDescription || r.comment || '';
@@ -253,7 +253,7 @@ const AdminReviews = () => {
                       <td>
                         <img 
                           src={imgSrc} 
-                          onError={(e) => { e.currentTarget.src = '/images/image-8.jpg'; }}
+                          onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
                           alt={headingText} 
                           style={{ width: '50px', height: '50px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #E2E8F0' }}
                         />
