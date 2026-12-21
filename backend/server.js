@@ -112,7 +112,7 @@ if (API_PREFIX !== '/api') {
 }
 
 // Root API info
-app.get('/', (req, res) => {
+const apiInfoHandler = (req, res) => {
   res.json({
     message: 'Bienvenue sur l’API Jodhpur Voyage',
     version: '1.0.0',
@@ -120,7 +120,13 @@ app.get('/', (req, res) => {
     documentation: `${API_PREFIX}/health`,
     customUrlsEndpoint: `${API_PREFIX}/custom-urls`
   });
-});
+};
+
+app.get('/', apiInfoHandler);
+app.get(API_PREFIX, apiInfoHandler);
+if (API_PREFIX !== '/api') {
+  app.get('/api', apiInfoHandler);
+}
 
 // Global 404 Handler
 app.use((req, res, next) => {
