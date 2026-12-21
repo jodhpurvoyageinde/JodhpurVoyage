@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { fetchPageContent } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 const DEFAULT_QUI_SOMMES_NOUS = {
   hero: {
@@ -142,7 +143,7 @@ const QuiNousSommes = () => {
           HERO BANNER
           ========================================================================= */}
       <section className="about-hero-section" id="hero">
-        <img src={hero.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt="Qui Sommes Nous Banner" className="about-hero-bg" onError={(e) => { e.target.src = '/uploads/gallery/image-12_20261220_dc5d10.jpg'; }} />
+        <img src={getImageUrl(hero.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} alt="Qui Sommes Nous Banner" className="about-hero-bg" onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-12_20261220_dc5d10.jpg'); }} />
         <div className="container about-hero-content">
           <span className="hero-badge">
             <i className={hero.badgeIcon || 'fas fa-compass'}></i> {hero.badge || 'Notre Histoire & Nos Engagements'}
@@ -171,7 +172,7 @@ const QuiNousSommes = () => {
             </div>
 
             <div className="about-image-wrapper">
-              <img src={identity.image || '/uploads/gallery/image-9_20261220_7ff891.jpg'} alt="Jodhpur Voyage Architecture" className="about-image" onError={(e) => { e.target.src = '/uploads/gallery/image-9_20261220_7ff891.jpg'; }} />
+              <img src={getImageUrl(identity.image || '/uploads/gallery/image-9_20261220_7ff891.jpg')} alt="Jodhpur Voyage Architecture" className="about-image" onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-9_20261220_7ff891.jpg'); }} />
             </div>
           </div>
 
@@ -181,7 +182,7 @@ const QuiNousSommes = () => {
           <div className="founder-card" id="notre-philosophie">
             <div className="founder-grid">
               <div className="founder-img-col">
-                <img src={founder.photo || '/uploads/general/mr-singh_20261220_62c196.jpg'} alt={founder.name || 'Mr Singh'} className="founder-img" onError={(e) => { e.target.src = '/uploads/general/mr-singh_20261220_62c196.jpg'; }} />
+                <img src={getImageUrl(founder.photo || '/uploads/general/mr-singh_20261220_62c196.jpg')} alt={founder.name || 'Mr Singh'} className="founder-img" onError={(e) => { e.target.src = getImageUrl('/uploads/general/mr-singh_20261220_62c196.jpg'); }} />
                 <h3 className="founder-name">{founder.name || 'Mr Singh'}</h3>
                 <span className="founder-role">{founder.role || 'Fondateur & Interlocuteur Principal'}</span>
               </div>
@@ -246,7 +247,7 @@ const QuiNousSommes = () => {
           CTA BANNER
           ========================================================================= */}
       <section className="cta-banner-section">
-        <img src={cta.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg'} alt="CTA Background" className="cta-bg-image" onError={(e) => { e.target.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }} />
+        <img src={getImageUrl(cta.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg')} alt="CTA Background" className="cta-bg-image" onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }} />
         <div className="container cta-content">
           <h2 className="cta-title">{cta.title || 'Envie de réaliser le voyage de vos rêves en Inde ?'}</h2>
           <Link to={cta.buttonLink || '/voyage-sur-mesure'} className="btn btn-primary btn-lg">

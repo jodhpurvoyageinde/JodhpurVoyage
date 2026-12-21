@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { fetchDestinations } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 const mapDestinationCategory = (d) => {
   const reg = (d.region || '').toLowerCase();
@@ -113,8 +114,8 @@ const Destinations = () => {
       <SEO pageKey="destinations" />
       <section className="destinations-hero-section">
         <img
-          src="/uploads/general/voyage-jaisalmer_20261220_791377.jpg"
-          onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+          src={getImageUrl('/uploads/general/voyage-jaisalmer_20261220_791377.jpg')}
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
           alt="Destinations Banner"
           className="destinations-hero-bg"
         />
@@ -195,9 +196,9 @@ const Destinations = () => {
                 <div key={dest._id || dest.slug} className="tour-card" data-category={dest.category}>
                   <Link to={dest.link} className="tour-card-image-wrap" title={`Explorer ${dest.title}`}>
                     <img
-                      src={dest.image}
+                      src={getImageUrl(dest.image)}
                       alt={dest.title}
-                      onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                      onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                     />
                   </Link>
                   <div className="tour-card-body">
@@ -218,8 +219,8 @@ const Destinations = () => {
 
       <section className="cta-banner-section">
         <img
-          src="/uploads/gallery/image-9_20261220_7ff891.jpg"
-          onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+          src={getImageUrl('/uploads/gallery/image-9_20261220_7ff891.jpg')}
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
           alt="CTA Background"
           className="cta-bg-image"
         />

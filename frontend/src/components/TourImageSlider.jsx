@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { getImageUrl } from '../utils/imageHelper';
 
 const getTourImages = (tour) => {
   if (!tour) return ['/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'];
@@ -194,10 +195,10 @@ const TourImageSlider = ({ tour }) => {
       >
         <img
           key={currentIndex}
-          src={activeImage}
+          src={getImageUrl(activeImage)}
           alt={tour?.title || 'Circuit'}
           onError={(e) => {
-            e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg';
+            e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg');
           }}
           style={{
             width: '100%',
@@ -360,10 +361,10 @@ const TourImageSlider = ({ tour }) => {
                 aria-label={`Photo ${idx + 1}`}
               >
                 <img
-                  src={img}
+                  src={getImageUrl(img)}
                   alt={`Vignette ${idx + 1}`}
                   onError={(e) => {
-                    e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg';
+                    e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg');
                   }}
                   style={{
                     width: '100%',
@@ -421,7 +422,7 @@ const TourImageSlider = ({ tour }) => {
           </button>
 
           <img
-            src={activeImage}
+            src={getImageUrl(activeImage)}
             alt={tour?.title || 'Photo'}
             onClick={(e) => e.stopPropagation()}
             style={{

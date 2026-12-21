@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
 import { fetchAdminTours, updateTourGallery, uploadImage, uploadMultipleImages } from '../../services/api';
+import { getImageUrl } from '../../utils/imageHelper';
 
 const AdminItinerarySlider = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -330,9 +331,9 @@ const AdminItinerarySlider = () => {
                     }}
                   >
                     <img
-                      src={t.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
+                      src={getImageUrl(t.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')}
                       alt={t.title}
-                      onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                      onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                       style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -582,9 +583,9 @@ const AdminItinerarySlider = () => {
                       {/* Image Thumbnail */}
                       <div style={{ position: 'relative', width: '100%', height: '140px', background: '#0F172A' }}>
                         <img
-                          src={imgUrl}
+                          src={getImageUrl(imgUrl)}
                           alt={`Slide ${idx + 1}`}
-                          onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                         />
 
@@ -810,7 +811,7 @@ const AdminItinerarySlider = () => {
                     }}
                   >
                     <img
-                      src={sliderImages[previewIndex] || sliderImages[0]}
+                      src={getImageUrl(sliderImages[previewIndex] || sliderImages[0])}
                       alt="Preview"
                       style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
@@ -908,7 +909,7 @@ const AdminItinerarySlider = () => {
                             opacity: i === previewIndex ? 1 : 0.6
                           }}
                         >
-                          <img src={img} alt="Thumb" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img src={getImageUrl(img)} alt="Thumb" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         </div>
                       ))}
                     </div>

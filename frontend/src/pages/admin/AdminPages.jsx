@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
 import { fetchPageContent, updatePageContent, resetPageContent, uploadImage } from '../../services/api';
+import { getImageUrl } from '../../utils/imageHelper';
 
 const PAGE_GROUPS = [
   {
@@ -335,7 +336,7 @@ const AdminPages = () => {
                     }}
                   >
                     <div style={{ height: '80px', overflow: 'hidden', background: '#CBD5E1', position: 'relative' }}>
-                      <img src={p.image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
+                      <img src={getImageUrl(p.image)} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={(e) => { e.target.src = getImageUrl('/uploads/general/slide4-300x176_20261220_467e44.jpg'); }} />
                       {isSelected && (
                         <div style={{ position: 'absolute', top: '6px', right: '6px', background: '#0D9488', color: '#fff', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem' }}>
                           <i className="fas fa-check"></i>
@@ -414,7 +415,7 @@ const AdminPages = () => {
                 <label className="form-label" style={{ fontWeight: '600', fontSize: '0.85rem' }}>Hero Banner Background Image</label>
                 <div style={{ width: '100%', height: '180px', borderRadius: '10px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
                   <img
-                    src={pageData.hero?.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg'}
+                    src={getImageUrl(pageData.hero?.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg')}
                     alt="Hero Banner Preview"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
@@ -584,7 +585,7 @@ const AdminPages = () => {
                   <label className="form-label" style={{ fontWeight: '600', fontSize: '0.85rem' }}>Illustrative Image (Right)</label>
                   <div style={{ width: '100%', height: '260px', borderRadius: '12px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
                     <img
-                      src={pageData.identity?.image || '/uploads/gallery/image-9_20261220_7ff891.jpg'}
+                      src={getImageUrl(pageData.identity?.image || '/uploads/gallery/image-9_20261220_7ff891.jpg')}
                       alt="Illustration"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -741,7 +742,7 @@ const AdminPages = () => {
                 <div style={{ background: '#F8FAFC', padding: '16px', borderRadius: '12px', border: '1px solid #E2E8F0', textAlign: 'center' }}>
                   <div style={{ width: '120px', height: '120px', borderRadius: '50%', overflow: 'hidden', margin: '0 auto 12px', border: '3px solid #0D9488', position: 'relative' }}>
                     <img
-                      src={pageData.founder?.photo || '/uploads/general/mr-singh_20261220_62c196.jpg'}
+                      src={getImageUrl(pageData.founder?.photo || '/uploads/general/mr-singh_20261220_62c196.jpg')}
                       alt="Photo"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
@@ -852,7 +853,7 @@ const AdminPages = () => {
                     </button>
 
                     <div style={{ width: '100%', height: '140px', borderRadius: '8px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
-                      <img src={member.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={member.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img src={getImageUrl(member.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} alt={member.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
 
                     <div style={{ display: 'flex', gap: '6px', marginBottom: '10px' }}>
@@ -964,7 +965,7 @@ const AdminPages = () => {
                 <label className="form-label" style={{ fontWeight: '600', fontSize: '0.85rem' }}>Background Image</label>
                 <div style={{ width: '100%', height: '160px', borderRadius: '10px', overflow: 'hidden', background: '#CBD5E1', marginBottom: '10px', position: 'relative' }}>
                   <img
-                    src={pageData.cta?.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg'}
+                    src={getImageUrl(pageData.cta?.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg')}
                     alt="CTA Background"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />

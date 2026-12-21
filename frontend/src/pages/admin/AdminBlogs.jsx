@@ -3,6 +3,7 @@ import AdminLayout from '../../components/AdminLayout';
 import AdminImageUpload from '../../components/AdminImageUpload';
 import RichTextEditor from '../../components/RichTextEditor';
 import { fetchAdminBlogs, createBlog, updateBlog, deleteBlog } from '../../services/api';
+import { getImageUrl } from '../../utils/imageHelper';
 
 const slugify = (text) => {
   return (text || '')
@@ -237,9 +238,9 @@ const AdminBlogs = () => {
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                         <img 
-                          src={b.coverImage || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
+                          src={getImageUrl(b.coverImage || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} 
                           alt={b.title} 
-                          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
+                          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                           style={{ width: '56px', height: '42px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #E2E8F0' }} 
                         />
                         <div>

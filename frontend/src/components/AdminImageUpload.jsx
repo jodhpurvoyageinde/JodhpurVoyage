@@ -140,10 +140,10 @@ const AdminImageUpload = ({
               }}
             >
               <img
-                src={value}
+                src={getImageUrl(value)}
                 alt="Preview"
                 onError={(e) => {
-                  e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg';
+                  e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg');
                 }}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />

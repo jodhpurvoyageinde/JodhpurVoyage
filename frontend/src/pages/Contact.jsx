@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { sendContactMessage } from '../services/api';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -87,8 +88,8 @@ const Contact = () => {
       {/* HERO BANNER */}
       <section className="contact-hero-section">
         <img 
-          src="/uploads/general/voyage-jaisalmer_20261220_791377.jpg" 
-          onError={(e) => { e.currentTarget.src = "/uploads/general/voyage-jaisalmer_20261220_791377.jpg"; }}
+          src={getImageUrl('/uploads/general/voyage-jaisalmer_20261220_791377.jpg')} 
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/general/voyage-jaisalmer_20261220_791377.jpg'); }}
           alt="Contact Banner" 
           className="contact-hero-bg" 
         />

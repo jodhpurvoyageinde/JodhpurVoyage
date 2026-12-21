@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { fetchPageContent, fetchTours } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 const DynamicPage = ({ defaultPageKey }) => {
   const { slug } = useParams();
@@ -71,10 +72,10 @@ const DynamicPage = ({ defaultPageKey }) => {
           ========================================================================= */}
       <section className="about-hero-section" id="hero">
         <img
-          src={hero.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg'}
+          src={getImageUrl(hero.bgImage || '/uploads/gallery/image-12_20261220_dc5d10.jpg')}
           alt={hero.title || pageData?.title || 'Page Banner'}
           className="about-hero-bg"
-          onError={(e) => { e.target.src = '/uploads/gallery/image-12_20261220_dc5d10.jpg'; }}
+          onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-12_20261220_dc5d10.jpg'); }}
         />
         <div className="container about-hero-content">
           {hero.badge && (
@@ -111,10 +112,10 @@ const DynamicPage = ({ defaultPageKey }) => {
               {identity.image && (
                 <div className="about-image-wrapper">
                   <img
-                    src={identity.image}
+                    src={getImageUrl(identity.image)}
                     alt={identity.title || 'Illustration'}
                     className="about-image"
-                    onError={(e) => { e.target.src = '/uploads/gallery/image-9_20261220_7ff891.jpg'; }}
+                    onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-9_20261220_7ff891.jpg'); }}
                   />
                 </div>
               )}
@@ -128,10 +129,10 @@ const DynamicPage = ({ defaultPageKey }) => {
                 <div className="founder-grid">
                   <div className="founder-img-col">
                     <img
-                      src={founder.photo || '/uploads/general/mr-singh_20261220_62c196.jpg'}
+                      src={getImageUrl(founder.photo || '/uploads/general/mr-singh_20261220_62c196.jpg')}
                       alt={founder.name || 'Mr Singh'}
                       className="founder-img"
-                      onError={(e) => { e.target.src = '/uploads/general/mr-singh_20261220_62c196.jpg'; }}
+                      onError={(e) => { e.target.src = getImageUrl('/uploads/general/mr-singh_20261220_62c196.jpg'); }}
                     />
                     <h3 className="founder-name">{founder.name || 'Mr Singh'}</h3>
                     <span className="founder-role">{founder.role || 'Fondateur'}</span>
@@ -207,7 +208,7 @@ const DynamicPage = ({ defaultPageKey }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
                   {members.map((member, idx) => (
                     <div key={idx} style={{ background: '#fff', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)', border: '1px solid var(--border-color)', textAlign: 'center' }}>
-                      <img src={member.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={member.name} style={{ width: '100%', height: '220px', objectFit: 'cover' }} onError={(e) => { e.target.src = '/uploads/gallery/image-12_20261220_dc5d10.jpg'; }} />
+                      <img src={getImageUrl(member.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} alt={member.name} style={{ width: '100%', height: '220px', objectFit: 'cover' }} onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-12_20261220_dc5d10.jpg'); }} />
                       <div style={{ padding: '24px' }}>
                         <h3 style={{ fontSize: '1.3rem', color: 'var(--secondary-color)', marginBottom: '6px' }}>{member.name}</h3>
                         <div style={{ color: 'var(--primary-color)', fontWeight: '600', fontSize: '0.88rem', marginBottom: '12px' }}>{member.role}</div>
@@ -240,7 +241,7 @@ const DynamicPage = ({ defaultPageKey }) => {
               {cultureSafariTours.map((tour, idx) => (
                 <div key={tour._id || tour.slug || idx} className="tour-card">
                   <Link to={`/${tour.slug}`} className="tour-card-image-wrap" title="Voir l'itinéraire du voyage">
-                    <img src={tour.image || tour.coverImage || '/uploads/gallery/image-6_20261220_b10bcb.jpg'} alt={tour.title} onError={(e) => { e.target.src = '/uploads/gallery/image-6_20261220_b10bcb.jpg'; }} />
+                    <img src={getImageUrl(tour.image || tour.coverImage || '/uploads/gallery/image-6_20261220_b10bcb.jpg')} alt={tour.title} onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-6_20261220_b10bcb.jpg'); }} />
                     <span className="tour-card-badge">{tour.badge || 'Culture & Safari'}</span>
                     {tour.duration && (
                       <div className="tour-card-duration">
@@ -280,10 +281,10 @@ const DynamicPage = ({ defaultPageKey }) => {
       {cta.title && (
         <section className="cta-banner-section" id="cta">
           <img
-            src={cta.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg'}
+            src={getImageUrl(cta.bgImage || '/uploads/gallery/image-8_20261220_e7bb77.jpg')}
             alt="CTA Background"
             className="cta-bg-image"
-            onError={(e) => { e.target.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
+            onError={(e) => { e.target.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
           />
           <div className="container cta-content">
             <h2 className="cta-title">{cta.title}</h2>

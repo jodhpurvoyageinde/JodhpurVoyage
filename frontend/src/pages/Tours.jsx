@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchTours, fetchDestinations } from '../services/api';
 import BookingModal from '../components/BookingModal';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const CATEGORY_META = {
   'inde-du-nord': {
@@ -321,7 +322,7 @@ const Tours = () => {
       />
       {/* Hero Banner */}
       <section className="reviews-hero-section">
-        <img src={currentMeta.bg} alt={currentMeta.title} className="reviews-hero-bg" />
+        <img src={getImageUrl(currentMeta.bg)} alt={currentMeta.title} className="reviews-hero-bg" />
         <div className="container reviews-hero-content">
           <span className="hero-badge"><i className="fas fa-route"></i> {currentMeta.badge}</span>
           <h1 className="reviews-hero-title">{currentMeta.title}</h1>
@@ -547,7 +548,7 @@ const Tours = () => {
                   return (
                     <div key={tour._id || tour.slug} className="tour-card">
                       <Link to={`/${tour.slug}`} className="tour-card-image-wrap">
-                        <img src={tour.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} alt={tour.title} />
+                        <img src={getImageUrl(tour.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} alt={tour.title} />
                         <span className="tour-card-badge">{(tour.badge && tour.badge.trim().toLowerCase() === 'popular') ? 'Populaire' : (tour.badge || 'Populaire')}</span>
                         <div className="tour-card-duration"><i className="far fa-clock"></i> {tour.duration}</div>
                       </Link>

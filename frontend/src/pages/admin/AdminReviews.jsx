@@ -3,6 +3,7 @@ import AdminLayout from '../../components/AdminLayout';
 import AdminImageUpload from '../../components/AdminImageUpload';
 import RichTextEditor from '../../components/RichTextEditor';
 import { fetchAdminReviews, updateReview, deleteReview, createAdminReview } from '../../services/api';
+import { getImageUrl } from '../../utils/imageHelper';
 
 const DEFAULT_REVIEW_FORM = {
   heading: '',
@@ -252,8 +253,8 @@ const AdminReviews = () => {
                     <tr key={rId}>
                       <td>
                         <img 
-                          src={imgSrc} 
-                          onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
+                          src={getImageUrl(imgSrc)} 
+                          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
                           alt={headingText} 
                           style={{ width: '50px', height: '50px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #E2E8F0' }}
                         />

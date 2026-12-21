@@ -4,6 +4,7 @@ import { fetchTourBySlug } from '../services/api';
 import BookingModal from '../components/BookingModal';
 import SEO from '../components/SEO';
 import TourImageSlider from '../components/TourImageSlider';
+import { getImageUrl } from '../utils/imageHelper';
 
 const cleanHtml = (rawStr) => {
   if (!rawStr || typeof rawStr !== 'string') return '';
@@ -179,9 +180,9 @@ const TourDetail = ({ overrideSlug, initialTour }) => {
       {/* Tour Hero - Full Width */}
       <section style={{ position: 'relative', background: 'transparent', padding: '75px 0', color: '#fff', overflow: 'hidden', width: '100%' }}>
         <img
-          src={tour.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
+          src={getImageUrl(tour.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')}
           alt={tour.title}
-          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 1 }}
         />
         <div style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: '100%', padding: '0 clamp(1.2rem, 3.5vw, 4rem)', textShadow: '0 2px 10px rgba(0,0,0,0.85), 0 4px 20px rgba(0,0,0,0.95)' }}>

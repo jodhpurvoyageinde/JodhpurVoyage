@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { fetchPageContent } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 const InfosPratiques = () => {
   const [pageData, setPageData] = useState(null);
@@ -46,8 +47,8 @@ const InfosPratiques = () => {
       {/* HERO BANNER SECTION */}
       <section className="infos-hero-section" id="hero">
         <img 
-          src={hero.bgImage || "/uploads/gallery/image-6_20261220_b10bcb.jpg"} 
-          onError={(e) => { e.currentTarget.src = "/uploads/gallery/image-6_20261220_b10bcb.jpg"; }}
+          src={getImageUrl(hero.bgImage || "/uploads/gallery/image-6_20261220_b10bcb.jpg")} 
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-6_20261220_b10bcb.jpg'); }}
           alt="Infos Pratiques Banner" 
           className="infos-hero-bg" 
         />
@@ -552,7 +553,7 @@ const InfosPratiques = () => {
             {/* Festival 1: Nagaur */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg" onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }} alt="Nagaur Fair" />
+                <img src={getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }} alt="Nagaur Fair" />
                 <div className="festival-date-badge">24-27 Janvier 2026</div>
               </div>
               <div className="festival-body">
@@ -567,7 +568,7 @@ const InfosPratiques = () => {
             {/* Festival 2: Desert Jaisalmer */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/general/voyage-jaisalmer_20261220_791377.jpg" onError={(e) => { e.currentTarget.src = "/uploads/general/voyage-jaisalmer_20261220_791377.jpg"; }} alt="Desert Festival Jaisalmer" />
+                <img src={getImageUrl('/uploads/general/voyage-jaisalmer_20261220_791377.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/general/voyage-jaisalmer_20261220_791377.jpg'); }} alt="Desert Festival Jaisalmer" />
                 <div className="festival-date-badge">30 Jan - 01 Fév 2026</div>
               </div>
               <div className="festival-body">
@@ -582,7 +583,7 @@ const InfosPratiques = () => {
             {/* Festival 3: Soufi Jodhpur */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg" onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg"; }} alt="World Sacred Spirit Festival" />
+                <img src={getImageUrl('/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-jodhpur_20261220_8b9f63.jpg'); }} alt="World Sacred Spirit Festival" />
                 <div className="festival-date-badge">14-16 & 22-23 Février 2026</div>
               </div>
               <div className="festival-body">
@@ -597,7 +598,7 @@ const InfosPratiques = () => {
             {/* Festival 4: Holi */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/general/colors-731x650-300x266_20261220_18064b.jpg" onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }} alt="Holi Fête des Couleurs" />
+                <img src={getImageUrl('/uploads/general/colors-731x650-300x266_20261220_18064b.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }} alt="Holi Fête des Couleurs" />
                 <div className="festival-date-badge">04-05 Mars 2026</div>
               </div>
               <div className="festival-body">
@@ -612,7 +613,7 @@ const InfosPratiques = () => {
             {/* Festival 5: Elephant Jaipur */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/general/elephant-festival-1-300x199_20261220_4ab552.jpg" onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-kerala_20261220_4dddbe.jpg"; }} alt="Festival de l'Éléphant Jaipur" />
+                <img src={getImageUrl('/uploads/general/elephant-festival-1-300x199_20261220_4ab552.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-kerala_20261220_4dddbe.jpg'); }} alt="Festival de l'Éléphant Jaipur" />
                 <div className="festival-date-badge">Mars 2026</div>
               </div>
               <div className="festival-body">
@@ -627,7 +628,7 @@ const InfosPratiques = () => {
             {/* Festival 6: Gangaur & Mewar */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/general/jaipur-travel_20261220_3af9b3.jpg" onError={(e) => { e.currentTarget.src = "/uploads/general/jaipur-travel_20261220_3af9b3.jpg"; }} alt="Gangaur & Mewar Festival" />
+                <img src={getImageUrl('/uploads/general/jaipur-travel_20261220_3af9b3.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/general/jaipur-travel_20261220_3af9b3.jpg'); }} alt="Gangaur & Mewar Festival" />
                 <div className="festival-date-badge">21 Mars & 11-13 Avril 2026</div>
               </div>
               <div className="festival-body">
@@ -642,7 +643,7 @@ const InfosPratiques = () => {
             {/* Festival 7: Diwali */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/general/diwali-diya-300x225_20261220_dfbc95.jpg" onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-varanasi_20261220_961c81.jpg"; }} alt="Diwali Fête des Lumières" />
+                <img src={getImageUrl('/uploads/general/diwali-diya-300x225_20261220_dfbc95.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-varanasi_20261220_961c81.jpg'); }} alt="Diwali Fête des Lumières" />
                 <div className="festival-date-badge">20 Octobre 2025</div>
               </div>
               <div className="festival-body">
@@ -657,7 +658,7 @@ const InfosPratiques = () => {
             {/* Festival 8: Pushkar Fair */}
             <div className="festival-card">
               <div className="festival-img-wrap">
-                <img src="/uploads/general/b58f8c4210f7f449a64d6276e55085ba_20261220_ce60bb.jpg" onError={(e) => { e.currentTarget.src = "/uploads/general/voyage-jaisalmer_20261220_791377.jpg"; }} alt="Pushkar Fair" />
+                <img src={getImageUrl('/uploads/general/b58f8c4210f7f449a64d6276e55085ba_20261220_ce60bb.jpg')} onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/general/voyage-jaisalmer_20261220_791377.jpg'); }} alt="Pushkar Fair" />
                 <div className="festival-date-badge">30 Oct - 05 Nov 2025</div>
               </div>
               <div className="festival-body">

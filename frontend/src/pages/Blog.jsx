@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { fetchBlogs } from '../services/api';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const Blog = () => {
   const { category: routeCategory, page: routePage } = useParams();
@@ -88,7 +89,7 @@ const Blog = () => {
       <SEO pageKey="blog" />
       {/* Hero */}
       <section className="reviews-hero-section">
-        <img src="/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg" alt="Blog Jodhpur Voyage" className="reviews-hero-bg" />
+        <img src={getImageUrl('/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg')} alt="Blog Jodhpur Voyage" className="reviews-hero-bg" />
         <div className="container reviews-hero-content">
           <span className="hero-badge"><i className="fas fa-newspaper"></i> Carnet de Voyage</span>
           <h1 className="reviews-hero-title">{getHeroTitle()}</h1>
@@ -220,9 +221,9 @@ const Blog = () => {
                   <div key={post._id || post.slug} className="tour-card">
                     <Link to={`/blog/${post.slug}`} className="tour-card-image-wrap">
                       <img 
-                        src={post.coverImage || post.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
+                        src={getImageUrl(post.coverImage || post.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} 
                         alt={post.title} 
-                        onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
+                        onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                       />
                     </Link>
                     <div className="tour-card-body">

@@ -1,3 +1,4 @@
+import { getImageUrl } from '../../utils/imageHelper';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
@@ -818,9 +819,9 @@ const AdminTours = () => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                           <div style={{ position: 'relative', flexShrink: 0 }}>
                             <img
-                              src={t.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
+                              src={getImageUrl(t.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')}
                               alt={t.title}
-                              onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                              onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                               style={{
                                 width: '68px',
                                 height: '48px',

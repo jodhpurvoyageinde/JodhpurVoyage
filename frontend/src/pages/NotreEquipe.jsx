@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { fetchPageContent } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 const getHighResImageUrl = (url) => {
   if (!url) return '/uploads/gallery/image-12_20261220_dc5d10.jpg';
@@ -198,10 +199,10 @@ const NotreEquipe = () => {
       {/* Hero Banner */}
       <section className="reviews-hero-section">
         <img 
-          src={getHighResImageUrl(hero.bgImage) || '/uploads/gallery/image-9_20261220_7ff891.jpg'} 
+          src={getImageUrl(getHighResImageUrl(hero.bgImage) || '/uploads/gallery/image-9_20261220_7ff891.jpg')} 
           alt="Notre Équipe Jodhpur Voyage" 
           className="reviews-hero-bg" 
-          onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-9_20261220_7ff891.jpg'; }} 
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-9_20261220_7ff891.jpg'); }} 
         />
         <div className="container reviews-hero-content">
           <span className="hero-badge">
@@ -262,7 +263,7 @@ const NotreEquipe = () => {
               >
                 <div style={{ position: 'relative', height: '260px', overflow: 'hidden', backgroundColor: '#F1F5F9' }}>
                   <img 
-                    src={getHighResImageUrl(member.image) || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} 
+                    src={getImageUrl(getHighResImageUrl(member.image) || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} 
                     alt={member.name} 
                     style={{ 
                       width: '100%', 
@@ -271,7 +272,7 @@ const NotreEquipe = () => {
                       objectPosition: getItemObjectPosition(member),
                       imageRendering: '-webkit-optimize-contrast'
                     }} 
-                    onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-12_20261220_dc5d10.jpg'; }} 
+                    onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-12_20261220_dc5d10.jpg'); }} 
                   />
                   {getMemberCategory(member) && (
                     <span 

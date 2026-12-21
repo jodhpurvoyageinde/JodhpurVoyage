@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { fetchReviews } from '../services/api';
 import ReviewModal from '../components/ReviewModal';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const Commentaires = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -91,8 +92,8 @@ const Commentaires = () => {
       {/* HERO BANNER */}
       <section className="reviews-hero-section">
         <img 
-          src="/uploads/gallery/image-8_20261220_e7bb77.jpg" 
-          onError={(e) => { e.currentTarget.src = "/uploads/gallery/image-8_20261220_e7bb77.jpg"; }}
+          src={getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg')} 
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
           alt="Reviews Banner" 
           className="reviews-hero-bg" 
         />
@@ -190,8 +191,8 @@ const Commentaires = () => {
                       >
                         <div className="review-card-img-wrap">
                           <img 
-                            src={cardImg} 
-                            onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
+                            src={getImageUrl(cardImg)} 
+                            onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
                             alt={headingText} 
                             className="review-card-img" 
                           />
@@ -287,9 +288,9 @@ const Commentaires = () => {
               {(selectedReview.image || selectedReview.img) && (
                 <div style={{ width: '100%', height: '280px', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.5rem', boxShadow: '0 4px 15px rgba(0,0,0,0.08)' }}>
                   <img 
-                    src={selectedReview.image || selectedReview.img} 
+                    src={getImageUrl(selectedReview.image || selectedReview.img)} 
                     alt={selectedReview.heading || 'Voyage'} 
-                    onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 </div>
@@ -342,8 +343,8 @@ const Commentaires = () => {
         <div className="container">
           <div className="reviews-cta-card">
             <img 
-              src="/uploads/general/jaipur-travel_20261220_3af9b3.jpg" 
-              onError={(e) => { e.currentTarget.src = "/uploads/general/jaipur-travel_20261220_3af9b3.jpg"; }}
+              src={getImageUrl('/uploads/general/jaipur-travel_20261220_3af9b3.jpg')} 
+              onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/general/jaipur-travel_20261220_3af9b3.jpg'); }}
               alt="Jodhpur Voyage Banner" 
               className="reviews-cta-bg" 
             />

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { fetchTours, fetchDestinations, fetchMegaMenuConfig } from '../services/api';
 import { loadCustomUrlMappings, getCustomPath } from '../utils/customUrlHelper';
+import { getImageUrl } from '../utils/imageHelper';
 
 const DEFAULT_DESTINATION_GROUPS = [
   {
@@ -611,12 +612,12 @@ const Navbar = () => {
             <div className="top-bar-social">
               {topBar.tripAdvisorUrl && (
                 <a href={topBar.tripAdvisorUrl} target="_blank" rel="noreferrer" title="TripAdvisor" aria-label="TripAdvisor">
-                  <img src="/uploads/general/tripad-icon_20261220_6ab783.png" alt="TripAdvisor" className="top-bar-social-img" />
+                  <img src={getImageUrl('/uploads/general/tripad-icon_20261220_6ab783.png')} alt="TripAdvisor" className="top-bar-social-img" />
                 </a>
               )}
               {topBar.trustpilotUrl && (
                 <a href={topBar.trustpilotUrl} target="_blank" rel="noreferrer" title="Trustpilot" aria-label="Trustpilot">
-                  <img src="/uploads/general/trustpilot-icon_20261220_f73155.png" alt="Trustpilot" className="top-bar-social-img" />
+                  <img src={getImageUrl('/uploads/general/trustpilot-icon_20261220_f73155.png')} alt="Trustpilot" className="top-bar-social-img" />
                 </a>
               )}
               {topBar.googleReviewsUrl && (
@@ -651,7 +652,7 @@ const Navbar = () => {
           <div className="container nav-container">
             {/* Logo */}
             <Link to="/" className="brand-logo" onClick={closeMobileMenu} onMouseEnter={handleNonMegaMouseEnter}>
-              <img src="/uploads/website/logo-transprent_20261220_ff2497.png" alt="Jodhpur Voyage Logo" className="brand-logo-img" />
+              <img src={getImageUrl('/uploads/website/logo-transprent_20261220_ff2497.png')} alt="Jodhpur Voyage Logo" className="brand-logo-img" />
             </Link>
 
             {/* Mobile Hamburger Toggle */}
@@ -696,7 +697,7 @@ const Navbar = () => {
                         onClick={(e) => handleMegaItemClick(e, item.link)}
                       >
                         <div className="inspiration-img-wrap">
-                          <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
+                          <img src={getImageUrl(item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} alt={item.title} onError={(e) => { e.target.src = getImageUrl('/uploads/general/slide4-300x176_20261220_467e44.jpg'); }} />
                         </div>
                         <span className="inspiration-card-title">{item.title}</span>
                       </Link>
@@ -825,7 +826,7 @@ const Navbar = () => {
                             }}
                           >
                             <div className="inspiration-img-wrap">
-                              <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
+                              <img src={getImageUrl(item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} alt={item.title} onError={(e) => { e.target.src = getImageUrl('/uploads/general/slide4-300x176_20261220_467e44.jpg'); }} />
                             </div>
                             <span className="inspiration-card-title">{item.title}</span>
                           </a>
@@ -843,7 +844,7 @@ const Navbar = () => {
                             onClick={(e) => handleMegaItemClick(e, rawLink)}
                           >
                             <div className="inspiration-img-wrap">
-                              <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
+                              <img src={getImageUrl(item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} alt={item.title} onError={(e) => { e.target.src = getImageUrl('/uploads/general/slide4-300x176_20261220_467e44.jpg'); }} />
                             </div>
                             <span className="inspiration-card-title">{item.title}</span>
                           </a>
@@ -858,7 +859,7 @@ const Navbar = () => {
                           onClick={(e) => handleMegaItemClick(e, rawLink)}
                         >
                           <div className="inspiration-img-wrap">
-                            <img src={item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg'} alt={item.title} onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }} />
+                            <img src={getImageUrl(item.image || '/uploads/gallery/image-12_20261220_dc5d10.jpg')} alt={item.title} onError={(e) => { e.target.src = getImageUrl('/uploads/general/slide4-300x176_20261220_467e44.jpg'); }} />
                           </div>
                           <span className="inspiration-card-title">{item.title}</span>
                         </Link>

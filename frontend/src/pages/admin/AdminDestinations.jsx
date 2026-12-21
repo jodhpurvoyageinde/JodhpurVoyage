@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import AdminLayout from '../../components/AdminLayout';
 import AdminImageUpload from '../../components/AdminImageUpload';
 import { fetchAdminDestinations, createDestination, updateDestination, deleteDestination } from '../../services/api';
+import { getImageUrl } from '../../utils/imageHelper';
 
 const PRESET_DESTINATIONS = [
   // 1. Inde du Nord
@@ -331,8 +332,8 @@ const AdminDestinations = () => {
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                         <img 
-                          src={d.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
-                          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
+                          src={getImageUrl(d.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} 
+                          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                           alt={d.name} 
                           style={{ width: '56px', height: '42px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #E2E8F0' }} 
                         />

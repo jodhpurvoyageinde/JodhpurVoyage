@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { fetchBlogBySlug } from '../services/api';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const cleanHtml = (rawStr) => {
   if (!rawStr || typeof rawStr !== 'string') return '';
@@ -81,7 +82,7 @@ const BlogDetail = ({ overrideSlug }) => {
       {/* Blog Hero */}
       <section style={{ position: 'relative', background: 'var(--secondary-color)', padding: '80px 0', color: '#fff' }}>
         <img
-          src={blog.coverImage || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
+          src={getImageUrl(blog.coverImage || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')}
           alt={blog.title}
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.3 }}
         />

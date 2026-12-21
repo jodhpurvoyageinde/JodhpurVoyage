@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { getCustomPath } from '../utils/customUrlHelper';
+import { getImageUrl } from '../utils/imageHelper';
 
 const Footer = () => {
   return (
@@ -10,10 +11,10 @@ const Footer = () => {
         <div className="footer-about">
           <Link to="/" className="brand-logo footer-logo">
             <img 
-              src="/uploads/website/logo-white-text_20261220_991029.png" 
+              src={getImageUrl('/uploads/website/logo-white-text_20261220_991029.png')} 
               alt="Jodhpur Voyage Logo" 
               className="brand-logo-img footer-logo-img" 
-              onError={(e) => { e.currentTarget.src = '/uploads/website/logo-transprent_20261220_ff2497.png'; }}
+              onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/website/logo-transprent_20261220_ff2497.png'); }}
             />
           </Link>
           <div className="footer-trust-badge">
@@ -23,19 +24,19 @@ const Footer = () => {
           <p className="footer-recognition-title">Avis Clients et Guides de Voyage</p>
           <div className="footer-recognition-badges">
             <a href="https://www.tripadvisor.in/Attraction_Review-g297668-d26864310-Reviews-Jodhpur_Voyage_Pvt_Ltd-Jodhpur_Jodhpur_District_Rajasthan.html" target="_blank" rel="noreferrer" title="TripAdvisor" className="footer-badge-item">
-              <img src="/uploads/website/tripadvisor-badge_20261220_b0c680.jpg" alt="TripAdvisor" className="footer-badge-img" />
+              <img src={getImageUrl('/uploads/website/tripadvisor-badge_20261220_b0c680.jpg')} alt="TripAdvisor" className="footer-badge-img" />
             </a>
             <a href="https://www.google.com/search?q=Jodhpur+Voyage" target="_blank" rel="noreferrer" title="Google Reviews" className="footer-badge-item">
-              <img src="/uploads/gallery/google-review-badge_20261220_0ac15a.jpg" alt="Google Reviews" className="footer-badge-img" />
+              <img src={getImageUrl('/uploads/gallery/google-review-badge_20261220_0ac15a.jpg')} alt="Google Reviews" className="footer-badge-img" />
             </a>
             <a href="https://www.trustpilot.com/review/jodhpurvoyage.com" target="_blank" rel="noreferrer" title="Trustpilot" className="footer-badge-item">
-              <img src="/uploads/website/trustpilot-badge_20261220_021d29.jpg" alt="Trustpilot" className="footer-badge-img" />
+              <img src={getImageUrl('/uploads/website/trustpilot-badge_20261220_021d29.jpg')} alt="Trustpilot" className="footer-badge-img" />
             </a>
             <a href="https://www.petitfute.com/" target="_blank" rel="noreferrer" title="Petit Futé" className="footer-badge-item">
-              <img src="/uploads/website/petit-fute-badge_20261220_326272.jpg" alt="Petit Futé" className="footer-badge-img" />
+              <img src={getImageUrl('/uploads/website/petit-fute-badge_20261220_326272.jpg')} alt="Petit Futé" className="footer-badge-img" />
             </a>
             <a href="https://www.routard.com/" target="_blank" rel="noreferrer" title="Le Guide du Routard" className="footer-badge-item">
-              <img src="/uploads/website/routard-badge_20261220_8a32fb.jpg" alt="Le Guide du Routard" className="footer-badge-img" />
+              <img src={getImageUrl('/uploads/website/routard-badge_20261220_8a32fb.jpg')} alt="Le Guide du Routard" className="footer-badge-img" />
             </a>
           </div>
         </div>

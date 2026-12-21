@@ -1,3 +1,4 @@
+import { getImageUrl } from '../../utils/imageHelper';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
@@ -718,9 +719,9 @@ const AdminTourForm = () => {
                           >
                             <div style={{ position: 'relative', height: '84px', background: '#0F172A' }}>
                               <img
-                                src={imgUrl}
+                                src={getImageUrl(imgUrl)}
                                 alt={`Slide ${gIdx + 1}`}
-                                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                                onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                               />
                               <span style={{ position: 'absolute', top: '5px', left: '5px', background: 'rgba(0,0,0,0.72)', color: '#FFFFFF', fontSize: '0.68rem', padding: '1px 6px', borderRadius: '4px', fontWeight: '700' }}>

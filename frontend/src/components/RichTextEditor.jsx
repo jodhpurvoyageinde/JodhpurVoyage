@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { uploadImage } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 /**
  * RichTextEditor - Full-featured WYSIWYG editor for Blog Articles & Content CMS.
@@ -789,7 +790,7 @@ const RichTextEditor = ({
                     ) : modalUploadedUrl ? (
                       <div>
                         <img
-                          src={modalUploadedUrl}
+                          src={getImageUrl(modalUploadedUrl)}
                           alt="Aperçu"
                           style={{ maxHeight: '140px', maxWidth: '100%', borderRadius: '6px', marginBottom: '8px', objectFit: 'cover' }}
                         />
@@ -837,7 +838,7 @@ const RichTextEditor = ({
                   {imageUrlInput && (
                     <div style={{ marginTop: '10px', textAlign: 'center' }}>
                       <img
-                        src={imageUrlInput}
+                        src={getImageUrl(imageUrlInput)}
                         alt="Aperçu"
                         onError={(e) => { e.target.style.display = 'none'; }}
                         style={{ maxHeight: '120px', maxWidth: '100%', borderRadius: '6px', border: '1px solid #E2E8F0' }}

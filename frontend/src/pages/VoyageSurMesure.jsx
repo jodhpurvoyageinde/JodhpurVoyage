@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { submitCustomTrip } from '../services/api';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const destinationsChoices = [
   { value: 'Rajasthan', icon: 'fa-crown', label: 'Rajasthan' },
@@ -197,7 +198,7 @@ const VoyageSurMesure = () => {
           ========================================================================= */}
       <section className="mesure-hero-section">
         <img
-          src="/uploads/gallery/image-12_20261220_dc5d10.jpg"
+          src={getImageUrl('/uploads/gallery/image-12_20261220_dc5d10.jpg')}
           alt="Voyage Sur Mesure Banner"
           className="mesure-hero-bg"
         />
@@ -270,7 +271,7 @@ const VoyageSurMesure = () => {
               <div className="welcome-collage">
                 <div className="collage-main-frame">
                   <img
-                    src="/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg"
+                    src={getImageUrl('/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg')}
                     alt="Taj Mahal & Splendeur de l'Inde"
                     className="collage-img-main"
                     style={{ objectPosition: 'center 30%' }}
@@ -280,7 +281,7 @@ const VoyageSurMesure = () => {
 
                 <div className="collage-secondary-frame">
                   <img
-                    src="/uploads/destinations/dest-nepal_20261220_becf9c.jpg"
+                    src={getImageUrl('/uploads/destinations/dest-nepal_20261220_becf9c.jpg')}
                     alt="Népal & Sommets de l'Himalaya"
                     className="collage-img-secondary"
                     style={{ objectPosition: 'center center' }}

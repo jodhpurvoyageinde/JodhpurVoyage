@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import BookingModal from '../components/BookingModal';
 import SEO from '../components/SEO';
 import { fetchTours, fetchDestinations, fetchHeroSlides, fetchBlogs, fetchReviews } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -340,10 +341,10 @@ const Home = () => {
                 className={`hero-slide ${index === currentSlide ? 'active' : ''}`}
               >
                 <img 
-                  src={slide.image} 
+                  src={getImageUrl(slide.image)} 
                   alt={slide.title} 
                   className="hero-slide-bg" 
-                  onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                  onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                 />
                 <div className="hero-slide-overlay"></div>
                 <div className="container hero-slide-content">
@@ -462,9 +463,9 @@ const Home = () => {
               {displayCarouselData.map((dest, idx) => (
                 <Link key={idx} to={dest.link} className="destination-card">
                   <img 
-                    src={dest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
+                    src={getImageUrl(dest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} 
                     alt={dest.name} 
-                    onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                   />
                   <div className="destination-card-overlay">
                     <h3 className="destination-card-title">{dest.name}</h3>
@@ -564,12 +565,12 @@ const Home = () => {
           <div className="welcome-collage-wrap">
             <div className="welcome-collage">
               <div className="collage-main-frame">
-                <img src="/uploads/general/jodhpur-fort-blue-city_20261220_8b0f90.jpg" alt="Mehrangarh Fort & Blue City Jodhpur" className="collage-img-main" />
+                <img src={getImageUrl('/uploads/general/jodhpur-fort-blue-city_20261220_8b0f90.jpg')} alt="Mehrangarh Fort & Blue City Jodhpur" className="collage-img-main" />
                 <div className="collage-img-overlay"></div>
               </div>
 
               <div className="collage-secondary-frame">
-                <img src="/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg" alt="Taj Mahal Agra" className="collage-img-secondary" />
+                <img src={getImageUrl('/uploads/destinations/dest-tajmahal_20261220_437b1e.jpg')} alt="Taj Mahal Agra" className="collage-img-secondary" />
               </div>
 
               <div className="collage-badge-experience">
@@ -621,9 +622,9 @@ const Home = () => {
                   <div key={tour._id || tourSlug || idx} className="tour-card">
                     <Link to={`/${tourSlug}`} className="tour-card-image-wrap" title="Voir l'itinéraire">
                       <img 
-                        src={tourImage} 
+                        src={getImageUrl(tourImage)} 
                         alt={tourTitle} 
-                        onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                        onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                       />
                       <span className="tour-card-badge">{tourBadge}</span>
                       <div className="tour-card-duration">
@@ -673,9 +674,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg" 
+                src={getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} 
                 alt="Rajasthan" 
-                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -696,9 +697,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/uploads/destinations/dest-gujarat_20261220_4ccea5.png" 
+                src={getImageUrl('/uploads/destinations/dest-gujarat_20261220_4ccea5.png')} 
                 alt="Gujarat" 
-                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-gujarat_20261220_4ccea5.png'; }}
+                onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-gujarat_20261220_4ccea5.png'); }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -719,9 +720,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/uploads/destinations/dest-karnataka_20261220_e67814.jpg" 
+                src={getImageUrl('/uploads/destinations/dest-karnataka_20261220_e67814.jpg')} 
                 alt="Karnataka" 
-                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -742,9 +743,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/uploads/destinations/dest-ladakh_20261220_76cf26.jpg" 
+                src={getImageUrl('/uploads/destinations/dest-ladakh_20261220_76cf26.jpg')} 
                 alt="Ladakh" 
-                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -765,9 +766,9 @@ const Home = () => {
               style={{ textDecoration: 'none', display: 'block' }}
             >
               <img 
-                src="/uploads/destinations/dest-kerala_20261220_4dddbe.jpg" 
+                src={getImageUrl('/uploads/destinations/dest-kerala_20261220_4dddbe.jpg')} 
                 alt="Inde du Sud" 
-                onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
               />
               <div className="editorial-card-overlay">
                 <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
@@ -815,9 +816,9 @@ const Home = () => {
                   <div key={item._id || itemSlug || idx} className="tour-card">
                     <Link to={`/${itemSlug}`} className="tour-card-image-wrap" title="Voir l'itinéraire">
                       <img 
-                        src={itemImage} 
+                        src={getImageUrl(itemImage)} 
                         alt={itemTitle} 
-                        onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-gujarat_20261220_4ccea5.png'; }}
+                        onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-gujarat_20261220_4ccea5.png'); }}
                       />
                     </Link>
                     <div className="tour-card-body">
@@ -860,9 +861,9 @@ const Home = () => {
             {featuredBlog && (
               <div className="editorial-card blog-featured-card">
                 <img 
-                  src={featuredBlog.coverImage || featuredBlog.image || '/uploads/general/voyage-jaisalmer_20261220_791377.jpg'} 
+                  src={getImageUrl(featuredBlog.coverImage || featuredBlog.image || '/uploads/general/voyage-jaisalmer_20261220_791377.jpg')} 
                   alt={featuredBlog.title}
-                  onError={(e) => { e.currentTarget.src = '/uploads/general/voyage-jaisalmer_20261220_791377.jpg'; }}
+                  onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/general/voyage-jaisalmer_20261220_791377.jpg'); }}
                 />
                 <div className="editorial-card-overlay">
                   <span className="badge badge-primary blog-featured-badge">
@@ -884,9 +885,9 @@ const Home = () => {
               <div className="tour-card" key={blog._id || blog.slug || idx}>
                 <div className="tour-card-image-wrap tour-card-image-sm">
                   <img 
-                    src={blog.coverImage || blog.image || '/uploads/gallery/image-8_20261220_e7bb77.jpg'} 
+                    src={getImageUrl(blog.coverImage || blog.image || '/uploads/gallery/image-8_20261220_e7bb77.jpg')} 
                     alt={blog.title}
-                    onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                   />
                 </div>
                 <div className="tour-card-body">
@@ -1007,9 +1008,9 @@ const Home = () => {
                   style={{ textDecoration: 'none' }}
                 >
                   <img 
-                    src={region.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} 
+                    src={getImageUrl(region.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} 
                     alt={region.title} 
-                    onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                   />
                   <div className="editorial-card-overlay">
                     <h3 className="editorial-card-title region-card-title">{region.title}</h3>
@@ -1028,7 +1029,7 @@ const Home = () => {
           10. CALL TO ACTION BANNER
           ========================================================================= */}
       <section className="cta-banner-section">
-        <img src="/uploads/gallery/image-9_20261220_7ff891.jpg" alt="CTA Background" className="cta-bg-image" />
+        <img src={getImageUrl('/uploads/gallery/image-9_20261220_7ff891.jpg')} alt="CTA Background" className="cta-bg-image" />
         <div className="container cta-content">
           <h2 className="cta-title">Votre voyage en Inde commence ici</h2>
           <p className="cta-description">

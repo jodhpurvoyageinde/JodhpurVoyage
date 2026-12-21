@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { fetchReviewBySlug, fetchReviews } from '../services/api';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const CommentaireDetail = () => {
   const { slug } = useParams();
@@ -105,10 +106,10 @@ const CommentaireDetail = () => {
       {/* HERO SECTION */}
       <section className="commentaire-detail-hero">
         <img
-          src={imgUrl}
+          src={getImageUrl(imgUrl)}
           alt={headingText}
           className="commentaire-detail-hero-bg"
-          onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
         />
         <div className="commentaire-detail-hero-overlay"></div>
         <div className="container commentaire-detail-hero-content">
@@ -215,10 +216,10 @@ const CommentaireDetail = () => {
               <div className="sidebar-widget sidebar-photo-card">
                 <div className="sidebar-photo-wrap">
                   <img
-                    src={imgUrl}
+                    src={getImageUrl(imgUrl)}
                     alt={headingText}
                     className="sidebar-photo-img"
-                    onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
+                    onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
                   />
                   <span className="sidebar-photo-badge">
                     <i className="fas fa-camera"></i> Photo du Voyage
@@ -309,10 +310,10 @@ const CommentaireDetail = () => {
                   >
                     <div className="review-card-img-wrap">
                       <img
-                        src={relImg}
+                        src={getImageUrl(relImg)}
                         alt={relHeading}
                         className="review-card-img"
-                        onError={(e) => { e.currentTarget.src = '/uploads/gallery/image-8_20261220_e7bb77.jpg'; }}
+                        onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/gallery/image-8_20261220_e7bb77.jpg'); }}
                       />
                     </div>
                     <div className="review-card-body">

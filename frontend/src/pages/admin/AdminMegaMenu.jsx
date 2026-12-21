@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
 import { fetchMegaMenuConfig, updateMegaMenuConfig, resetMegaMenuConfig, uploadImage } from '../../services/api';
+import { getImageUrl } from '../../utils/imageHelper';
 
 const AdminMegaMenu = () => {
   const [config, setConfig] = useState(null);
@@ -505,10 +506,10 @@ const AdminMegaMenu = () => {
                 <div style={{ marginBottom: '12px' }}>
                   <div style={{ width: '100%', height: '120px', borderRadius: '8px', overflow: 'hidden', background: '#E2E8F0', marginBottom: '8px', position: 'relative' }}>
                     <img
-                      src={item.image || '/images/placeholder.jpg'}
+                      src={getImageUrl(item.image || '/images/placeholder.jpg')}
                       alt={item.title}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }}
+                      onError={(e) => { e.target.src = getImageUrl('/uploads/general/slide4-300x176_20261220_467e44.jpg'); }}
                     />
                     {uploadingField === `about_file_${idx}` && (
                       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
@@ -654,10 +655,10 @@ const AdminMegaMenu = () => {
                 <div style={{ marginBottom: '12px' }}>
                   <div style={{ width: '100%', height: '120px', borderRadius: '8px', overflow: 'hidden', background: '#E2E8F0', marginBottom: '8px', position: 'relative' }}>
                     <img
-                      src={item.image || '/images/placeholder.jpg'}
+                      src={getImageUrl(item.image || '/images/placeholder.jpg')}
                       alt={item.title}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={(e) => { e.target.src = '/uploads/general/slide4-300x176_20261220_467e44.jpg'; }}
+                      onError={(e) => { e.target.src = getImageUrl('/uploads/general/slide4-300x176_20261220_467e44.jpg'); }}
                     />
                     {uploadingField === `insp_file_${idx}` && (
                       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>

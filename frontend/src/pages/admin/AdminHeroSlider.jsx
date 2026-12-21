@@ -1,3 +1,4 @@
+import { getImageUrl } from '../../utils/imageHelper';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AdminLayout from '../../components/AdminLayout';
@@ -440,7 +441,7 @@ const AdminHeroSlider = () => {
           >
             {/* Background Image */}
             <img
-              src={previewSlide?.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
+              src={getImageUrl(previewSlide?.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')}
               alt={previewSlide?.title || 'Preview'}
               style={{
                 position: 'absolute',
@@ -451,7 +452,7 @@ const AdminHeroSlider = () => {
                 objectFit: 'cover',
                 filter: 'brightness(0.7)'
               }}
-              onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+              onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
             />
 
             {/* Dark overlay */}
@@ -854,10 +855,10 @@ const AdminHeroSlider = () => {
                           title="Cliquer pour prévisualiser"
                         >
                           <img
-                            src={slide.image}
+                            src={getImageUrl(slide.image)}
                             alt={slide.title}
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                            onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                            onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                           />
                         </div>
                       </td>
@@ -1092,10 +1093,10 @@ const AdminHeroSlider = () => {
                     }}
                   >
                     <img
-                      src={formData.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
+                      src={getImageUrl(formData.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')}
                       alt="Aperçu"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      onError={(e) => { e.currentTarget.src = '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'; }}
+                      onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
                     />
                   </div>
 

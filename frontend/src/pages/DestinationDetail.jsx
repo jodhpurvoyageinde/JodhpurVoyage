@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import BookingModal from '../components/BookingModal';
 import { fetchTours, fetchDestinationBySlug } from '../services/api';
 import SEO from '../components/SEO';
+import { getImageUrl } from '../utils/imageHelper';
 
 const defaultDestinationsMap = {
   ladakh: {
@@ -686,9 +687,9 @@ const DestinationDetail = ({ overrideSlug }) => {
         }}
       >
         <img
-          src={activeDest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'}
+          src={getImageUrl(activeDest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')}
           alt={`Voyage ${activeDest.name}`}
-          onError={(e) => { e.currentTarget.src = "/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg"; }}
+          onError={(e) => { e.currentTarget.src = getImageUrl('/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'); }}
           style={{ 
             position: 'absolute', 
             top: 0, 
@@ -842,7 +843,7 @@ const DestinationDetail = ({ overrideSlug }) => {
               {packages.map((pkg, idx) => (
                 <div key={pkg._id || pkg.slug || idx} className="tour-card">
                   <Link to={`/${pkg.slug}`} className="tour-card-image-wrap" title="Voir l'itinéraire du voyage">
-                    <img src={pkg.image || activeDest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg'} alt={pkg.title} />
+                    <img src={getImageUrl(pkg.image || activeDest.image || '/uploads/destinations/dest-rajasthan_20261220_05afe0.jpg')} alt={pkg.title} />
                     <span className="tour-card-badge">{(pkg.badge && pkg.badge.trim().toLowerCase() === 'popular') ? 'Populaire' : (pkg.badge || 'Populaire')}</span>
                     <div className="tour-card-duration">
                       <i className="far fa-clock"></i> {pkg.duration}
@@ -899,7 +900,7 @@ const DestinationDetail = ({ overrideSlug }) => {
           CTA BANNER
           ========================================================================= */}
       <section className="cta-banner-section">
-        <img src={activeDest.image || "/uploads/gallery/image-8_20261220_e7bb77.jpg"} alt="CTA Background" className="cta-bg-image" />
+        <img src={getImageUrl(activeDest.image || "/uploads/gallery/image-8_20261220_e7bb77.jpg")} alt="CTA Background" className="cta-bg-image" />
         <div className="container cta-content">
           <h2 className="cta-title">Votre voyage 100% sur mesure au {activeDest.name}</h2>
           <p style={{ color: 'rgba(255,255,255,0.9)', marginBottom: '24px', fontSize: '1.1rem' }}>
